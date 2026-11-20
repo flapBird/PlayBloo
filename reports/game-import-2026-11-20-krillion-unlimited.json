@@ -1,0 +1,53 @@
+{
+  "id": "51b223c1-39bc-4799-9b0e-c3229b32e4a1",
+  "publishedAt": "2026-11-20T10:04:54.178Z",
+  "categories": [
+    "trivia",
+    "casual"
+  ],
+  "fields": {
+    "title": "Krillion Unlimited",
+    "slug": "krillion-unlimited",
+    "iframe_url": "https://krillion-unlimited-game.playbloo.net/",
+    "source_url": "https://krillion-unlimited-game.playbloo.net/",
+    "original_game_url": "https://krillion-unlimited-game.playbloo.net/",
+    "description": "Krillion Unlimited turns trivia into a deep-sea dive. Each prompt asks for one thing that fits a category. When the game asks for a fictional detective, for example, the first name that comes to mind might keep you near the surface. A less obvious match can send you much deeper.\n\nPick a fixed-length dive and chase a perfect descent to the trench floor at 10,935 metres, or choose Endless and see how long three oxygen tanks last. When you surface, the dive log lets you revisit your answers and see which ones earned your deepest drops.",
+    "short_description": "Name uncommon answers before time runs out. Choose a timed trivia dive or see how far three oxygen tanks take you in Endless mode.",
+    "meta_description": "Play Krillion Unlimited online. Name rare answers in timed trivia rounds, dive toward the ocean floor, or test your recall in Endless mode.",
+    "how_to_play": "Choose 20, 30 or 50 prompts, or select the infinity symbol for Endless. Set the clock and choose Begin Descent. Read the prompt, type one answer and submit before time runs out. If the game rejects it, try again while the clock is running. After a result, select Descend for the next prompt.",
+    "controls": "Type in the answer box and press Enter or select Dive to submit. Click or tap Descend to continue. Open the menu and choose Surface Now to finish early and read your dive log.",
+    "tips": "Try the 40-second clock while learning the categories. Think of one answer you know fits, then use the extra time to recall a less common one. In Endless mode, submit while there is still time for a second guess. Each timeout costs an oxygen tank.",
+    "features": "Three fixed dive lengths and an Endless mode with three oxygen tanks. Choose a 15-, 25- or 40-second clock. Accepted answers earn 10, 30, 60 or 100 points. The dive log records your score, depth and answers.",
+    "content_verified": true,
+    "platforms": [
+      "browser"
+    ],
+    "monetization": "free",
+    "thumbnail_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/2026-11-20/krillion-unlimited.webp",
+    "last_verified_at": "2026-11-20T10:04:50.321Z",
+    "sources": [
+      {
+        "type": "game",
+        "url": "https://krillion-unlimited-game.playbloo.net/",
+        "verifiedAt": "2026-11-20T10:04:50.321Z"
+      }
+    ]
+  },
+  "missingDetailFields": [],
+  "verifiedOldTimestamps": 1286,
+  "verification": {
+    "productionDetailHttp": 200,
+    "productionPlayerPrompt": "Name a type of vehicle",
+    "productionNewGamesListed": true,
+    "renderedTitleLength": 41,
+    "renderedDescriptionLength": 139,
+    "builtSitemapLastmod": "2026-11-20T10:04:54.178Z",
+    "oldSitemapDatesCompared": 111,
+    "productionSitemapListedAtCheck": false,
+    "coverDimensions": [
+      640,
+      427
+    ],
+    "coverBytes": 11854
+  }
+}
