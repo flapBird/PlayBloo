@@ -1,5 +1,7 @@
 import "server-only";
 
+import type { Game } from "@/lib/types";
+import { getExternalGameUrl, isSafeWebUrl } from "@/lib/game-utils";
 import { getCachedCatalog, type CatalogGame } from "@/lib/catalog";
 import { GACHA_RARITIES, GACHA_RARITY_ORDER, type GachaData, type GachaPoolGame, type GachaRarity, type GachaTheme } from "@/lib/gacha-shared";
 
@@ -66,20 +68,21 @@ export async function getGachaData(): Promise<GachaData> {
     }
   }
 
-  // The shared cached catalogue carries `title` and `thumbnail_url` in its
-  // game columns, but CatalogGame only declares the fields every consumer
-  // needs — widen to the card fields the gacha pool renders.
-  const games = catalog.games as unknown as Array<CatalogGame & { title: string; thumbnail_url: string | null }>;
+  // These additional columns are included by getCachedCatalog's shared query.
+  const games = catalog.games as Array<CatalogGame & Pick<Game, "title" | "thumbnail_url" | "iframe_url" | "external_url">>;
 
   const rarityByGame = assignRarities(games.map((game) => ({ id: game.id, playCount: game.play_count || 0 })));
 
   const pool: GachaPoolGame[] = games.map((game) => {
     const category = primaryCategoryByGame.get(game.id) || null;
+    const playsOnSite = isSafeWebUrl(game.iframe_url);
     return {
       id: game.id,
       slug: game.slug,
       title: game.title,
       thumbnailUrl: game.thumbnail_url || null,
+      playsOnSite,
+      externalUrl: playsOnSite ? null : getExternalGameUrl(game),
       categorySlug: category?.slug || null,
       categoryName: category?.name || null,
       rarity: rarityByGame.get(game.id) || "common",

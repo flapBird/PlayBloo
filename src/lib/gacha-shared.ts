@@ -27,6 +27,8 @@ export interface GachaPoolGame {
   slug: string;
   title: string;
   thumbnailUrl: string | null;
+  playsOnSite: boolean;
+  externalUrl: string | null;
   categorySlug: string | null;
   categoryName: string | null;
   rarity: GachaRarity;

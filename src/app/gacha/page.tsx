@@ -40,12 +40,12 @@ export default async function GachaPage() {
           <li>Three free packs per day, refilled at midnight in your device&apos;s timezone. Each pack holds 3–5 games.</li>
           {theme && (
             <li>
-              The day&apos;s final pack is the themed pack and draws entirely from <strong className="text-foreground">{theme.name}</strong>; the featured category rotates daily. Rarity odds apply within it as far as the category pool allows.
+              The day&apos;s final pack is the themed pack and draws entirely from <strong className="text-foreground">{theme.name}</strong>; the featured category rotates daily. The mix of rarities depends on that category.
             </li>
           )}
-          <li>Every standard-pack card rolls its rarity with the published odds below, and a pack never ends without at least one Rare.</li>
+          <li>Standard packs roll the odds below, with a guaranteed Rare or better if the preceding cards are all Common.</li>
           <li>A card&apos;s rarity reflects real interest across PlayBloo: games are ranked by total plays, and the top 3% of the catalogue are Legendary, the next 12% Epic, the next 25% Rare, the rest Common.</li>
-          <li>Pulls prefer games you have not collected yet. When a tier runs dry you can pull duplicates, which show the times pulled.</li>
+          <li>Packs favor uncollected games you can play on PlayBloo. Within the drawn rarity or theme, new games take priority over repeats. You can launch a game as soon as its card is revealed.</li>
         </ul>
         <div className="overflow-x-auto" role="region" aria-label="Rarity odds table" tabIndex={0}>
           <table className="w-full min-w-80 text-sm">

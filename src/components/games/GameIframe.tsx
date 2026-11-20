@@ -1,10 +1,10 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { Play, Maximize2, Minimize2, ExternalLink, Gamepad2, Loader2, RotateCcw, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { addPlayRecord } from "@/lib/play-history";
+import { recordGameLaunch, trackExternalGameClick } from "@/lib/play-history";
 import { shouldBypassImageOptimization } from "@/lib/game-utils";
 
 interface GameIframeProps {
@@ -29,26 +29,22 @@ export function GameIframe({ src, title, gameId, slug, thumbnailUrl, externalUrl
   const playerRef = useRef<HTMLDivElement>(null);
   const hintTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  const trackPlay = () => {
+  const trackPlay = useCallback(() => {
     if (tracked.current) return;
     tracked.current = true;
-    fetch("/api/stats", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ game_id: gameId, type: "play" }),
-    }).catch(() => {});
-    // A play is recorded only after an explicit launch action.
-    addPlayRecord({
-      gameId,
-      slug,
-      title,
-      thumbnailUrl: thumbnailUrl ?? null,
-    });
-  };
+    recordGameLaunch({ gameId, slug, title, thumbnailUrl: thumbnailUrl ?? null });
+  }, [gameId, slug, title, thumbnailUrl]);
 
-  const trackExternalClick = () => {
-    fetch("/api/stats", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ game_id: gameId, type: "external_click" }) }).catch(() => {});
-  };
+  // Gacha launch links use a fragment so the cached detail page serves both entry points.
+  useEffect(() => {
+    if (!src?.trim() || window.location.hash !== "#play-now") return;
+    const frame = requestAnimationFrame(() => {
+      window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+      trackPlay();
+      setShowIframe(true);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [src, trackPlay]);
 
   const showHint = () => {
     setShowWakeHint(true);
@@ -124,7 +120,7 @@ export function GameIframe({ src, title, gameId, slug, thumbnailUrl, externalUrl
   // Launch state: merely opening the detail page never counts as a play.
   if (!showIframe) {
     return (
-      <div className="mx-auto max-w-5xl">
+      <div id="play-now" className="mx-auto max-w-5xl scroll-mt-20">
         <section className="grid gap-5 rounded-xl border bg-card p-4 sm:p-5 md:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] md:items-center md:gap-8">
           <div className="relative hidden aspect-[16/10] w-full overflow-hidden sm:block rounded-lg border bg-muted">
               {thumbnailUrl ? (
@@ -162,7 +158,7 @@ export function GameIframe({ src, title, gameId, slug, thumbnailUrl, externalUrl
                 if (!hasEmbeddedGame && !hasExternalGame) return;
                 trackPlay();
                 if (hasEmbeddedGame) setShowIframe(true);
-                else if (hasExternalGame) { trackExternalClick(); window.open(externalUrl as string, "_blank", "noopener,noreferrer"); }
+                else if (hasExternalGame) { trackExternalGameClick(gameId); window.open(externalUrl as string, "_blank", "noopener,noreferrer"); }
               }}
               disabled={!hasEmbeddedGame && !hasExternalGame}
               aria-describedby="game-launch-note"
@@ -240,7 +236,7 @@ export function GameIframe({ src, title, gameId, slug, thumbnailUrl, externalUrl
           <div className="flex flex-wrap gap-2">
             <Button variant="outline" onClick={retry}><RotateCcw className="mr-2 h-4 w-4" />Reload game</Button>
             <Button variant="outline" onClick={() => { setShowIframe(false); setIsFullscreen(false); setIframeLoading(true); setShowRecovery(false); }}><ArrowLeft className="mr-2 h-4 w-4" />Back to launch</Button>
-            {showRecovery && externalUrl && <a href={externalUrl} target="_blank" rel="noopener noreferrer" onClick={trackExternalClick} className="inline-flex min-h-11 items-center gap-2 px-3 text-sm font-bold text-primary">Open game site<ExternalLink className="h-4 w-4" /></a>}
+            {showRecovery && externalUrl && <a href={externalUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackExternalGameClick(gameId)} className="inline-flex min-h-11 items-center gap-2 px-3 text-sm font-bold text-primary">Open game site<ExternalLink className="h-4 w-4" /></a>}
           </div>
         </div>
       )}

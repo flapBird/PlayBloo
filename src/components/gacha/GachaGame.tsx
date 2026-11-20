@@ -16,6 +16,7 @@ import {
   type GachaCardSummary,
   type GachaState,
 } from "@/lib/gacha-library";
+import { trackExternalGameClick, recordGameLaunch } from "@/lib/play-history";
 import { shouldBypassImageOptimization } from "@/lib/game-utils";
 
 interface GachaGameProps {
@@ -62,15 +63,6 @@ function rollPackSize(): number {
   return 5;
 }
 
-function shuffle<T>(items: T[]): T[] {
-  const copy = [...items];
-  for (let i = copy.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
-}
-
 function toCard(game: GachaPoolGame, isNew: boolean): GachaCardSummary {
   return {
     gameId: game.id,
@@ -84,16 +76,37 @@ function toCard(game: GachaPoolGame, isNew: boolean): GachaCardSummary {
   };
 }
 
-/**
- * Draw one card from `candidates`, preferring games that are not owned yet.
- * Falls back to owned games once a tier runs dry, and those count as duplicates.
- */
-function pickCard(candidates: GachaPoolGame[], owned: Set<string>): GachaCardSummary | null {
-  if (!candidates.length) return null;
-  const fresh = shuffle(candidates.filter((game) => !owned.has(game.id)));
-  if (fresh.length) return toCard(fresh[0], true);
-  const dupe = shuffle(candidates)[0];
-  return toCard(dupe, false);
+function pickGame(candidates: GachaPoolGame[], owned: Set<string>, preferOnSite: boolean) {
+  const fresh = candidates.filter((game) => !owned.has(game.id));
+  const available = fresh.length ? fresh : candidates;
+  const onSite = preferOnSite ? available.filter((game) => game.playsOnSite) : [];
+  const choices = onSite.length ? onSite : available;
+  return choices[Math.floor(Math.random() * choices.length)];
+}
+
+function CardPlayLink({ game, card }: { game?: GachaPoolGame; card: { slug: string; title: string } }) {
+  const external = game?.externalUrl;
+  const className = "inline-flex min-h-9 max-w-full items-center [overflow-wrap:anywhere] text-xs font-bold text-primary hover:underline";
+  if (game && !game.playsOnSite && external) {
+    const host = new URL(external).hostname.replace(/^www\./, "");
+    const site = host.endsWith(".itch.io") ? "itch.io" : host;
+    return (
+      <a href={external} target="_blank" rel="noopener noreferrer" className={className}
+        aria-label={`Play ${card.title} on ${site}`}
+        onClick={() => {
+          recordGameLaunch({ gameId: game.id, slug: game.slug, title: game.title, thumbnailUrl: game.thumbnailUrl });
+          trackExternalGameClick(game.id);
+        }}>
+        Play on {site} ↗
+      </a>
+    );
+  }
+  return (
+    <Link href={`/game/${card.slug}${game?.playsOnSite ? "#play-now" : ""}`} prefetch={false} target="_blank" rel="noopener"
+      className={className} aria-label={`${game?.playsOnSite ? "Play now" : "Game details"} — ${card.title}`}>
+      {game?.playsOnSite ? "Play now →" : "Game details →"}
+    </Link>
+  );
 }
 
 export function GachaGame({ pool, theme, totalGames }: GachaGameProps) {
@@ -116,6 +129,8 @@ export function GachaGame({ pool, theme, totalGames }: GachaGameProps) {
 
   const ownedIds = useMemo(() => new Set((state?.collection || []).map((item) => item.gameId)), [state]);
 
+  const gamesById = useMemo(() => new Map(pool.map((game) => [game.id, game])), [pool]);
+
   const packsLeft = state ? packsRemainingToday(state) : GACHA_PACKS_PER_DAY;
   const lastPack = state?.lastPack || null;
 
@@ -126,37 +141,29 @@ export function GachaGame({ pool, theme, totalGames }: GachaGameProps) {
     const wantThemed = Boolean(theme) && packsBefore === GACHA_PACKS_PER_DAY - 1;
 
     const cards: GachaCardSummary[] = [];
-    let themed = false;
-    if (wantThemed) {
-      const themedPool = pool.filter((game) => game.categorySlug === theme?.slug);
-      if (themedPool.length >= 3) {
-        themed = true;
-        const size = rollPackSize();
-        const workingOwned = new Set(ownedIds);
-        for (let i = 0; i < size; i += 1) {
-          const card = pickCard(themedPool, workingOwned);
-          if (!card) break;
-          workingOwned.add(card.gameId);
-          cards.push(card);
-        }
+    const themedPool = wantThemed ? pool.filter((game) => game.categorySlug === theme?.slug) : [];
+    const themed = themedPool.length >= 3;
+    const candidates = themed ? themedPool : pool;
+    const size = Math.min(rollPackSize(), candidates.length);
+    const targetOnSite = Math.ceil(size * 0.75);
+    const inPack = new Set<string>();
+    let onSiteCount = 0;
+
+    for (let i = 0; i < size; i += 1) {
+      const remaining = candidates.filter((game) => !inPack.has(game.id));
+      let choices = remaining;
+      if (!themed) {
+        const needsRare = i === size - 1 && cards.every((card) => card.rarity === "common");
+        const rarity = needsRare ? "rare" : rollRarity();
+        const tier = remaining.filter((game) => game.rarity === rarity);
+        const fallback = needsRare ? remaining.filter((game) => game.rarity !== "common") : [];
+        if (tier.length) choices = tier;
+        else if (fallback.length) choices = fallback;
       }
-    }
-    if (!cards.length) {
-      const size = rollPackSize();
-      const buckets = new Map<GachaRarity, GachaPoolGame[]>();
-      for (const rarity of GACHA_RARITY_ORDER) buckets.set(rarity, pool.filter((game) => game.rarity === rarity));
-      const workingOwned = new Set(ownedIds);
-      let hasRarePlus = false;
-      for (let i = 0; i < size; i += 1) {
-        // Published odds per card, with a pity floor: a pack never ends without one Rare.
-        const isLast = i === size - 1;
-        const rarity = isLast && !hasRarePlus ? "rare" : rollRarity();
-        if (rarity !== "common") hasRarePlus = true;
-        const card = pickCard(buckets.get(rarity) || [], workingOwned);
-        if (!card) continue;
-        workingOwned.add(card.gameId);
-        cards.push(card);
-      }
+      const game = pickGame(choices, ownedIds, onSiteCount < targetOnSite);
+      cards.push(toCard(game, !ownedIds.has(game.id)));
+      inPack.add(game.id);
+      if (game.playsOnSite) onSiteCount += 1;
     }
     if (!cards.length) return;
 
@@ -249,7 +256,7 @@ export function GachaGame({ pool, theme, totalGames }: GachaGameProps) {
           aria-modal="true"
           aria-label="Pack opening ceremony"
           onClick={phase === "reveal" ? closeCeremony : undefined}
-          className="fixed inset-0 z-[60] flex items-center justify-center overflow-hidden bg-black/90 backdrop-blur-sm"
+          className="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-black/90 backdrop-blur-sm"
         >
           {phase === "burst" ? (
             <div className="relative grid place-items-center">
@@ -265,7 +272,7 @@ export function GachaGame({ pool, theme, totalGames }: GachaGameProps) {
               </div>
             </div>
           ) : (
-            <div className="relative flex flex-col items-center px-4" onClick={(event) => event.stopPropagation()}>
+            <div className="relative my-auto flex flex-col items-center px-4 py-4" onClick={(event) => event.stopPropagation()}>
               <div className="pointer-events-none absolute left-1/2 top-1/2 h-[30rem] w-[30rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/15 blur-3xl" aria-hidden="true" />
               <p className={`relative mb-5 text-sm font-black uppercase tracking-[0.25em] ${lastPack.themed ? "text-amber-400" : "text-primary"}`}>
                 {lastPack.themed ? "Themed pack" : "Pack"} opened
@@ -289,6 +296,7 @@ export function GachaGame({ pool, theme, totalGames }: GachaGameProps) {
                       </div>
                       <span className={`inline-block rounded-md px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wide ${style.chip}`}>{card.rarity}</span>
                       <h3 className="mt-1.5 line-clamp-2 text-sm font-bold leading-snug" title={card.title}>{card.title}</h3>
+                      <CardPlayLink card={card} game={gamesById.get(card.gameId)} />
                     </li>
                   );
                 })}
@@ -344,11 +352,9 @@ export function GachaGame({ pool, theme, totalGames }: GachaGameProps) {
                     {card.rarity}
                   </span>
                   <h3 className="mt-1.5 line-clamp-2 text-sm font-bold leading-snug" title={card.title}>{card.title}</h3>
-                  <div className="mt-1.5 flex items-center justify-between gap-2 text-[11px] text-muted-foreground">
+                  <div className="mt-1.5 flex flex-wrap items-center justify-between gap-x-2 text-[11px] text-muted-foreground">
                     <span className="truncate">{card.categoryName || "Game"}</span>
-                    <Link href={`/game/${card.slug}`} prefetch={false} target="_blank" rel="noopener" className="shrink-0 font-bold text-primary hover:underline">
-                      Play →
-                    </Link>
+                    <CardPlayLink card={card} game={gamesById.get(card.gameId)} />
                   </div>
                 </li>
               );
@@ -387,11 +393,9 @@ export function GachaGame({ pool, theme, totalGames }: GachaGameProps) {
                       {item.rarity}
                     </span>
                     <h3 className="mt-1.5 line-clamp-2 text-sm font-bold leading-snug" title={item.title}>{item.title}</h3>
-                    <div className="mt-1.5 flex items-center justify-between gap-2 text-[11px] text-muted-foreground">
+                    <div className="mt-1.5 flex flex-wrap items-center justify-between gap-x-2 text-[11px] text-muted-foreground">
                       <span>{item.pullCount > 1 ? `×${item.pullCount}` : (item.categoryName || "Game")}</span>
-                      <Link href={`/game/${item.slug}`} prefetch={false} target="_blank" rel="noopener" className="shrink-0 font-bold text-primary hover:underline">
-                        Play →
-                      </Link>
+                      <CardPlayLink card={item} game={gamesById.get(item.gameId)} />
                     </div>
                   </li>
                 );
