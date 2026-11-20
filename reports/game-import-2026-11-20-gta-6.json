@@ -1,0 +1,54 @@
+{
+  "id": "8a34ff88-1840-4ee1-b037-ab112a28606d",
+  "publishedAt": "2026-11-20T10:55:24.275Z",
+  "oldTimestampsChecked": 1287,
+  "fields": {
+    "title": "Grand Theft Auto VI",
+    "slug": "gta-6",
+    "meta_title": "GTA 6 (Grand Theft Auto VI) – Story and Platforms",
+    "meta_description": "Meet Jason and Lucia in GTA 6, explore Vice City and Leonida, and visit Rockstar Games for official trailers and purchase options on PS5 and Xbox Series X|S.",
+    "description": "In Grand Theft Auto VI (GTA 6), a job that looks like easy money pulls Jason Duval and Lucia Caminos into a conspiracy that reaches across Leonida. Jason has been running drugs in the Keys. Lucia is out of prison and wants a different life. Their best chance of getting through the fallout depends on how much they can trust each other.\n\nVice City anchors the story, but the state stretches well beyond its beachfront hotels. The islands of the Leonida Keys give way to the wetlands of Grassrivers and the worn-down port town of Port Gellhorn. Rockstar's official site pairs these places with character profiles, trailers and a gallery of in-game scenes.",
+    "short_description": "Follow Jason and Lucia from Vice City into the wider state of Leonida in Rockstar’s open-world crime adventure for PS5 and Xbox Series X|S.",
+    "how_to_play": "Select Open game site to visit Rockstar Games. Choose Buy Now and select PlayStation 5 or Xbox Series X|S to find the edition for your console. The single-player story runs on the console.",
+    "features": "Two leads share a crime story set in Vice City and the surrounding state of Leonida. Explore city streets, coastal islands and wetlands, with an original score and in-game radio stations.",
+    "publisher": "Rockstar Games",
+    "developer": "Rockstar Games",
+    "release_date": "2026-11-19",
+    "platforms": [
+      "PlayStation 5",
+      "Xbox Series X|S"
+    ],
+    "development_status": "released",
+    "monetization": "paid",
+    "external_url": "https://www.rockstargames.com/VI",
+    "official_website_url": "https://www.rockstargames.com/VI",
+    "source_type": "official",
+    "source_url": "https://www.rockstargames.com/VI",
+    "original_game_url": "https://www.rockstargames.com/VI",
+    "iframe_url": null,
+    "thumbnail_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/2026-11-20/gta-6.webp",
+    "content_verified": true,
+    "last_verified_at": "2026-11-20T10:55:09.938Z",
+    "sources": [
+      {
+        "type": "official",
+        "url": "https://www.rockstargames.com/VI",
+        "verifiedAt": "2026-11-20T10:55:09.938Z"
+      },
+      {
+        "type": "official",
+        "url": "https://www.rockstargames.com/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available",
+        "verifiedAt": "2026-11-20T10:55:09.938Z"
+      },
+      {
+        "type": "guide",
+        "url": "https://playbloo.net/guides/gta-6",
+        "verifiedAt": "2026-11-20T10:55:09.938Z"
+      }
+    ]
+  },
+  "categories": [
+    "action",
+    "adventure"
+  ]
+}

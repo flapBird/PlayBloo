@@ -198,6 +198,7 @@ export default async function GamePage({ params }: Props) {
         description={game.content_verified ? game.description || "" : getMetaDescription(null, game.title)}
         url={`${SITE_URL}/game/${game.slug}`}
         image={game.thumbnail_url}
+        isPaid={game.monetization === "paid"}
       />
 
       {/* Game Header */}

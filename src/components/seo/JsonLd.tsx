@@ -78,6 +78,7 @@ export function GameJsonLd({
   playMode = "SinglePlayer",
   operatingSystem = "Any",
   applicationCategory = "GameApplication",
+  isPaid = false,
 }: {
   name: string;
   description: string;
@@ -87,6 +88,7 @@ export function GameJsonLd({
   playMode?: string;
   operatingSystem?: string;
   applicationCategory?: string;
+  isPaid?: boolean;
 }) {
   return (
     <JsonLd
@@ -100,7 +102,7 @@ export function GameJsonLd({
         playMode,
         operatingSystem,
         applicationCategory,
-        offers: {
+        offers: isPaid ? undefined : {
           "@type": "Offer",
           price: "0",
           priceCurrency: "USD",
