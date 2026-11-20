@@ -161,6 +161,10 @@ OpenNext 内置 `--rclone` 选项：预热改走 R2 的 S3 端点（`<account>.r
 
 每次部署在新 buildId 命名空间下全量写入缓存，旧命名空间的条目不会自动删除——临时上传 Worker 与适配器都没有清理逻辑，R2 会以每次部署约 450 MB 的速度累积死数据。`scripts/cleanup-r2-cache.mjs` 删除 R2 `incremental-cache/` 前缀下除当前 buildId 外的所有条目，已接入 `deploy:rclone` 尾部自动运行，首次执行会把历史上积累的旧构建一次清完。它复用 rclone 直传的 S3 凭据；当前构建的 buildId 不在桶中时拒绝删除任何内容，防止桶配置错误时误清线上缓存。删除本身不计额度（R2 DELETE 属免费操作），仅列对象的 LIST 请求按次计入 Class A（每千条对象约一次）；`node scripts/cleanup-r2-cache.mjs --dry-run` 可预览将删除的构建及体量。默认 `npm run deploy`（Worker 路径）不执行清理，需要时手动运行上述脚本。
 
+2026-11-20 的一次部署中，清理步骤在 wrangler 切版本（部署记录已「就绪」）之后零输出转圈 10+ 分钟，最终被手动取消；部署本身不受影响（预热在切版本之前完成）。2026-11-21 定案根因：脚本给旧命名空间按最后写入时间排名时，rclone 解析对象 ModTime 的调用（`lsf --format t`、`lsjson`）会在 R2 S3 端点上**对每个对象补发一次顺序 HEAD**（`--dump requests` 实证一行输出一个 HEAD，外网约 1 秒一个），扫一遍 ~7600 个对象的命名空间按小时计；不带 mtime 的 rclone 调用（路径列举、`size`、`purge`）不受影响。修复：排名扫描绕开 rclone，直接签名调用 S3 ListObjectsV2（LastModified 内联在响应里，十来个分页 GET，秒级完成）；保留的 rclone 调用统一带步骤日志与 3/5 分钟硬超时（超时自动重试一次），再出现卡顿会在构建日志里指明卡在哪一步并快速失败退出，不会再无限转圈。
+
+清理相关的实测备忘（2026-11-21）：当前规模每个命名空间约 7.6k keys / ~550 MiB；`rclone size` 的人类可读输出形如「7.647k (7647)」，脚本取括号内精确值做展示。「保留最近写入的 1 个旧命名空间」的回滚语义已实测验证：上一代命名空间的最新写入恰好停在旧版本被切换下线的时刻（线上 ISR 重验证持续写入当前命名空间，被替换后即停），因此按 mtime 排名选出的旧命名空间就是回滚后会读到的那个。
+
 ### REST API 直传（无 S3 Token 时的兜底）
 
 改用 `node scripts/populate-r2-cache.mjs` 走 Cloudflare REST API 直传：遇到 429 按 `retry-after` 全局退避，写入幂等、可中断续传。R2 REST API 对对象写入有速率限制，全量预热约需一小时；配额耗尽时返回 429，凭据过期时返回 401（跑一次 `npx wrangler whoami` 即可刷新）。REST API 请求同样不占 Workers 额度，但速度远慢于 rclone。
