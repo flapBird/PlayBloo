@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Dices, Gamepad2, MoonStar, Share2, Sparkles, Undo2 } from "lucide-react";
 import { GACHA_PACKS_PER_DAY } from "@/lib/constants";
-import { GACHA_RARITIES, GACHA_RARITY_ORDER, type GachaPoolGame, type GachaRarity } from "@/lib/gacha-shared";
+import { drawGachaGames, GACHA_RARITIES, GACHA_RARITY_ORDER, type GachaPoolGame, type GachaRarity } from "@/lib/gacha-shared";
 import {
   clearGachaCollection,
   gachaDayKey,
@@ -48,14 +48,6 @@ const RARITY_STYLES: Record<GachaRarity, { frame: string; chip: string; glow: st
   },
 };
 
-function rollRarity(): GachaRarity {
-  const roll = Math.random() * 100;
-  if (roll < 3) return "legendary";
-  if (roll < 15) return "epic";
-  if (roll < 40) return "rare";
-  return "common";
-}
-
 function rollPackSize(): number {
   const roll = Math.random();
   if (roll < 0.2) return 3;
@@ -74,14 +66,6 @@ function toCard(game: GachaPoolGame, isNew: boolean): GachaCardSummary {
     isNew,
     duplicate: !isNew,
   };
-}
-
-function pickGame(candidates: GachaPoolGame[], owned: Set<string>, preferOnSite: boolean) {
-  const fresh = candidates.filter((game) => !owned.has(game.id));
-  const available = fresh.length ? fresh : candidates;
-  const onSite = preferOnSite ? available.filter((game) => game.playsOnSite) : [];
-  const choices = onSite.length ? onSite : available;
-  return choices[Math.floor(Math.random() * choices.length)];
 }
 
 function CardPlayLink({ game, card }: { game?: GachaPoolGame; card: { slug: string; title: string } }) {
@@ -140,31 +124,10 @@ export function GachaGame({ pool, theme, totalGames }: GachaGameProps) {
     const packsBefore = GACHA_PACKS_PER_DAY - packsLeft;
     const wantThemed = Boolean(theme) && packsBefore === GACHA_PACKS_PER_DAY - 1;
 
-    const cards: GachaCardSummary[] = [];
     const themedPool = wantThemed ? pool.filter((game) => game.categorySlug === theme?.slug) : [];
-    const themed = themedPool.length >= 3;
-    const candidates = themed ? themedPool : pool;
-    const size = Math.min(rollPackSize(), candidates.length);
-    const targetOnSite = Math.ceil(size * 0.75);
-    const inPack = new Set<string>();
-    let onSiteCount = 0;
-
-    for (let i = 0; i < size; i += 1) {
-      const remaining = candidates.filter((game) => !inPack.has(game.id));
-      let choices = remaining;
-      if (!themed) {
-        const needsRare = i === size - 1 && cards.every((card) => card.rarity === "common");
-        const rarity = needsRare ? "rare" : rollRarity();
-        const tier = remaining.filter((game) => game.rarity === rarity);
-        const fallback = needsRare ? remaining.filter((game) => game.rarity !== "common") : [];
-        if (tier.length) choices = tier;
-        else if (fallback.length) choices = fallback;
-      }
-      const game = pickGame(choices, ownedIds, onSiteCount < targetOnSite);
-      cards.push(toCard(game, !ownedIds.has(game.id)));
-      inPack.add(game.id);
-      if (game.playsOnSite) onSiteCount += 1;
-    }
+    const themed = themedPool.length >= 3 && themedPool.some((game) => game.playsOnSite);
+    const games = drawGachaGames(themed ? themedPool : pool, ownedIds, rollPackSize(), themed);
+    const cards = games.map((game) => toCard(game, !ownedIds.has(game.id)));
     if (!cards.length) return;
 
     setState(recordGachaPack({ dateKey, themed, cards }));

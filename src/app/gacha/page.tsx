@@ -9,11 +9,11 @@ export const revalidate = 3600;
 // " | PlayBloo" suffix; the description stays inside 160 chars.
 export const metadata: Metadata = {
   title: "Game Gacha: Draw Free Browser Games Daily",
-  description: "Draw free browser games as collectible cards. Three packs a day, four rarity tiers with published odds, and a collection saved in your browser.",
+  description: "Draw free browser games as collectible cards. Three packs a day, four rarity tiers, and games you can launch on PlayBloo.",
   alternates: { canonical: "/gacha" },
   openGraph: {
     title: "Game Gacha: Draw Free Browser Games Daily | PlayBloo",
-    description: "Draw free browser games as collectible cards. Three packs a day, four rarity tiers with published odds, and a collection saved in your browser.",
+    description: "Draw free browser games as collectible cards. Three packs a day, four rarity tiers, and games you can launch on PlayBloo.",
     url: "/gacha",
     type: "website",
   },
@@ -35,7 +35,7 @@ export default async function GachaPage() {
       <GachaGame pool={pool} theme={theme} totalGames={totalGames} />
 
       <section aria-labelledby="gacha-rules" className="mt-12 space-y-4 rounded-2xl border bg-card/50 p-5 sm:p-6">
-        <h2 id="gacha-rules" className="text-lg font-extrabold tracking-tight">How it works, and the odds</h2>
+        <h2 id="gacha-rules" className="text-lg font-extrabold tracking-tight">How packs are drawn</h2>
         <ul className="list-disc space-y-1.5 pl-5 text-sm text-muted-foreground">
           <li>Three free packs per day, refilled at midnight in your device&apos;s timezone. Each pack holds 3–5 games.</li>
           {theme && (
@@ -43,16 +43,16 @@ export default async function GachaPage() {
               The day&apos;s final pack is the themed pack and draws entirely from <strong className="text-foreground">{theme.name}</strong>; the featured category rotates daily. The mix of rarities depends on that category.
             </li>
           )}
-          <li>Standard packs roll the odds below, with a guaranteed Rare or better if the preceding cards are all Common.</li>
+          <li>When available, at least 2 cards in a 3-card pack, 3 in a 4-card pack, and 4 in a 5-card pack play on PlayBloo.</li>
           <li>A card&apos;s rarity reflects real interest across PlayBloo: games are ranked by total plays, and the top 3% of the catalogue are Legendary, the next 12% Epic, the next 25% Rare, the rest Common.</li>
-          <li>Packs favor uncollected games you can play on PlayBloo. Within the drawn rarity or theme, new games take priority over repeats. You can launch a game as soon as its card is revealed.</li>
+          <li>On-site slots favor games you haven’t collected. Standard packs use the weights below among eligible tiers and include a Rare or better when available.</li>
         </ul>
-        <div className="overflow-x-auto" role="region" aria-label="Rarity odds table" tabIndex={0}>
+        <div className="overflow-x-auto" role="region" aria-label="Rarity weights table" tabIndex={0}>
           <table className="w-full min-w-80 text-sm">
             <thead>
               <tr className="border-b text-left text-xs uppercase tracking-wide text-muted-foreground">
                 <th scope="col" className="py-2 pr-4">Rarity</th>
-                <th scope="col" className="py-2 pr-4">Chance per card</th>
+                <th scope="col" className="py-2 pr-4">Base weight</th>
                 <th scope="col" className="py-2">What it means</th>
               </tr>
             </thead>
@@ -60,7 +60,7 @@ export default async function GachaPage() {
               {GACHA_RARITIES.map((rarity) => (
                 <tr key={rarity.id} className="border-b last:border-0">
                   <th scope="row" className="py-2 pr-4 font-bold">{rarity.label}</th>
-                  <td className="py-2 pr-4 tabular-nums">{rarity.odds}%</td>
+                  <td className="py-2 pr-4 tabular-nums">{rarity.odds}</td>
                   <td className="py-2 text-muted-foreground">
                     {rarity.id === "legendary" && "Top 3% most-played games in the catalogue"}
                     {rarity.id === "epic" && "Next 12% of the catalogue by plays"}

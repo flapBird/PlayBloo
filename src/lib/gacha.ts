@@ -12,7 +12,7 @@ import { GACHA_RARITIES, GACHA_RARITY_ORDER, type GachaData, type GachaPoolGame,
  * game becomes a card whose rarity reflects how often it is played across
  * PlayBloo (a play-count percentile), so rarity follows real interest instead
  * of a hand-picked list. Drawing itself happens in the browser; the server
- * only ships the pool, today's theme and the published odds.
+ * only ships the pool, today's theme and the rarity weights.
  */
 
 /** Catalogue share covered by each rarity band, top of the ranking first. */
@@ -92,8 +92,14 @@ export async function getGachaData(): Promise<GachaData> {
   const counts = { legendary: 0, epic: 0, rare: 0, common: 0 } as Record<GachaRarity, number>;
   for (const card of pool) counts[card.rarity] += 1;
 
+  const onSiteByCategory = new Map<string, number>();
+  for (const game of pool) {
+    if (game.playsOnSite && game.categorySlug) {
+      onSiteByCategory.set(game.categorySlug, (onSiteByCategory.get(game.categorySlug) || 0) + 1);
+    }
+  }
   const eligibleThemes = catalog.categories
-    .filter((category) => (categoryGameCounts.get(category.id) || 0) >= THEME_MIN_GAMES)
+    .filter((category) => (categoryGameCounts.get(category.id) || 0) >= THEME_MIN_GAMES && (onSiteByCategory.get(category.slug) || 0) >= 4)
     .map((category) => ({ slug: category.slug, name: category.name }))
     .sort((a, b) => a.slug.localeCompare(b.slug));
 

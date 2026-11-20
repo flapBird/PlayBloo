@@ -15,7 +15,7 @@ PlayBloo's public content is written in English. Game pages provide researched i
 - [Game Series](https://playbloo.net/series): Browse related game collections in their intended order.
 - [Game Guides](https://playbloo.net/guides): Release dates, beta access, comparisons and help getting started, including console and PC games.
 - [Submit a Game](https://playbloo.net/submit-game): Suggest a game for review; available beside Guides in the main navigation.
-- [Game Gacha](https://playbloo.net/gacha): Draw free daily packs of collectible cards, each one a real browser game from the catalog. Three packs per day with standard-pack rarity odds (Common 60%, Rare 25%, Epic 12%, Legendary 3%, rarity following each game's play-count rank), a daily themed pack, and a collection saved in the visitor's browser. Within the drawn rarity or theme, packs favor uncollected games playable on PlayBloo. Revealed cards can launch the on-site player or open the external game site.
+- [Game Gacha](https://playbloo.net/gacha): Draw free daily packs of collectible cards, each one a real browser game from the catalog. Three packs per day, with collections saved in the browser. When available, 2 of 3, 3 of 4, or 4 of 5 slots are reserved for on-site games. Eligible themes have at least four on-site games. Standard packs weight eligible tiers after selecting play mode and preferring uncollected games (Common 60, Rare 25, Epic 12, Legendary 3). Revealed cards can launch the on-site player or open the external game site.
 
 ## Core Categories
 
