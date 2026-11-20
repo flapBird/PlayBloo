@@ -1,0 +1,101 @@
+{
+  "published": 2,
+  "oldCatalogTimestampsChecked": 1288,
+  "oldSitemapTimestampsChecked": 120,
+  "games": [
+    {
+      "id": "92684f28-9453-4cd9-b640-e74aaaabf0d5",
+      "publishedAt": "2026-11-20T11:14:39.085Z",
+      "fields": {
+        "slug": "krillion-sports",
+        "title": "Krillion Sports",
+        "iframe_url": "https://unlimitedkrillion.com/packs/sports/?embed=1",
+        "external_url": "https://unlimitedkrillion.com/packs/sports/",
+        "source_url": "https://unlimitedkrillion.com/packs/sports/",
+        "original_game_url": "https://unlimitedkrillion.com/packs/sports/",
+        "thumbnail_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/2026-11-20/krillion-sports.webp",
+        "description": "How many different ways can you answer a tennis prompt? An ace, a let and a tiebreak all belong to the sport, but the first word you think of might also be everyone else's first choice. Krillion Sports rewards the less obvious answers in a seven-prompt trivia dive.\n\nThis free, fan-made Unlimited Krillion pack ranges beyond player names. A dive can ask for a Formula 1 driver, a former NBA arena, a Winter Olympic event or a position in a team sport. Each prompt draws on a different part of your sports knowledge.",
+        "short_description": "Recall athletes, stadiums and sporting terms in seven timed trivia prompts. A less obvious correct answer takes your dive deeper.",
+        "meta_description": "Recall athletes, stadiums and sporting terms in seven timed trivia prompts. A less obvious correct answer takes your dive deeper.",
+        "features": "Seven sports prompts per dive, with categories covering athletes, venues, tournaments and sporting vocabulary. Rarity-based scoring turns each accepted answer into a change in depth.",
+        "tips": "Read the noun in the prompt first. A question about a soccer club calls for a team name, while a question about a stadium calls for a venue. When former teams or arenas count, think back to a season you followed before starting to type.",
+        "how_to_play": "Select Start dive and read the first prompt. Think of one matching answer before typing. The first keystroke starts the 25-second clock. Submit with Dive, check your result and select Next prompt to continue through all seven.",
+        "controls": "Click or tap Start dive. Type a name or term in the answer box, use Dive to submit it, and use Next prompt to advance.",
+        "platforms": [
+          "browser"
+        ],
+        "monetization": "free-with-ads",
+        "last_verified_at": "2026-11-20T11:14:36.785Z",
+        "sources": [
+          {
+            "type": "game",
+            "url": "https://unlimitedkrillion.com/packs/sports/",
+            "verifiedAt": "2026-11-20T11:14:36.785Z"
+          }
+        ],
+        "content_verified": true
+      },
+      "categories": [
+        "trivia",
+        "sports"
+      ],
+      "coverBytes": 51072,
+      "verification": {
+        "title": "Krillion Sports - Play Here | PlayBloo",
+        "titleLength": 38,
+        "descriptionLength": 129,
+        "prompt": "Name a baseball term",
+        "builtSitemapLastmod": "2026-11-20T11:14:39.085Z",
+        "liveSitemapLastmod": null,
+        "liveNewGamesListed": true
+      }
+    },
+    {
+      "id": "b0ba5391-bc07-4bdb-affe-68634eac4e30",
+      "publishedAt": "2026-11-20T11:14:50.891Z",
+      "fields": {
+        "slug": "krillion-geography",
+        "title": "Krillion Geography",
+        "iframe_url": "https://unlimitedkrillion.com/packs/geography/?embed=1",
+        "external_url": "https://unlimitedkrillion.com/packs/geography/",
+        "source_url": "https://unlimitedkrillion.com/packs/geography/",
+        "original_game_url": "https://unlimitedkrillion.com/packs/geography/",
+        "thumbnail_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/2026-11-20/krillion-geography.webp",
+        "description": "Krillion Geography turns a mental map into a trivia game. When a prompt asks for a country in Europe, you choose which country to name. The challenge is finding a correct answer that earns more depth than the obvious choice.\n\nThe seven prompts in this fan-made Unlimited Krillion pack can change scale from a whole continent to a single state. One may ask for a landlocked country, another for a Japanese prefecture or a river in the United States. Physical features such as straits, deserts and peninsulas sit alongside cities and capitals.",
+        "short_description": "Name countries, capitals, rivers and islands in a seven-prompt geography dive. Less common correct answers take you farther below the surface.",
+        "meta_description": "Name countries, capitals, rivers and islands in a seven-prompt geography dive. Less common correct answers take you farther below the surface.",
+        "features": "Seven geography prompts per dive. The question bank mixes political boundaries, towns and cities with rivers, mountains and coastal features. Correct answers earn depth according to rarity.",
+        "tips": "Use the time before your first keystroke to narrow the map. For a river in Europe, picture one coastline and trace a river inland. Check the geographic qualifier before submitting: a national capital and a US state capital are different prompts.",
+        "how_to_play": "Select Start dive and read the first prompt. Think of one matching answer before typing. The first keystroke starts the 25-second clock. Submit with Dive, check your result and select Next prompt to continue through all seven.",
+        "controls": "Click or tap Start dive. Type a name or term in the answer box, use Dive to submit it, and use Next prompt to advance.",
+        "platforms": [
+          "browser"
+        ],
+        "monetization": "free-with-ads",
+        "last_verified_at": "2026-11-20T11:14:47.309Z",
+        "sources": [
+          {
+            "type": "game",
+            "url": "https://unlimitedkrillion.com/packs/geography/",
+            "verifiedAt": "2026-11-20T11:14:47.309Z"
+          }
+        ],
+        "content_verified": true
+      },
+      "categories": [
+        "trivia",
+        "educational"
+      ],
+      "coverBytes": 48424,
+      "verification": {
+        "title": "Krillion Geography - Play Here | PlayBloo",
+        "titleLength": 41,
+        "descriptionLength": 142,
+        "prompt": "Name a river",
+        "builtSitemapLastmod": "2026-11-20T11:14:50.891Z",
+        "liveSitemapLastmod": null,
+        "liveNewGamesListed": true
+      }
+    }
+  ]
+}
