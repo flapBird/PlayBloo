@@ -36,6 +36,9 @@ async function getStats() {
 
 export default async function AdminDashboard() {
   const stats = await getStats();
+  // Set by the OpenNext server bundle at startup (`.open-next/server-functions`),
+  // and used as the R2 incremental-cache namespace for this deployment.
+  const r2BuildId = process.env.OPEN_NEXT_BUILD_ID ?? null;
 
   return (
     <div className="space-y-8">
@@ -61,6 +64,25 @@ export default async function AdminDashboard() {
           <p className="text-sm text-muted-foreground">Series</p>
           <p className="text-3xl font-bold mt-1">{stats.totalSeries}</p>
         </div>
+      </div>
+
+      <div className="rounded-xl border bg-card p-6">
+        <h2 className="font-semibold mb-1">R2 Cache Version</h2>
+        <p className="text-sm text-muted-foreground">
+          Incremental-cache namespace currently read by the deployed build.
+        </p>
+        {r2BuildId ? (
+          <div className="mt-3 space-y-1">
+            <p className="font-mono text-lg font-semibold break-all">{r2BuildId}</p>
+            <p className="font-mono text-xs text-muted-foreground break-all">
+              r2:playbloo-next-cache/incremental-cache/{r2BuildId}
+            </p>
+          </div>
+        ) : (
+          <p className="mt-3 text-sm text-muted-foreground">
+            Unavailable — not running through an OpenNext build (local dev).
+          </p>
+        )}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
