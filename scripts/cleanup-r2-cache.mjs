@@ -19,6 +19,7 @@
 //
 // Usage: node scripts/cleanup-r2-cache.mjs [--dry-run]
 
+import { createHash, createHmac } from "node:crypto";
 import { mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -41,6 +42,101 @@ const BUCKET = process.env.R2_BUCKET_NAME || "playbloo-next-cache";
 const CACHE_DIR = process.env.OPEN_NEXT_CACHE_DIR || ".open-next/cache";
 const PREFIX = "incremental-cache";
 const DRY_RUN = process.argv.includes("--dry-run");
+
+// AWS SigV4 signing for GET requests against the R2 S3 endpoint (path-style,
+// service "s3", region "auto" — R2's fixed region).
+function awsV4Sign({ method, path, query, host, amzDate, accessKey, secretKey }) {
+  // RFC 3986 strict encoding: encodeURIComponent leaves !~*'() unescaped.
+  const encode = (value) =>
+    encodeURIComponent(String(value)).replace(/[!'()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
+  const canonicalQuery = Object.entries(query)
+    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+    .map(([key, value]) => `${encode(key)}=${encode(value)}`)
+    .join("&");
+  const canonicalRequest = [
+    method,
+    path,
+    canonicalQuery,
+    `host:${host}`,
+    "x-amz-content-sha256:UNSIGNED-PAYLOAD",
+    `x-amz-date:${amzDate}`,
+    "",
+    "host;x-amz-content-sha256;x-amz-date",
+    "UNSIGNED-PAYLOAD",
+  ].join("\n");
+  const dateStamp = amzDate.slice(0, 8);
+  const stringToSign = [
+    "AWS4-HMAC-SHA256",
+    amzDate,
+    `${dateStamp}/auto/s3/aws4_request`,
+    createHash("sha256").update(canonicalRequest).digest("hex"),
+  ].join("\n");
+  const hmac = (key, value) => createHmac("sha256", key).update(value).digest();
+  const signingKey = hmac(hmac(hmac(hmac(`AWS4${secretKey}`, dateStamp), "auto"), "s3"), "aws4_request");
+  const signature = createHmac("sha256", signingKey).update(stringToSign).digest("hex");
+  return {
+    canonicalQuery,
+    authorization:
+      `AWS4-HMAC-SHA256 Credential=${accessKey}/${dateStamp}/auto/s3/aws4_request, ` +
+      "SignedHeaders=host;x-amz-content-sha256;x-amz-date, " +
+      `Signature=${signature}`,
+  };
+}
+
+// Newest object mtime (epoch ms, 0 when empty) under a prefix, via direct
+// paginated ListObjectsV2 requests. The stale-namespace ranking needs this,
+// and going through rclone is not an option: asking rclone for object
+// modtimes (`lsf --format t`, `lsjson`) makes it resolve ModTime with one
+// sequential HEAD per object on the R2 S3 endpoint (confirmed with
+// `--dump requests`: one HEAD per output line at ~1 s each over WAN), i.e.
+// hours per ~8000-object namespace. That is what silently stalled the
+// 2026-11-20 deploy cleanup for 10+ minutes. ListObjectsV2 responses carry
+// LastModified inline, so a namespace scan is a handful of GETs here.
+async function listNewestMtime({ accountId, bucket, accessKey, secretKey, prefix }) {
+  const host = `${accountId}.r2.cloudflarestorage.com`;
+  const fetchPage = async (query) => {
+    const amzDate = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+    const { canonicalQuery, authorization } = awsV4Sign({
+      method: "GET",
+      path: `/${bucket}`,
+      query,
+      host,
+      amzDate,
+      accessKey,
+      secretKey,
+    });
+    const response = await fetch(`https://${host}/${bucket}?${canonicalQuery}`, {
+      headers: { Authorization: authorization, "x-amz-content-sha256": "UNSIGNED-PAYLOAD", "x-amz-date": amzDate },
+      signal: AbortSignal.timeout(30_000),
+    });
+    if (!response.ok) {
+      throw new Error(`ListObjectsV2 ${response.status}: ${(await response.text()).slice(0, 300)}`);
+    }
+    return response.text();
+  };
+
+  const query = { "list-type": "2", "max-keys": "1000", prefix };
+  let max = 0;
+  for (let page = 0; page < 500; page++) {
+    let xml;
+    try {
+      xml = await fetchPage(query);
+    } catch {
+      // One retry per page, mirroring the rclone run() helper: a stalled or
+      // throttled request usually succeeds on a fresh attempt.
+      xml = await fetchPage(query);
+    }
+    for (const block of xml.matchAll(/<Contents>([\s\S]*?)<\/Contents>/g)) {
+      const mtime = Date.parse(/<LastModified>([^<]+)<\/LastModified>/.exec(block[1])?.[1] ?? "");
+      if (Number.isFinite(mtime) && mtime > max) max = mtime;
+    }
+    if (!/<IsTruncated>true<\/IsTruncated>/.test(xml)) return max;
+    const token = /<NextContinuationToken>([^<]+)<\/NextContinuationToken>/.exec(xml)?.[1];
+    if (!token) throw new Error(`ListObjectsV2 truncated but no continuation token for ${prefix}`);
+    query["continuation-token"] = token;
+  }
+  throw new Error(`ListObjectsV2 pagination did not terminate for ${prefix} (>500k keys?)`);
+}
 
 async function currentBuildId() {
   let entries;
@@ -85,15 +181,33 @@ async function main() {
   // `s3-no-check-bucket`: the R2 token is scoped to Object Read & Write, and
   // rclone's bucket probe (CreateBucket idempotency check) is denied with 403
   // for write operations — the bucket always exists here.
-  const run = (command, target, flags = {}) =>
+  //
+  // Every call logs its start and runs under a hard timeout with one retry:
+  // a stalled S3 call used to hang the whole deploy with zero output
+  // (2026-11-20: the build spun 10+ minutes on a stuck LIST and had to be
+  // cancelled manually). Normal calls take seconds; listing gets 3 min and
+  // purge 5 min — an order of magnitude of headroom, and even a double
+  // timeout stays clear of the CI build timeout.
+  const LIST_TIMEOUT_MS = 3 * 60 * 1000;
+  const PURGE_TIMEOUT_MS = 5 * 60 * 1000;
+
+  const runOnce = (command, target, flags, timeoutMs) =>
     new Promise((resolve, reject) => {
       const proc = rclone(command, target, { ...flags, "s3-no-check-bucket": true, env });
       let stdout = "";
       let stderr = "";
+      const timer = setTimeout(() => {
+        proc.kill("SIGKILL");
+        reject(new Error(`rclone ${command} ${target} timed out after ${Math.round(timeoutMs / 1000)}s`));
+      }, timeoutMs);
       proc.stdout.on("data", (chunk) => (stdout += chunk));
       proc.stderr.on("data", (chunk) => (stderr += chunk));
-      proc.on("error", reject);
+      proc.on("error", (error) => {
+        clearTimeout(timer);
+        reject(error);
+      });
       proc.on("close", (code) => {
+        clearTimeout(timer);
         if (code === 0) resolve(stdout);
         else
           reject(
@@ -101,6 +215,20 @@ async function main() {
           );
       });
     });
+
+  const run = async (command, target, flags = {}) => {
+    console.log(`rclone ${command} ${target}`);
+    const timeoutMs = command === "purge" ? PURGE_TIMEOUT_MS : LIST_TIMEOUT_MS;
+    try {
+      return await runOnce(command, target, flags, timeoutMs);
+    } catch (error) {
+      // Only a hung call is worth retrying — a fresh process usually picks up
+      // a working connection again. Other failures are real errors.
+      if (!(error instanceof Error) || !error.message.includes("timed out")) throw error;
+      console.warn(`rclone ${command} ${target} timed out after ${Math.round(timeoutMs / 1000)}s; retrying once`);
+      return runOnce(command, target, flags, timeoutMs);
+    }
+  };
 
   try {
     const listing = (await run("lsf", `${remote}/${PREFIX}`, { "dirs-only": true }))
@@ -134,22 +262,14 @@ async function main() {
     const newestMtime = new Map(
       await Promise.all(
         stale.map(async (id) => {
-          // `lsf --format t` prints "mtime;key" per line. Scanning one
-          // namespace is a few seconds (S3 lists 1000 keys per request).
-          const out = await run("lsf", `${remote}/${PREFIX}/${id}/`, {
-            "files-only": true,
-            format: "t",
+          console.log(`scanning ${PREFIX}/${id}/ for newest object mtime`);
+          const max = await listNewestMtime({
+            accountId: ACCOUNT_ID,
+            bucket: BUCKET,
+            accessKey,
+            secretKey,
+            prefix: `${PREFIX}/${id}/`,
           });
-          let max = 0;
-          for (const line of out.split("\n")) {
-            if (!line) continue;
-            // "2026-01-02 15:04:05.000000000;key" → epoch ms, truncated to
-            // milliseconds. rclone prints local time; all namespaces are
-            // compared on the same machine and are hours-to-days apart, so
-            // the shared timezone offset cancels out in the ordering.
-            const t = Date.parse(line.split(";")[0].replace(" ", "T").slice(0, 23));
-            if (Number.isFinite(t) && t > max) max = t;
-          }
           return [id, max];
         })
       )
@@ -180,7 +300,12 @@ async function main() {
         while (next < toDelete.length) {
           const id = toDelete[next++];
           const size = (await run("size", `${remote}/${PREFIX}/${id}`)).trim();
-          const objects = /Total objects:\s*(\d+)/.exec(size)?.[1] ?? "?";
+          // rclone prints human-readable counts ("7.647k (7647)"); prefer the
+          // exact count in parentheses over the rounded prefix.
+          const objects =
+            /Total objects:\s*[\d.]+k?\s*\((\d+)\)/.exec(size)?.[1] ??
+            /Total objects:\s*(\d+)/.exec(size)?.[1] ??
+            "?";
           const bytes = /Total size:\s*(.+)/.exec(size)?.[1] ?? "?";
           if (DRY_RUN) {
             console.log(`[dry-run] would purge ${PREFIX}/${id} (${objects} objects, ${bytes})`);
