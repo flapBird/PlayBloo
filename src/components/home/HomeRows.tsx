@@ -17,12 +17,11 @@ const ROW_DISPLAY = 12;
 interface HomeRowProps {
   title: string;
   browseHref?: string;
-  dateField?: "added" | "released";
   games: GameCardGame[];
   failed: boolean;
 }
 
-function HomeRow({ title, browseHref, dateField = "added", games, failed }: HomeRowProps) {
+function HomeRow({ title, browseHref, games, failed }: HomeRowProps) {
   return (
     <section className="home-row" aria-label={title}>
       <div className="home-row-head">
@@ -41,7 +40,7 @@ function HomeRow({ title, browseHref, dateField = "added", games, failed }: Home
         <div className="home-row-track">
           {games.map((game, index) => (
             <div className="home-row-item" key={game.id}>
-              <GameCard game={game} eagerImage={index < 4} showDate={dateField === "released"} dateField={dateField} />
+              <GameCard game={game} eagerImage={index < 4} />
             </div>
           ))}
         </div>
@@ -59,7 +58,7 @@ export function HomeRows({ feeds }: { feeds: HomeFeeds }) {
     <div className="home-rows">
       <HomeRow title="New games" browseHref="/new-games" games={feeds.newest.games} failed={feeds.newest.failed} />
       <HomeRow title="Trending now" browseHref="/trending" games={feeds.trending.games.slice(0, ROW_DISPLAY)} failed={feeds.trending.failed} />
-      <HomeRow title="Recently released" browseHref="/recently-released" dateField="released" games={feeds.released.games} failed={feeds.released.failed} />
+      <HomeRow title="Recently released" browseHref="/recently-released" games={feeds.released.games} failed={feeds.released.failed} />
       <HomeRow title="Playable right here" games={feeds.instant.games} failed={feeds.instant.failed} />
     </div>
   );
