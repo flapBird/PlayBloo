@@ -126,32 +126,57 @@ export async function getHomeContent() {
   return { feeds: { newest, trending, released, instant } satisfies HomeFeeds, topBar };
 }
 
-/** One row per "Featured this week" pick: just enough to render its mini card. */
+/** One row per "Featured games" pick: just enough to render its card. */
 export interface HomePickGame {
   slug: string;
   title: string;
   thumbnail_url: string | null;
+  blurb: string;
 }
 
 /**
- * Catalogue rows for the homepage's editorial picks. The curated order and
- * blurbs live in priority-pages; this only supplies live titles and covers
- * so the block can render thumbnails. Returns a plain array — unstable_cache
- * JSON-serializes its return value, which would strip a Map to {}.
+ * The "Featured games" strip is admin-curated via the home_picks table
+ * (position + blurb per game, edited at /admin/picks). Until the migration
+ * exists (or if the read fails for any reason) the strip falls back to the
+ * original static HOME_PICKS list so the homepage never loses the module.
+ * Reads are tagged "home-picks": the admin save revalidates it.
  */
 export const getCachedHomePickGames = () =>
   unstable_cache(async (): Promise<HomePickGame[]> => {
     try {
-      const { data, error } = await createAdminClient()
+      const supabase = createAdminClient();
+      const { data, error } = await supabase
+        .from("home_picks")
+        .select("position, blurb, game:games(slug, title, thumbnail_url)")
+        .order("position", { ascending: true });
+      // An error here usually means the home_picks table hasn't been migrated
+      // yet; a successful read returning [] means the admin emptied the list.
+      if (error) throw error;
+      return (data || []).flatMap((row: { blurb: string | null; game: unknown }) => {
+        const game = Array.isArray(row.game) ? row.game[0] : row.game;
+        if (!game || typeof game !== "object") return [];
+        const value = game as { slug: string; title: string; thumbnail_url: string | null };
+        return [{ slug: value.slug, title: value.title, thumbnail_url: value.thumbnail_url, blurb: row.blurb || "" }];
+      });
+    } catch (error) {
+      console.error("Could not load curated home picks (falling back to the static list):", error);
+    }
+    try {
+      const supabase = createAdminClient();
+      const { data, error } = await supabase
         .from("games")
         .select("slug, title, thumbnail_url")
         .eq("is_published", true)
         .in("slug", HOME_PICKS.map((pick) => pick.slug))
         .abortSignal(AbortSignal.timeout(queryTimeout(5000)));
       if (error) throw error;
-      return (data || []) as HomePickGame[];
+      const bySlug = new Map((data || []).map((game) => [game.slug, game]));
+      return HOME_PICKS.flatMap((pick) => {
+        const game = bySlug.get(pick.slug);
+        return game ? [{ slug: game.slug, title: game.title, thumbnail_url: game.thumbnail_url, blurb: pick.blurb }] : [];
+      });
     } catch (error) {
-      console.error("Could not load home pick games:", error);
+      console.error("Could not load static home pick games:", error);
       return [];
     }
-  }, ["home-pick-games-v1"], { revalidate: 3600, tags: ["public-recommendations"] })();
+  }, ["home-picks-db-v1"], { revalidate: 3600, tags: ["home-picks", "public-recommendations"] })();

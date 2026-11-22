@@ -891,7 +891,7 @@ body.game-fullscreen .site-main {
    4/5 of the container — exactly the old featured mosaic's footprint — so the
    big tile and small covers keep the card sizes the old mosaic had at every
    breakpoint; the partially visible next group is the scroll cue. */
-.home-topbar { margin-top: 1.5rem; }
+.home-topbar { margin-top: .5rem; }
 .home-topbar-track { display: flex; gap: 1.1rem; overflow-x: auto; padding-bottom: .5rem; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--border) transparent; overscroll-behavior-x: contain; --tb-gap: .8rem; }
 .home-topbar-group { width: 80%; flex-shrink: 0; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--tb-gap); scroll-snap-align: start; }
 .home-topbar-big { grid-column: 1; grid-row: 1 / span 2; min-width: 0; }

@@ -51,7 +51,7 @@ export function HomePicks({ games }: { games: HomePickGame[] }) {
             </span>
             <span className="flex min-w-0 flex-col gap-0.5 p-3">
               <span className="truncate text-sm font-bold transition-colors group-hover:text-primary">{pick.title}</span>
-              <span className="line-clamp-2 text-xs leading-snug text-muted-foreground">{pick.blurb}</span>
+              {pick.blurb && <span className="line-clamp-2 text-xs leading-snug text-muted-foreground">{pick.blurb}</span>}
             </span>
           </Link>
         ))}
