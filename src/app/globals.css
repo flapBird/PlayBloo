@@ -887,16 +887,18 @@ body.game-fullscreen .site-main {
 .home-discovery-toolbar { margin-top: 1rem; border: 0; border-bottom: 1px solid var(--border); background: transparent; border-radius: 0; box-shadow: none; padding: 0 0 .75rem; }
 
 /* Homepage top bar (CrazyGames-style): a horizontally scrolling strip of six
-   groups, each one big cover beside a 2×2 of four small ones. The group width
-   is built from one cell size so big (2 cells + gap) and the 2×2 smalls stay
-   perfectly aligned; the partially visible next group is the scroll cue. */
+   groups, each one big cover beside a 2×2 of four small ones. Group width is
+   4/5 of the container — exactly the old featured mosaic's footprint — so the
+   big tile and small covers keep the card sizes the old mosaic had at every
+   breakpoint; the partially visible next group is the scroll cue. */
 .home-topbar { margin-top: 1.5rem; }
-.home-topbar-track { display: flex; gap: 1.1rem; overflow-x: auto; padding-bottom: .5rem; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--border) transparent; overscroll-behavior-x: contain; --tb-cell: clamp(118px, 13vw, 158px); --tb-gap: .65rem; }
-.home-topbar-group { display: grid; flex-shrink: 0; grid-template-columns: calc(2 * var(--tb-cell) + var(--tb-gap)) repeat(2, var(--tb-cell)); grid-template-rows: repeat(2, calc(var(--tb-cell) * 0.625)); gap: var(--tb-gap); scroll-snap-align: start; }
-.home-topbar-big { grid-column: 1; grid-row: 1 / span 2; }
-.home-topbar-smalls { grid-column: 2 / span 2; grid-row: 1 / span 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: var(--tb-gap); min-width: 0; }
-.home-topbar-small { min-width: 0; }
+.home-topbar-track { display: flex; gap: 1.1rem; overflow-x: auto; padding-bottom: .5rem; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--border) transparent; overscroll-behavior-x: contain; --tb-gap: .8rem; }
+.home-topbar-group { width: 80%; flex-shrink: 0; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--tb-gap); scroll-snap-align: start; }
+.home-topbar-big { grid-column: 1; grid-row: 1 / span 2; min-width: 0; }
+.home-topbar-smalls { grid-column: 2 / span 2; grid-row: 1 / span 2; display: grid; grid-template-columns: 1fr 1fr; gap: var(--tb-gap); min-width: 0; }
+.home-topbar-small { min-width: 0; aspect-ratio: 16 / 9; }
 .home-topbar-big, .home-topbar-small { position: relative; border-radius: .75rem; }
+@media (width < 640px) { .home-topbar-group { width: 130%; } }
 
 /* Homepage discovery rows: one horizontal strip per ranking, every module
    server-rendered and visible by scrolling (replaces the tab switcher). Row

@@ -33,7 +33,7 @@ function CoverCard({ game, big }: { game: GameCardGame; big?: boolean }) {
             loading={big ? "eager" : "lazy"}
             unoptimized={shouldBypassImageOptimization(game.thumbnail_url)}
             className="object-cover transition-transform duration-200 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:transform-none"
-            sizes={big ? "(max-width: 640px) 92vw, 320px" : "(max-width: 640px) 45vw, 160px"}
+            sizes={big ? "(max-width: 640px) 60vw, 520px" : "(max-width: 640px) 30vw, 250px"}
           />
         ) : (
           <CoverFallback title={game.title} />
