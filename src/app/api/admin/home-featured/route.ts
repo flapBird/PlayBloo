@@ -16,8 +16,8 @@ function parseSlots(body: Record<string, unknown>): { slots: { position: number;
   for (const entry of raw as SlotInput[]) {
     const position = Number(entry?.position);
     const game_id = typeof entry?.game_id === "string" ? entry.game_id.trim() : "";
-    if (!Number.isInteger(position) || position < 1 || position > 5) {
-      return { slots: [], error: "position must be an integer between 1 and 5" };
+    if (!Number.isInteger(position) || position < 1 || position > 30) {
+      return { slots: [], error: "position must be an integer between 1 and 30" };
     }
     if (seenPositions.has(position)) return { slots: [], error: `duplicate position ${position}` };
     if (!game_id) return { slots: [], error: `position ${position} is missing game_id` };
@@ -64,7 +64,7 @@ export async function PUT(request: NextRequest) {
     if (missing.length) return NextResponse.json({ error: `Unknown game id: ${missing.join(", ")}` }, { status: 400 });
   }
 
-  // The table is at most five rows, so a full replace keeps positions
+  // The table is at most thirty rows, so a full replace keeps positions
   // authoritative without upsert bookkeeping (same pattern as relation tables).
   const { error: deleteError } = await supabase.from("home_featured_slots").delete().neq("position", 0);
   if (deleteError) return NextResponse.json({ error: deleteError.message }, { status: 500 });

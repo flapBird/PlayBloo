@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { HomeRows } from "@/components/home/HomeRows";
-import { HomeFeatured } from "@/components/home/HomeFeatured";
 import { HomePicks } from "@/components/home/HomePicks";
+import { HomeRows } from "@/components/home/HomeRows";
+import { HomeTopBar } from "@/components/home/HomeTopBar";
 import { getCachedHomePickGames, getHomeContent } from "@/lib/home-feeds";
 
 export const revalidate = 3600;
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const [{ feeds, featured }, pickGames] = await Promise.all([getHomeContent(), getCachedHomePickGames()]);
+  const [{ feeds, topBar }, pickGames] = await Promise.all([getHomeContent(), getCachedHomePickGames()]);
 
   return (
     <div className="home-page pb-8">
@@ -27,13 +27,12 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <HomeFeatured games={featured.games} leadIsCurated={featured.leadIsCurated} />
-
-        {/* Horizontal discovery rows (one per ranking) each hand deep browsing
-            to their landing page; the guides hub lives in the featured mosaic. */}
-        <HomeRows feeds={feeds} />
-
+        {/* CrazyGames-style top bar: six curated 1-big-4-small groups (30 slots,
+            trending fills unset positions). Discovery rows follow, then the
+            editorial "Featured games" strip. Guides stay off the first screen. */}
+        <HomeTopBar games={topBar.games} />
         <HomePicks games={pickGames} />
+        <HomeRows feeds={feeds} />
       </div>
     </div>
   );

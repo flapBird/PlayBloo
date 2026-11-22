@@ -886,17 +886,39 @@ body.game-fullscreen .site-main {
 .site-brand-icon { filter: saturate(2.4) brightness(.9); }
 .home-discovery-toolbar { margin-top: 1rem; border: 0; border-bottom: 1px solid var(--border); background: transparent; border-radius: 0; box-shadow: none; padding: 0 0 .75rem; }
 
+/* Homepage top bar (CrazyGames-style): a horizontally scrolling strip of six
+   groups, each one big cover beside a 2×2 of four small ones. The group width
+   is built from one cell size so big (2 cells + gap) and the 2×2 smalls stay
+   perfectly aligned; the partially visible next group is the scroll cue. */
+.home-topbar { margin-top: 1.5rem; }
+.home-topbar-track { display: flex; gap: 1.1rem; overflow-x: auto; padding-bottom: .5rem; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--border) transparent; overscroll-behavior-x: contain; --tb-cell: clamp(118px, 13vw, 158px); --tb-gap: .65rem; }
+.home-topbar-group { display: grid; flex-shrink: 0; grid-template-columns: calc(2 * var(--tb-cell) + var(--tb-gap)) repeat(2, var(--tb-cell)); grid-template-rows: repeat(2, calc(var(--tb-cell) * 0.625)); gap: var(--tb-gap); scroll-snap-align: start; }
+.home-topbar-big { grid-column: 1; grid-row: 1 / span 2; }
+.home-topbar-small { min-width: 0; }
+.home-topbar-big, .home-topbar-small { position: relative; border-radius: .75rem; }
+
 /* Homepage discovery rows: one horizontal strip per ranking, every module
-   server-rendered and visible by scrolling (replaces the tab switcher). The
+   server-rendered and visible by scrolling (replaces the tab switcher). Row
+   titles are big and clickable — they are the module's only browse entry,
+   linking to its landing page (the old top-right "Browse all" is gone). The
    last visible card is intentionally cut by the viewport edge as the scroll
    affordance; the thin scrollbar stays for discoverability. */
-.home-rows { display: flex; flex-direction: column; gap: 2rem; margin-top: 1.75rem; }
-.home-row-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: .85rem; }
-.home-row-head h2 { font-size: 1.125rem; font-weight: 700; letter-spacing: -.02em; }
-.home-row-browse { display: inline-flex; align-items: center; gap: .3rem; white-space: nowrap; color: var(--muted-foreground); font-size: .8125rem; font-weight: 650; transition: color 150ms ease; }
-.home-row-browse:hover { color: var(--primary); }
+.home-rows { display: flex; flex-direction: column; gap: 2.25rem; margin-top: 2.5rem; }
+.home-row { min-width: 0; }
+.home-row-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: .9rem; }
+.home-row-title { display: inline-flex; align-items: center; gap: .3rem; font-size: 1.45rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
+.home-row-title-icon { width: 1.1rem; height: 1.1rem; color: var(--primary); }
+.home-row-title-link { display: inline-flex; align-items: baseline; color: var(--foreground); }
+.home-row-title-link:hover .home-row-title { color: var(--primary); }
+.home-row-title-chevron { width: 1.35rem; height: 1.35rem; margin-left: .15rem; color: var(--muted-foreground); transition: transform 150ms ease, color 150ms ease; }
+.home-row-title-link:hover .home-row-title-chevron { transform: translateX(.2rem); color: var(--primary); }
+.home-row-note { color: var(--muted-foreground); font-size: .8125rem; }
 .home-row-track { display: flex; gap: .85rem; overflow-x: auto; padding-bottom: .45rem; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--border) transparent; overscroll-behavior-x: contain; }
 .home-row-item { width: clamp(148px, 16.5vw, 196px); flex-shrink: 0; scroll-snap-align: start; }
+
+/* "Featured games" editorial strip: the picks as large cover cards with their
+   blurb, wider than the discovery-row cards. */
+.home-pick-card { width: clamp(210px, 22vw, 256px); scroll-snap-align: start; }
 :root:not(.dark) .home-discovery-toolbar .discovery-tabs { gap: .25rem; }
 :root:not(.dark) .home-discovery-toolbar .discovery-tabs button { min-height: 2.5rem; padding-inline: 1rem; font-weight: 550; font-size: .8125rem; border-radius: .5rem; }
 :root:not(.dark) .home-discovery-toolbar .discovery-tabs .is-active { color: var(--primary); background: var(--accent); font-weight: 650; }

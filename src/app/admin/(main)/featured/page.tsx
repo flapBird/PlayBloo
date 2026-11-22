@@ -20,8 +20,14 @@ interface Slot {
   game: SlotGame | null;
 }
 
-const SLOT_COUNT = 5;
-const SLOT_LABELS = ["1 — Big tile (lead)", "2 — Runner-up", "3 — Runner-up", "4 — Runner-up", "5 — Runner-up"];
+const SLOT_COUNT = 30;
+const GROUP_SIZE = 5;
+
+function slotLabel(position: number): string {
+  const group = Math.ceil(position / GROUP_SIZE);
+  const indexInGroup = (position - 1) % GROUP_SIZE;
+  return indexInGroup === 0 ? `Group ${group} — Big tile` : `Group ${group} — Small ${indexInGroup}`;
+}
 
 export default function AdminHomeFeatured() {
   const [slots, setSlots] = useState<Slot[]>([]); // working copy being edited
@@ -112,7 +118,7 @@ export default function AdminHomeFeatured() {
       <div>
         <h1 className="flex items-center gap-2 text-2xl font-bold"><LayoutGrid className="h-6 w-6" /> Home Featured</h1>
         <p className="text-sm text-muted-foreground">
-          Curate the homepage featured mosaic. Position 1 is the big lead tile; 2-5 are the runner-up covers.
+          Curate the homepage top bar: 30 positions in six groups of one big tile + four small covers.
           Unset positions fall back to the trending ranking, and unpublished games never render publicly.
         </p>
       </div>
@@ -120,11 +126,16 @@ export default function AdminHomeFeatured() {
       {loading ? (
         <div className="rounded-xl border bg-card py-10 text-center text-sm text-muted-foreground">Loading…</div>
       ) : (
-        <div className="space-y-3">
-          {slots.map((slot, i) => (
+        <div className="space-y-8">
+          {Array.from({ length: Math.ceil(SLOT_COUNT / GROUP_SIZE) }, (_, group) => (
+            <section key={group} className="space-y-3">
+              <h2 className="text-sm font-bold uppercase tracking-wide text-muted-foreground">Group {group + 1}</h2>
+              {slots.slice(group * GROUP_SIZE, group * GROUP_SIZE + GROUP_SIZE).map((slot) => {
+                const i = slots.indexOf(slot);
+                return (
             <div key={slot.position} className="rounded-xl border bg-card p-4">
               <div className="flex flex-wrap items-center gap-3">
-                <Badge variant={slot.game ? "default" : "secondary"} className="shrink-0">{SLOT_LABELS[i]}</Badge>
+                <Badge variant={slot.game ? "default" : "secondary"} className="shrink-0">{slotLabel(slot.position)}</Badge>
                 {slot.game ? (
                   <div className="flex min-w-0 flex-1 items-center gap-3">
                     <span className="relative h-12 w-20 shrink-0 overflow-hidden rounded-md border bg-secondary">
@@ -198,6 +209,9 @@ export default function AdminHomeFeatured() {
                 </div>
               )}
             </div>
+              );
+              })}
+            </section>
           ))}
         </div>
       )}

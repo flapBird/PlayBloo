@@ -1,34 +1,40 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { GameCard, type GameCardGame } from "@/components/games/GameCard";
 import type { HomeFeeds } from "@/lib/home-feeds";
 
 /**
  * Homepage discovery as horizontal rows (one row per ranking) instead of
  * tabs: every module is server-rendered into the homepage HTML and visible
- * by scrolling, and each row's "Browse all" hands deep browsing to the
- * module's indexable landing page. The playable row is the exception — the
- * whole in-place collection fits in one strip, so it carries no browse link.
+ * by scrolling. Row titles are the module's only browse entry — CrazyGames
+ * style, big and clickable, linking straight to the landing page (the old
+ * top-right "Browse all" is gone). The playable row is the exception: the
+ * whole in-place collection fits in one strip, so its title stays plain text.
  */
+
+const ROW_DISPLAY = 12;
 
 interface HomeRowProps {
   title: string;
   browseHref?: string;
-  browseLabel?: string;
   dateField?: "added" | "released";
   games: GameCardGame[];
   failed: boolean;
 }
 
-function HomeRow({ title, browseHref, browseLabel, dateField = "added", games, failed }: HomeRowProps) {
+function HomeRow({ title, browseHref, dateField = "added", games, failed }: HomeRowProps) {
   return (
     <section className="home-row" aria-label={title}>
       <div className="home-row-head">
-        <h2>{title}</h2>
-        {browseHref && browseLabel && (
-          <Link href={browseHref} prefetch={false} className="home-row-browse">
-            Browse all {browseLabel}<ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+        {browseHref ? (
+          <Link href={browseHref} prefetch={false} className="home-row-title-link group/title">
+            <h2 className="home-row-title">
+              {title}
+              <ChevronRight className="home-row-title-chevron" aria-hidden="true" />
+            </h2>
           </Link>
+        ) : (
+          <h2 className="home-row-title">{title}</h2>
         )}
       </div>
       {games.length ? (
@@ -51,9 +57,9 @@ function HomeRow({ title, browseHref, browseLabel, dateField = "added", games, f
 export function HomeRows({ feeds }: { feeds: HomeFeeds }) {
   return (
     <div className="home-rows">
-      <HomeRow title="New games" browseHref="/new-games" browseLabel="new games" games={feeds.newest.games} failed={feeds.newest.failed} />
-      <HomeRow title="Trending now" browseHref="/trending" browseLabel="trending games" games={feeds.trending.games} failed={feeds.trending.failed} />
-      <HomeRow title="Recently released" browseHref="/recently-released" browseLabel="recently released games" dateField="released" games={feeds.released.games} failed={feeds.released.failed} />
+      <HomeRow title="New games" browseHref="/new-games" games={feeds.newest.games} failed={feeds.newest.failed} />
+      <HomeRow title="Trending now" browseHref="/trending" games={feeds.trending.games.slice(0, ROW_DISPLAY)} failed={feeds.trending.failed} />
+      <HomeRow title="Recently released" browseHref="/recently-released" dateField="released" games={feeds.released.games} failed={feeds.released.failed} />
       <HomeRow title="Playable right here" games={feeds.instant.games} failed={feeds.instant.failed} />
     </div>
   );

@@ -20,6 +20,15 @@ const ROW_LIMIT = 12;
  * placeholder values through and would surface unplayable cards.
  */
 const PLAYABLE_ROW_LIMIT = 60;
+/** Trending fetches deeper than its row: the top-bar fallback queue draws from it. */
+const TRENDING_LIMIT = 40;
+
+const FEED_LIMITS: Record<HomeFeedSort, number> = {
+  newest: ROW_LIMIT,
+  trending: TRENDING_LIMIT,
+  released: ROW_LIMIT,
+  instant: PLAYABLE_ROW_LIMIT,
+};
 
 async function getFeed(sort: HomeFeedSort): Promise<HomeFeed> {
   try {
@@ -43,7 +52,7 @@ async function getFeed(sort: HomeFeedSort): Promise<HomeFeed> {
         request = request.order("created_at", { ascending: false });
       }
 
-      return request.order("id", { ascending: true }).limit(sort === "instant" ? PLAYABLE_ROW_LIMIT : ROW_LIMIT);
+      return request.order("id", { ascending: true }).limit(FEED_LIMITS[sort]);
     };
 
     let result = await query(HOME_GAME_CARD_FIELDS);
@@ -57,21 +66,19 @@ async function getFeed(sort: HomeFeedSort): Promise<HomeFeed> {
   }
 }
 
-export interface HomeFeaturedContent {
-  /** Five cards for the featured mosaic: curated slots first, trending filling the rest. */
+export interface HomeTopBarContent {
+  /** Thirty cards for the top bar: 6 groups of 1 big + 4 small covers. */
   games: GameCardGame[];
-  /** True when position 1 (the big lead tile) holds a hand-curated game. */
-  leadIsCurated: boolean;
 }
 
 /**
- * The featured mosaic honours hand-picked positions from /admin/featured:
- * each curated row occupies its literal slot (1 = big lead tile, 2-5 =
- * runner-up covers) and every unset slot falls back to the trending feed so
- * the mosaic never shrinks. Any error (missing migration, bad row) keeps the
- * homepage on the pure trending ranking.
+ * The homepage top bar honours hand-picked positions from /admin/featured:
+ * 30 positions in six groups of 1 big + 4 small covers, and every unset slot
+ * falls back to the trending feed so the bar never shrinks or repeats a game.
  */
-async function getFeaturedGames(trending: GameCardGame[]): Promise<HomeFeaturedContent> {
+const TOPBAR_SLOTS = 30;
+
+async function getTopBarGames(trending: GameCardGame[]): Promise<HomeTopBarContent> {
   try {
     const supabase = createAdminClient();
     const { data, error } = await supabase
@@ -81,23 +88,23 @@ async function getFeaturedGames(trending: GameCardGame[]): Promise<HomeFeaturedC
       .order("position", { ascending: true });
     if (error) throw error;
 
-    const slots: (GameCardGame | null)[] = new Array(5).fill(null);
+    const slots: (GameCardGame | null)[] = new Array(TOPBAR_SLOTS).fill(null);
+    const used = new Set<string>();
     for (const row of data || []) {
       const position = Number(row?.position);
       const game = Array.isArray(row?.games) ? row.games[0] : row?.games;
-      if (!Number.isInteger(position) || position < 1 || position > 5 || !game) continue;
+      if (!Number.isInteger(position) || position < 1 || position > TOPBAR_SLOTS || !game) continue;
       slots[position - 1] = normalizePublicGameCards([game])[0];
+      used.add(slots[position - 1]!.id);
     }
-    const used = new Set(slots.filter((game): game is GameCardGame => Boolean(game)).map((game) => game.id));
     const fallbackQueue = trending.filter((game) => !used.has(game.id));
     for (let i = 0; i < slots.length; i++) {
       if (!slots[i]) slots[i] = fallbackQueue.shift() ?? null;
     }
-    const games = slots.filter((game): game is GameCardGame => Boolean(game));
-    return { games, leadIsCurated: Boolean(slots[0]) };
+    return { games: slots.filter((game): game is GameCardGame => Boolean(game)) };
   } catch (error) {
     console.error("Could not load curated home featured slots:", error);
-    return { games: trending, leadIsCurated: false };
+    return { games: trending };
   }
 }
 
@@ -105,8 +112,8 @@ export async function getHomeContent() {
   const [newest, trending, released, instant] = await Promise.all([
     getFeed("newest"), getFeed("trending"), getFeed("released"), getFeed("instant"),
   ]);
-  const featured = await getFeaturedGames(trending.games);
-  return { feeds: { newest, trending, released, instant } satisfies HomeFeeds, featured };
+  const topBar = await getTopBarGames(trending.games);
+  return { feeds: { newest, trending, released, instant } satisfies HomeFeeds, topBar };
 }
 
 /** One row per "Featured this week" pick: just enough to render its mini card. */
