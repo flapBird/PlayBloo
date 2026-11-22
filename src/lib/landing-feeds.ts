@@ -7,10 +7,10 @@ import { LANDING_PAGE_SIZE } from "@/lib/constants";
 import type { GameCardGame } from "@/components/games/GameCard";
 
 /**
- * Server data for the three indexable discovery landing pages (/new-games,
- * /popular, /trending). Each page owns one ranking so the trio never renders
- * the same ordered list — that would hand Google three duplicates to choose
- * between.
+ * Server data for the four indexable discovery landing pages (/new-games,
+ * /popular, /trending, /recently-released). Each page owns one ranking so the
+ * group never renders the same ordered list — that would hand Google four
+ * duplicates to choose between.
  *
  * Trending ranks by `hot_score`, the catalogue's recency-decayed blend of
  * views and plays. A literal "last 7 days' rise" would need per-day history,
@@ -20,7 +20,7 @@ import type { GameCardGame } from "@/components/games/GameCard";
  * Like the home feeds, sort columns stay out of the select list: ORDER BY
  * does not need them, and cards never render the counters.
  */
-export type LandingSort = "new" | "popular" | "trending";
+export type LandingSort = "new" | "popular" | "trending" | "released";
 
 function buildQuery(sort: LandingSort, fields: string, count: boolean) {
   const request = createAdminClient()
@@ -32,6 +32,15 @@ function buildQuery(sort: LandingSort, fields: string, count: boolean) {
   }
   if (sort === "trending") {
     return request.order("hot_score", { ascending: false }).order("play_count", { ascending: false });
+  }
+  if (sort === "released") {
+    // Same ranking as the search page's sort=released and the home feed: games
+    // with a known launch date, most recent first. lte today keeps future
+    // announcements (release_date > today) out of the "released" list.
+    return request
+      .not("release_date", "is", null)
+      .lte("release_date", new Date().toISOString().slice(0, 10))
+      .order("release_date", { ascending: false });
   }
   return request.order("created_at", { ascending: false });
 }

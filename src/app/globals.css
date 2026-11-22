@@ -885,6 +885,18 @@ body.game-fullscreen .site-main {
 .home-title { font-weight: 700; font-size: clamp(1.75rem, 3vw, 2.375rem); letter-spacing: -.025em; line-height: 1.2; text-wrap: balance; }
 .site-brand-icon { filter: saturate(2.4) brightness(.9); }
 .home-discovery-toolbar { margin-top: 1rem; border: 0; border-bottom: 1px solid var(--border); background: transparent; border-radius: 0; box-shadow: none; padding: 0 0 .75rem; }
+
+/* Homepage discovery rows: one horizontal strip per ranking, every module
+   server-rendered and visible by scrolling (replaces the tab switcher). The
+   last visible card is intentionally cut by the viewport edge as the scroll
+   affordance; the thin scrollbar stays for discoverability. */
+.home-rows { display: flex; flex-direction: column; gap: 2rem; margin-top: 1.75rem; }
+.home-row-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: .85rem; }
+.home-row-head h2 { font-size: 1.125rem; font-weight: 700; letter-spacing: -.02em; }
+.home-row-browse { display: inline-flex; align-items: center; gap: .3rem; white-space: nowrap; color: var(--muted-foreground); font-size: .8125rem; font-weight: 650; transition: color 150ms ease; }
+.home-row-browse:hover { color: var(--primary); }
+.home-row-track { display: flex; gap: .85rem; overflow-x: auto; padding-bottom: .45rem; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--border) transparent; overscroll-behavior-x: contain; }
+.home-row-item { width: clamp(148px, 16.5vw, 196px); flex-shrink: 0; scroll-snap-align: start; }
 :root:not(.dark) .home-discovery-toolbar .discovery-tabs { gap: .25rem; }
 :root:not(.dark) .home-discovery-toolbar .discovery-tabs button { min-height: 2.5rem; padding-inline: 1rem; font-weight: 550; font-size: .8125rem; border-radius: .5rem; }
 :root:not(.dark) .home-discovery-toolbar .discovery-tabs .is-active { color: var(--primary); background: var(--accent); font-weight: 650; }

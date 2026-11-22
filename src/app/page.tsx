@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { HomeDiscovery } from "@/components/home/HomeDiscovery";
+import { HomeRows } from "@/components/home/HomeRows";
 import { HomeFeatured } from "@/components/home/HomeFeatured";
 import { HomePicks } from "@/components/home/HomePicks";
 import { getCachedHomePickGames, getHomeContent } from "@/lib/home-feeds";
@@ -29,9 +29,9 @@ export default async function HomePage() {
 
         <HomeFeatured games={featured.games} leadIsCurated={featured.leadIsCurated} />
 
-        {/* The guides hub lives in the featured mosaic and "Play instantly" sits
-            beside the feed tabs, so the old right rail has nothing left to do. */}
-        <HomeDiscovery feeds={feeds} />
+        {/* Horizontal discovery rows (one per ranking) each hand deep browsing
+            to their landing page; the guides hub lives in the featured mosaic. */}
+        <HomeRows feeds={feeds} />
 
         <HomePicks games={pickGames} />
       </div>

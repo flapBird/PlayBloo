@@ -6,10 +6,13 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      // Internal search results (Google recommends not crawling them) and the
-      // list/grid view toggle carry no unique indexable content and each hit
-      // is a full dynamic render. ?sort= / ?page= variants stay crawlable.
-      disallow: ["/admin/", "/search?q=", "/search?*view="],
+      // Internal search results (Google recommends not crawling them) and all
+      // their parameter permutations — every variant is a noindex listing and
+      // each hit is a full dynamic render. The bare /search page stays
+      // crawlable: it links the game and guide pages robots may otherwise
+      // discover late. As of the 2026-11-22 homepage rows, no internal entry
+      // links parameterised /search URLs any more.
+      disallow: ["/admin/", "/search?q=", "/search?*view=", "/search?*sort=", "/search?*page=", "/search?*category=", "/search?*playMode=", "/search?*platform=", "/search?*price=", "/search?*status="],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
   };

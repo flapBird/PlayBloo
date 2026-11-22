@@ -7,16 +7,19 @@ import { HOME_GAME_CARD_FIELDS, LEGACY_GAME_CARD_FIELDS, normalizePublicGameCard
 import { HOME_PICKS } from "@/lib/priority-pages";
 import type { GameCardGame } from "@/components/games/GameCard";
 
-export type HomeFeedSort = "newest" | "trending" | "released" | "popular" | "instant";
+export type HomeFeedSort = "newest" | "trending" | "released" | "instant";
 export interface HomeFeed { games: GameCardGame[]; failed: boolean }
 export type HomeFeeds = Record<HomeFeedSort, HomeFeed>;
 
-export interface HomeFeaturedContent {
-  /** Five cards for the featured mosaic: curated slots first, trending filling the rest. */
-  games: GameCardGame[];
-  /** True when position 1 (the big lead tile) holds a hand-curated game. */
-  leadIsCurated: boolean;
-}
+/** Homepage rows show a horizontal strip of ~12 cards per ranking. */
+const ROW_LIMIT = 12;
+/**
+ * The playable row is the full in-place collection — small enough to live
+ * entirely in one strip (39 games as of 2026-11-22). Like the sitemap's
+ * featured query, match real embed URLs with a http prefix: neq."" lets
+ * placeholder values through and would surface unplayable cards.
+ */
+const PLAYABLE_ROW_LIMIT = 60;
 
 async function getFeed(sort: HomeFeedSort): Promise<HomeFeed> {
   try {
@@ -31,17 +34,16 @@ async function getFeed(sort: HomeFeedSort): Promise<HomeFeed> {
           .order("release_date", { ascending: false });
       } else if (sort === "trending") {
         request = request.order("hot_score", { ascending: false }).order("play_count", { ascending: false });
-      } else if (sort === "popular" || sort === "instant") {
-        // "instant" is Popular restricted to games playable right on PlayBloo.
-        if (sort === "instant") request = request.not("iframe_url", "is", null).neq("iframe_url", "");
-        request = request.order("play_count", { ascending: false }).order("view_count", { ascending: false });
+      } else if (sort === "instant") {
+        // "instant" is Popular restricted to games playable right on PlayBloo,
+        // matched the same way as the sitemap (real http embed URLs only).
+        request = request.like("iframe_url", "http%")
+          .order("play_count", { ascending: false }).order("view_count", { ascending: false });
       } else {
         request = request.order("created_at", { ascending: false });
       }
 
-      // 30 keeps the XL 5-column grid at six full rows — a non-multiple would
-      // orphan cards on the last row.
-      return request.order("id", { ascending: true }).limit(30);
+      return request.order("id", { ascending: true }).limit(sort === "instant" ? PLAYABLE_ROW_LIMIT : ROW_LIMIT);
     };
 
     let result = await query(HOME_GAME_CARD_FIELDS);
@@ -53,6 +55,13 @@ async function getFeed(sort: HomeFeedSort): Promise<HomeFeed> {
     console.error(`Could not load ${sort} home feed:`, error);
     return { games: [], failed: true };
   }
+}
+
+export interface HomeFeaturedContent {
+  /** Five cards for the featured mosaic: curated slots first, trending filling the rest. */
+  games: GameCardGame[];
+  /** True when position 1 (the big lead tile) holds a hand-curated game. */
+  leadIsCurated: boolean;
 }
 
 /**
@@ -93,11 +102,11 @@ async function getFeaturedGames(trending: GameCardGame[]): Promise<HomeFeaturedC
 }
 
 export async function getHomeContent() {
-  const [newest, trending, released, popular, instant] = await Promise.all([
-    getFeed("newest"), getFeed("trending"), getFeed("released"), getFeed("popular"), getFeed("instant"),
+  const [newest, trending, released, instant] = await Promise.all([
+    getFeed("newest"), getFeed("trending"), getFeed("released"), getFeed("instant"),
   ]);
   const featured = await getFeaturedGames(trending.games);
-  return { feeds: { newest, trending, released, popular, instant } satisfies HomeFeeds, featured };
+  return { feeds: { newest, trending, released, instant } satisfies HomeFeeds, featured };
 }
 
 /** One row per "Featured this week" pick: just enough to render its mini card. */

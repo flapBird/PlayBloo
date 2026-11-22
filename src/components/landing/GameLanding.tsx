@@ -22,6 +22,7 @@ const LANDING_TABS = [
   { basePath: "new-games", label: "New" },
   { basePath: "popular", label: "Popular" },
   { basePath: "trending", label: "Trending" },
+  { basePath: "recently-released", label: "Released" },
 ];
 
 export interface LandingAbout {
@@ -87,7 +88,7 @@ export function GameLanding({ basePath, eyebrow, h1, lead, about, pageLead, feed
         <section aria-label={h1}>
           <div className="category-game-grid grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 md:gap-4">
             {games.map((game, index) => (
-              <GameCard key={game.id} game={game} eagerImage={index < 6} showDate={basePath === "new-games"} dateField="added" />
+              <GameCard key={game.id} game={game} eagerImage={index < 6} showDate={basePath === "new-games" || basePath === "recently-released"} dateField={basePath === "recently-released" ? "released" : "added"} />
             ))}
           </div>
 

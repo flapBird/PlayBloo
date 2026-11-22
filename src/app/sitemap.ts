@@ -23,7 +23,7 @@ type SitemapGame = { slug: string; updated_at: string };
 //      playable embedded game regardless of traffic (2026-11-18, see query below),
 //   4. every guides hub and article (all editorially curated).
 // The /new-games, /popular and /trending landing pages joined on launch day
-// (2026-11-12, page-1 URLs only). /gacha, /tools/*, /submit-game, tag pages
+// (2026-11-12, page-1 URLs only); /recently-released joined 2026-11-22. /gacha, /tools/*, /submit-game, tag pages
 // and level pages are no longer listed even though the pages remain live and
 // crawlable via internal links.
 
@@ -106,11 +106,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/category`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.7 },
     { url: `${SITE_URL}/series`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.6 },
     // The three discovery landing pages, first published 2026-11-12 — their
-    // launch date, not a build time. Paginated ?page= URLs of these pages are
-    // deliberately not listed (same rule as category pagination).
+    // launch date, not a build time. /recently-released followed on
+    // 2026-11-22. Paginated ?page= URLs of these pages are deliberately not
+    // listed (same rule as category pagination).
     { url: `${SITE_URL}/new-games`, lastModified: new Date("2026-11-12T00:00:00.000Z"), changeFrequency: "daily" as const, priority: 0.8 },
     { url: `${SITE_URL}/popular`, lastModified: new Date("2026-11-12T00:00:00.000Z"), changeFrequency: "daily" as const, priority: 0.8 },
     { url: `${SITE_URL}/trending`, lastModified: new Date("2026-11-12T00:00:00.000Z"), changeFrequency: "daily" as const, priority: 0.8 },
+    { url: `${SITE_URL}/recently-released`, lastModified: new Date("2026-11-22T00:00:00.000Z"), changeFrequency: "daily" as const, priority: 0.8 },
     // Newly sitemapped with the 2026-11-12 curation (Search Console reports
     // all four indexed). lastmod anchors to the last commit that touched each
     // page in git history, not to the build.
