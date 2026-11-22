@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GuidesRow } from "@/components/home/GuidesRow";
 import { HomePicks } from "@/components/home/HomePicks";
 import { HomeRows } from "@/components/home/HomeRows";
 import { HomeTopBar } from "@/components/home/HomeTopBar";
@@ -33,6 +34,9 @@ export default async function HomePage() {
         <HomeTopBar games={topBar.games} />
         <HomePicks games={pickGames} />
         <HomeRows feeds={feeds} />
+        <div className="mt-9">
+          <GuidesRow />
+        </div>
       </div>
     </div>
   );
