@@ -77,6 +77,8 @@ export interface HomeTopBarContent {
  * falls back to the trending feed so the bar never shrinks or repeats a game.
  */
 const TOPBAR_SLOTS = 30;
+/** Six groups of one big tile + four small covers per top-bar group. */
+const GROUP_SIZE = 5;
 
 async function getTopBarGames(trending: GameCardGame[]): Promise<HomeTopBarContent> {
   try {
@@ -98,8 +100,16 @@ async function getTopBarGames(trending: GameCardGame[]): Promise<HomeTopBarConte
       used.add(slots[position - 1]!.id);
     }
     const fallbackQueue = trending.filter((game) => !used.has(game.id));
-    for (let i = 0; i < slots.length; i++) {
-      if (!slots[i]) slots[i] = fallbackQueue.shift() ?? null;
+    // Fill unset slots with the trending ranking, but unset BIG tiles draw
+    // first: the largest surfaces should own the hottest remaining games
+    // instead of whichever game happens to land on position 6, 11, 16…
+    const unset = [...slots.keys()].filter((index) => !slots[index]);
+    const fillOrder = [
+      ...unset.filter((index) => index % GROUP_SIZE === 0),
+      ...unset.filter((index) => index % GROUP_SIZE !== 0),
+    ];
+    for (const index of fillOrder) {
+      slots[index] = fallbackQueue.shift() ?? null;
     }
     return { games: slots.filter((game): game is GameCardGame => Boolean(game)) };
   } catch (error) {

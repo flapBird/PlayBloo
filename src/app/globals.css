@@ -894,6 +894,7 @@ body.game-fullscreen .site-main {
 .home-topbar-track { display: flex; gap: 1.1rem; overflow-x: auto; padding-bottom: .5rem; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--border) transparent; overscroll-behavior-x: contain; --tb-cell: clamp(118px, 13vw, 158px); --tb-gap: .65rem; }
 .home-topbar-group { display: grid; flex-shrink: 0; grid-template-columns: calc(2 * var(--tb-cell) + var(--tb-gap)) repeat(2, var(--tb-cell)); grid-template-rows: repeat(2, calc(var(--tb-cell) * 0.625)); gap: var(--tb-gap); scroll-snap-align: start; }
 .home-topbar-big { grid-column: 1; grid-row: 1 / span 2; }
+.home-topbar-smalls { grid-column: 2 / span 2; grid-row: 1 / span 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: var(--tb-gap); min-width: 0; }
 .home-topbar-small { min-width: 0; }
 .home-topbar-big, .home-topbar-small { position: relative; border-radius: .75rem; }
 
@@ -916,9 +917,10 @@ body.game-fullscreen .site-main {
 .home-row-track { display: flex; gap: .85rem; overflow-x: auto; padding-bottom: .45rem; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--border) transparent; overscroll-behavior-x: contain; }
 .home-row-item { width: clamp(148px, 16.5vw, 196px); flex-shrink: 0; scroll-snap-align: start; }
 
-/* "Featured games" editorial strip: the picks as large cover cards with their
-   blurb, wider than the discovery-row cards. */
-.home-pick-card { width: clamp(210px, 22vw, 256px); scroll-snap-align: start; }
+/* "Featured games" editorial strip: the picks as cover cards with their
+   blurb, same card size as the discovery rows so the strips read as one
+   family — only the blurb line sets them apart. */
+.home-pick-card { width: clamp(148px, 16.5vw, 196px); scroll-snap-align: start; }
 :root:not(.dark) .home-discovery-toolbar .discovery-tabs { gap: .25rem; }
 :root:not(.dark) .home-discovery-toolbar .discovery-tabs button { min-height: 2.5rem; padding-inline: 1rem; font-weight: 550; font-size: .8125rem; border-radius: .5rem; }
 :root:not(.dark) .home-discovery-toolbar .discovery-tabs .is-active { color: var(--primary); background: var(--accent); font-weight: 650; }
