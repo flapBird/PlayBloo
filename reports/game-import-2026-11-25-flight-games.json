@@ -1,0 +1,276 @@
+{
+  "batchDate": "2026-11-25",
+  "entries": [
+    {
+      "inputTitle": "追风 WIND CHASER",
+      "slug": "wind-chaser",
+      "categorySlugs": [
+        "simulation",
+        "sports"
+      ],
+      "coverAttachment": "Image #1",
+      "game": {
+        "title": "追风 · Wind Chaser",
+        "editorial_take": "The best part of Wind Chaser is the moment the parachute opens. A head-down dive turns into a quiet glide, and the little target you spotted from above is suddenly a place you have to reach. Come for the view from the visor. Stay for the challenge of putting both feet down on the bullseye.",
+        "description": "Wind Chaser is a single-player 3D skydiving game set in an alpine valley. Step out of a small prop plane, steer through freefall, and choose when to open the parachute. Once the canopy fills, steer with the brake lines and aim for the circular target beside the lake. Your score rewards a close, gentle landing.\n\nPlay the jump yourself or watch the 60-second cinematic demo, which cuts between external shots and the skydiver's visor. The 3D scene combines Blender models with real-time Three.js rendering and ships in one self-contained HTML file. The in-game menus are in Chinese.",
+        "how_to_play": "Select 出发 (Start) to take control, or 观影 (Watch) to see the full jump first. Once you're clear of the plane, press E to deploy whenever you're ready. Opening early gives you more time to line up with the target. Under the canopy, watch where you're headed, adjust your glide, and briefly hold Space just before touchdown to soften the landing.",
+        "controls": "- Steer and adjust your glide: WASD or the arrow keys\n- Tuck into a dive / brake under the canopy: Hold Space\n- Open the parachute: E\n- Switch between chase and visor views: C\n- Pause: Esc · Restart: R · Mute: M\n- Touchscreen: On-screen direction and action buttons",
+        "tips": "- Release Space to spread out and slow your descent before you line up your approach.\n- Make small turns once the canopy is open. In the visor view, you can see one hand pull its brake toggle as you turn and both hands pull when you brake.\n- Use the altitude gauge to judge the last part of the approach. Save your final brake input for just before you touch down.",
+        "features": "- Scored precision landings beside an alpine lake\n- Freefall, high-speed dives, and steerable parachute flight\n- Chase and first-person visor views\n- A 60-second cinematic demo with poetic subtitles and no voice-over\n- Keyboard and touch controls in a self-contained browser game",
+        "short_description": "Skydive over an alpine valley, open your parachute, and aim for a gentle bullseye landing beside the lake.",
+        "meta_title": "Wind Chaser - Play the 3D Skydiving Game",
+        "meta_description": "Play Wind Chaser, a free 3D skydiving game. Steer through freefall, open your parachute, and aim for a gentle bullseye landing beside an alpine lake.",
+        "engine": "Three.js",
+        "slug": "wind-chaser",
+        "iframe_url": "https://cdn.playbloo.net/games/wind-chaser/index.html",
+        "source_url": "https://cdn.playbloo.net/games/wind-chaser/index.html",
+        "original_game_url": "https://cdn.playbloo.net/games/wind-chaser/index.html",
+        "source_type": "official",
+        "platforms": [
+          "browser"
+        ],
+        "monetization": "free",
+        "graphics": "3D",
+        "multiplayer": "single-player",
+        "thumbnail_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/2026-11-25/wind-chaser.webp",
+        "cover_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/2026-11-25/wind-chaser.webp",
+        "sources": [
+          {
+            "type": "official",
+            "url": "https://cdn.playbloo.net/games/wind-chaser/index.html",
+            "verifiedAt": "2026-11-25T06:18:16.681Z"
+          }
+        ],
+        "last_verified_at": "2026-11-25T06:18:16.681Z",
+        "last_updated_at": "2026-11-25T00:00:00.000Z",
+        "content_verified": true,
+        "is_published": true,
+        "is_featured": false,
+        "is_trending": false,
+        "updated_at": "2026-11-25T06:19:20.277Z"
+      },
+      "update": {
+        "title": "Wind and Sound Update",
+        "summary": "Short airflow wisps are visible again in fast dives, even in clear air. When the parachute opens, the freefall music fades away, leaving the canopy rustle and softer wind.",
+        "published_at": "2026-11-25T00:00:00.000Z",
+        "id": "b24b4487-5edb-49fd-a662-c56105b77804"
+      },
+      "sourceUrl": "https://cdn.playbloo.net/games/wind-chaser/index.html",
+      "publicUrl": "https://playbloo.net/game/wind-chaser",
+      "gameId": "0e0fdf70-1f2c-4967-8d14-1c423b499af0",
+      "media": {
+        "attachment": "Image #1",
+        "publicUrl": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/2026-11-25/wind-chaser.webp",
+        "path": "covers/2026-11-25/wind-chaser.webp",
+        "width": 640,
+        "height": 508,
+        "bytes": 19556,
+        "sha256": "184d86aa6443833c55fd4ed2fa9434305d7ad0c49ec3bce4ac69d703ff9a5324"
+      },
+      "verifiedAt": "2026-11-25T06:18:16.681Z",
+      "decision": "published",
+      "publishedAt": "2026-11-25T06:19:20.277Z",
+      "identity": "https://cdn.playbloo.net/games/wind-chaser/index.html",
+      "detailResearchSources": [
+        {
+          "type": "official CDN build",
+          "url": "https://cdn.playbloo.net/games/wind-chaser/index.html",
+          "verifiedAt": "2026-11-25T06:18:16.681Z",
+          "supports": [
+            "title",
+            "browser availability",
+            "game modes",
+            "controls",
+            "3D rendering"
+          ]
+        },
+        {
+          "type": "user-supplied game details and cover",
+          "supports": [
+            "editorial copy",
+            "gameplay details",
+            "version notes",
+            "update date",
+            "cover artwork"
+          ]
+        }
+      ],
+      "resolvedUrl": "https://cdn.playbloo.net/games/wind-chaser/index.html",
+      "missingDetailFields": {},
+      "unverifiedMetadata": [
+        "developer",
+        "publisher",
+        "original release date",
+        "development status"
+      ],
+      "verification": {
+        "publicDetailHttpStatus": 200,
+        "cdnHttpStatus": 200,
+        "metaTitleLength": 51,
+        "metaDescriptionLength": 149,
+        "coverVerified": true,
+        "allDetailSectionsVerified": true,
+        "updateVerified": true,
+        "productionIframeRendering": "menu rendered",
+        "gameplayStarted": true
+      }
+    },
+    {
+      "inputTitle": "skyfire",
+      "slug": "sky-fire",
+      "categorySlugs": [
+        "action",
+        "arcade"
+      ],
+      "coverAttachment": "Image #2",
+      "game": {
+        "title": "Skyfire",
+        "editorial_take": "In Skyfire, the fight starts with how you fly. Bank too hard or pull up too long and you'll spend the speed you needed for the next turn. The alpine valley makes for a striking backdrop, but the real satisfaction comes from catching a bad approach, getting back in control, and lining up the next shot yourself.",
+        "description": "Skyfire is a single-player 3D arcade air combat game set over an alpine lake and its surrounding ridges. Fly a three-stage mission, learn the controls in Practice, or face increasingly difficult waves in Survival. Switch between an external chase camera and the cockpit as you fly.\n\nBank, pitch, and throttle are under your control. The optional Bank Assist levels the wings when you let go, but it won't follow a target, hold your altitude, or pull you away from a ridge. Push a climb too far at low speed and the jet can stall. Hit a hillside or the lake and the flight ends, even in Practice.",
+        "how_to_play": "Start in Practice to get a feel for banking, throttle, and flare timing. In a mission, bank toward the target, let your missile lock build, and fire when you have a clear shot. Use the cannon for close passes. If an enemy missile is inbound, wait for FLARES NOW before releasing a flare.",
+        "controls": "- Bank left / right: A / D or Left / Right arrows\n- Pitch up / down: W / S or Up / Down arrows\n- Mouse: Move the pointer to bank and pitch; return it to center to ease off\n- Reduce / increase throttle: - / = (hold to adjust)\n- Afterburner: Shift · Barrel roll: R\n- Fire missile: F or click · Fire cannon: Hold X\n- Cycle targets: Q · Release flares: C\n- Switch cameras: Space · Toggle Bank Assist: E\n- Pause: Esc · Mute: M",
+        "tips": "- Bank first, then follow the turn. Leave yourself room to level the wings before the next pass.\n- If STALL appears, ease off the climb and add power. Regain speed before you gently level out.\n- Pay attention to the height you lose in a turn, especially near the ridges. Bank Assist doesn't protect you from terrain.",
+        "features": "- Three-stage mission, Practice, and endless Survival\n- Player-controlled bank, pitch, and throttle, with stalls and manual recovery\n- Missile locks, incoming threat warnings, and timed flares\n- Cockpit and chase views over a 3D alpine valley\n- Distinct terrain and water impacts with quick retries\n- Keyboard, mouse, and on-screen touch controls",
+        "short_description": "Fly a jet over an alpine lake in a 3D arcade air combat game with a three-stage mission, Practice, and endless Survival.",
+        "meta_title": "Skyfire - Play the 3D Arcade Flight Game",
+        "meta_description": "Play Skyfire, a free 3D arcade flight game. Fly a three-stage mission over an alpine lake, learn the controls in Practice, or take on Survival.",
+        "slug": "sky-fire",
+        "iframe_url": "https://cdn.playbloo.net/games/sky-fire/index.html",
+        "source_url": "https://cdn.playbloo.net/games/sky-fire/index.html",
+        "original_game_url": "https://cdn.playbloo.net/games/sky-fire/index.html",
+        "source_type": "official",
+        "platforms": [
+          "browser"
+        ],
+        "monetization": "free",
+        "graphics": "3D",
+        "multiplayer": "single-player",
+        "thumbnail_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/2026-11-25/sky-fire.webp",
+        "cover_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/2026-11-25/sky-fire.webp",
+        "sources": [
+          {
+            "type": "official",
+            "url": "https://cdn.playbloo.net/games/sky-fire/index.html",
+            "verifiedAt": "2026-11-25T06:18:16.681Z"
+          }
+        ],
+        "last_verified_at": "2026-11-25T06:18:16.681Z",
+        "last_updated_at": "2026-11-25T00:00:00.000Z",
+        "content_verified": true,
+        "is_published": true,
+        "is_featured": false,
+        "is_trending": false,
+        "updated_at": "2026-11-25T06:19:20.277Z"
+      },
+      "update": {
+        "title": "Flight Handling Update",
+        "summary": "The flight model now separates where the nose points from where the jet is actually moving. Automatic pursuit and terrain avoidance have been removed, and terrain and water impacts now have distinct animations and results.",
+        "published_at": "2026-11-25T00:00:00.000Z",
+        "id": "32020878-d72d-4055-8e36-9a0d359f7bf1"
+      },
+      "sourceUrl": "https://cdn.playbloo.net/games/sky-fire/index.html",
+      "publicUrl": "https://playbloo.net/game/sky-fire",
+      "gameId": "28d2d089-7452-4ab1-a719-81fc56b56f05",
+      "media": {
+        "attachment": "Image #2",
+        "publicUrl": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/2026-11-25/sky-fire.webp",
+        "path": "covers/2026-11-25/sky-fire.webp",
+        "width": 640,
+        "height": 508,
+        "bytes": 23758,
+        "sha256": "f4ce935d58d535dac6b5797c6a10b5b46187673082083beb6799d60ee17c61b5"
+      },
+      "verifiedAt": "2026-11-25T06:18:16.681Z",
+      "decision": "published",
+      "publishedAt": "2026-11-25T06:19:20.277Z",
+      "identity": "https://cdn.playbloo.net/games/sky-fire/index.html",
+      "detailResearchSources": [
+        {
+          "type": "official CDN build",
+          "url": "https://cdn.playbloo.net/games/sky-fire/index.html",
+          "verifiedAt": "2026-11-25T06:18:16.681Z",
+          "supports": [
+            "title",
+            "browser availability",
+            "game modes",
+            "controls",
+            "3D rendering"
+          ]
+        },
+        {
+          "type": "user-supplied game details and cover",
+          "supports": [
+            "editorial copy",
+            "gameplay details",
+            "version notes",
+            "update date",
+            "cover artwork"
+          ]
+        }
+      ],
+      "resolvedUrl": "https://cdn.playbloo.net/games/sky-fire/index.html",
+      "missingDetailFields": {},
+      "unverifiedMetadata": [
+        "developer",
+        "publisher",
+        "original release date",
+        "development status"
+      ],
+      "verification": {
+        "publicDetailHttpStatus": 200,
+        "cdnHttpStatus": 200,
+        "metaTitleLength": 51,
+        "metaDescriptionLength": 143,
+        "coverVerified": true,
+        "allDetailSectionsVerified": true,
+        "updateVerified": true,
+        "productionIframeRendering": "menu rendered",
+        "gameplayStarted": true
+      }
+    }
+  ],
+  "inputCount": 2,
+  "totals": {
+    "published": 2,
+    "draft": 0,
+    "duplicate": 0,
+    "skipped": 0,
+    "failed": 0
+  },
+  "verification": {
+    "catalogSizeBefore": 1290,
+    "oldDatabaseTimestampsUnchanged": 1290,
+    "anonymousDraftGamesExcluded": true,
+    "anonymousPublishedGamesReadable": true,
+    "productionBuild": {
+      "command": "npm run build",
+      "result": "passed on retry",
+      "notes": [
+        "Next.js 16.4.2 emitted a security advisory on the first run.",
+        "The homepage used its existing static featured-games fallback because the home_picks table was unavailable."
+      ]
+    },
+    "productionNewGamesPage": {
+      "status": 200,
+      "url": "https://playbloo.net/new-games",
+      "bothGamesListed": true
+    },
+    "sitemap": {
+      "url": "https://playbloo.net/sitemap.xml",
+      "previousGameUrlsChecked": 171,
+      "previousGameLastmodUnchanged": true,
+      "builtLastmod": {
+        "wind-chaser": "2026-11-25T06:19:20.277Z",
+        "sky-fire": "2026-11-25T06:19:20.277Z"
+      },
+      "productionCacheStatus": "HIT",
+      "productionNewUrlsPresent": false
+    },
+    "llmsTxt": {
+      "path": "public/llms.txt",
+      "checked": true,
+      "updated": true,
+      "change": "Aligned the homepage description with the current repository UI. Existing game detail and embedded play descriptions apply to both games."
+    }
+  }
+}
