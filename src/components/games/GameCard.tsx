@@ -15,9 +15,10 @@ interface GameCardProps {
   showDate?: boolean;
   dateField?: "added" | "released" | "updated";
   eagerImage?: boolean;
+  overlayMeta?: boolean;
 }
 
-export function GameCard({ game, badges = [], showDate = false, dateField = "added", eagerImage = false }: GameCardProps) {
+export function GameCard({ game, badges = [], showDate = false, dateField = "added", eagerImage = false, overlayMeta = false }: GameCardProps) {
   const playMode = getGamePlayMode({
     iframe_url: game.iframe_url || null,
     external_url: game.external_url || null,
@@ -30,9 +31,22 @@ export function GameCard({ game, badges = [], showDate = false, dateField = "add
   const rawDate = dateField === "released" ? game.release_date : dateField === "updated" ? game.last_updated_at : game.added_at || game.created_at;
   const dateValue = rawDate ? new Date(rawDate) : null;
 
+  const genre = primaryCategory?.name || "Browser game";
+  const modeLabel = playMode === "embedded" ? "Play here" : playMode === "external" ? "External" : "Details only";
+  const meta = (
+    <div className="game-card-meta">
+      <span className="min-w-0 truncate">{genre}</span>
+      <span className={`game-card-mode ${playMode === "embedded" ? "is-playable" : ""}`}>
+        {playMode === "embedded" && <Play className="h-3 w-3" aria-hidden="true" />}
+        {playMode === "external" && <ExternalLink className="h-3 w-3" aria-hidden="true" />}
+        {modeLabel}
+      </span>
+    </div>
+  );
+
   return (
     <article className="game-card group relative min-w-0">
-      <Link href={`/game/${game.slug}`} prefetch={false} aria-label={`View ${game.title}`} title={game.title} className="game-card-link relative">
+      <Link href={`/game/${game.slug}`} prefetch={false} aria-label={`View ${game.title}`} aria-description={overlayMeta ? `${genre}, ${modeLabel}` : undefined} title={game.title} className="game-card-link relative">
         <div className="game-card-media relative aspect-[16/10] shrink-0 overflow-hidden rounded-xl bg-muted">
           {game.thumbnail_url ? (
             <GameCover
@@ -47,15 +61,11 @@ export function GameCard({ game, badges = [], showDate = false, dateField = "add
           <span className="game-card-play" aria-hidden="true">
             <Play className="h-5 w-5 fill-current" />
           </span>
+          {overlayMeta && meta}
         </div>
         <div className="game-card-copy">
           <h3 className="game-card-title line-clamp-2">{game.title}</h3>
-          <div className="game-card-meta">
-            <span className="min-w-0 truncate">{primaryCategory?.name || "Browser game"}</span>
-            <span className={`game-card-mode ${playMode === "embedded" ? "is-playable" : ""}`}>
-              {playMode === "embedded" ? <><Play className="h-3 w-3" aria-hidden="true" />Play here</> : playMode === "external" ? <><ExternalLink className="h-3 w-3" aria-hidden="true" />External</> : "Details only"}
-            </span>
-          </div>
+          {!overlayMeta && meta}
           {(showDate && dateValue && !Number.isNaN(dateValue.getTime())) && (
             <div className="game-card-details">
               {showDate && dateValue && !Number.isNaN(dateValue.getTime()) && <time dateTime={rawDate || undefined}>{dateField === "released" ? "Released" : dateField === "updated" ? "Updated" : "Added"} {dateValue.toLocaleDateString("en", { month: "short", day: "numeric", timeZone: "UTC" })}</time>}

@@ -984,6 +984,27 @@ body.game-fullscreen .site-main {
 .game-card-link:is(:hover, :focus-visible) .game-card-play { opacity: 1; }
 .game-card-link:is(:hover, :focus-visible) { transform: translateY(-2px); }
 
+/* Keep the play destination readable on light and dark cover art. */
+.game-card-media > .game-card-meta {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  margin: 0;
+  padding: .9rem .55rem .3rem;
+  background: linear-gradient(transparent, rgb(8 10 15 / 88%) 64%);
+  color: white;
+  pointer-events: none;
+}
+.game-card-media .game-card-mode.is-playable { color: #91f4d0; }
+
+@media (hover: hover) and (pointer: fine) {
+  .game-card-media > .game-card-meta { opacity: 0; }
+  .game-card-link:is(:hover, :focus-visible) .game-card-meta { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    .game-card-media > .game-card-meta { transition: opacity 150ms ease; }
+  }
+}
+
 /* Shimmer skeleton behind lazy cover images (see GameCover.tsx). The overlay
    removes itself once the image has decoded, so settled pages animate nothing. */
 @keyframes cover-shimmer {

@@ -29,7 +29,7 @@ export function HomeRow({ title, browseHref, games, failed }: HomeRowProps) {
         <HomeRail label={title}>
           {games.map((game) => (
             <div className="home-row-item" key={game.id}>
-              <GameCard game={game} />
+              <GameCard game={game} overlayMeta />
             </div>
           ))}
         </HomeRail>
