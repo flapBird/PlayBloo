@@ -898,7 +898,7 @@ body.game-fullscreen .site-main {
   .home-topbar-big, .home-topbar-small { width: 58vw; aspect-ratio: 16 / 9; }
 }
 
-.home-rail { position: relative; min-width: 0; }
+.home-rail { position: relative; min-width: 0; --home-card-width: clamp(148px, 16.5vw, 196px); }
 .home-rail-arrow { display: none; }
 @media (hover: hover) and (pointer: fine) {
   .home-rail-arrow {
@@ -910,6 +910,8 @@ body.game-fullscreen .site-main {
   .home-rail:hover .home-rail-arrow:enabled,
   .home-rail:focus-within .home-rail-arrow:enabled { opacity: 1; pointer-events: auto; }
   .home-rail-arrow:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  /* Center controls on the 16:10 artwork, independent of the caption height. */
+  .home-row-track ~ .home-rail-arrow { top: calc(var(--home-card-width) * 5 / 16); }
 }
 .home-rail:has(.home-rail-arrow:enabled) > div { scrollbar-width: none; }
 .home-topbar-track:focus-within a:focus-visible { outline-offset: -3px; }
@@ -923,13 +925,13 @@ body.game-fullscreen .site-main {
 .home-row-title-chevron { width: 1.35rem; height: 1.35rem; margin-left: .15rem; color: var(--muted-foreground); transition: transform 150ms ease, color 150ms ease; }
 .home-row-title-link:hover .home-row-title-chevron { transform: translateX(.2rem); color: var(--primary); }
 .home-row-note { color: var(--muted-foreground); font-size: .8125rem; }
-.home-row-track { display: flex; gap: .85rem; overflow-x: auto; padding-bottom: .45rem; scrollbar-width: thin; scrollbar-color: var(--border) transparent; overscroll-behavior-x: contain; }
-.home-row-item { width: clamp(148px, 16.5vw, 196px); flex-shrink: 0; scroll-snap-align: start; }
+.home-row-track { isolation: isolate; display: flex; gap: .85rem; overflow-x: auto; padding-bottom: .45rem; scrollbar-width: thin; scrollbar-color: var(--border) transparent; overscroll-behavior-x: contain; }
+.home-row-item { width: var(--home-card-width); flex-shrink: 0; scroll-snap-align: start; }
 
 /* "Featured games" editorial strip: the picks as cover cards with their
    blurb, same card size as the discovery rows so the strips read as one
    family — only the blurb line sets them apart. */
-.home-pick-card { width: clamp(148px, 16.5vw, 196px); scroll-snap-align: start; }
+.home-pick-card { width: var(--home-card-width); scroll-snap-align: start; }
 :root:not(.dark) .home-discovery-toolbar .discovery-tabs { gap: .25rem; }
 :root:not(.dark) .home-discovery-toolbar .discovery-tabs button { min-height: 2.5rem; padding-inline: 1rem; font-weight: 550; font-size: .8125rem; border-radius: .5rem; }
 :root:not(.dark) .home-discovery-toolbar .discovery-tabs .is-active { color: var(--primary); background: var(--accent); font-weight: 650; }
