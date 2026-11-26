@@ -1,0 +1,85 @@
+{
+  "batchDate": "2026-11-26",
+  "entries": [
+    {
+      "game": {
+        "slug": "saltline",
+        "title": "Saltline",
+        "developer": "Felix Rieseberg",
+        "engine": "Three.js",
+        "meta_title": "Saltline - Play the Harbor FPS",
+        "meta_description": "Play Saltline, the browser FPS Felix Rieseberg made with Claude Fable 5.2. Cut three relays in a rain-soaked container port and escape by boat.",
+        "short_description": "Disable three uplinks in a rain-soaked container port while drones and robot hounds hunt you. Your ride home is waiting at the quay.",
+        "description": "Saltline is a single-player first-person shooter by Felix Rieseberg (@felixrieseberg). Rieseberg set up the experiment and shared the original playable game. Claude Fable 5.2 generated the game from his prompt, including code that builds the models, textures and sound.\n\nYou deploy at Saltline Terminal at 05:42. The security network has turned on the port, and its machines still have three live uplinks. Gulls patrol above the containers while Hounds chase you through the lanes below. The boat can take you out once you cut all three connections.",
+        "how_to_play": "Select Deploy and follow the relay markers through the yard. At each uplink, stay close and hold the use control until the relay goes dark. After the third cut, follow the extraction marker to the boat at the ladder on the south quay.",
+        "controls": "- Keyboard and mouse: WASD to move, mouse to look, left click to fire, right click to aim, R to reload.\n- Hold E at a relay. Space jumps, Shift sprints, C or Ctrl crouches, and Esc or P pauses.\n- Touch: Move with your left thumb and drag on the right to look. Hold USE to cut a relay. FIRE, AIM, RLD and JUMP are on screen.",
+        "tips": "- Check the air above the container stacks as well as the lanes between them. Gulls and Hounds approach from different heights.\n- Reload before starting a relay cut so you can move as soon as the uplink goes dark.\n- Save the trip to the quay for the extraction marker. Reaching the boat early leaves the mission unfinished.",
+        "features": "- One harbor mission with three relay objectives and a boat extraction\n- Procedurally generated models, textures and audio\n- Keyboard and mouse, touch, and gamepad controls\n- Extraction report with time, accuracy, machines destroyed and retries",
+        "iframe_url": "https://cdn.playbloo.net/games/saltline/index.html",
+        "original_game_url": "https://claude.ai/artifact/BGY1SztrAYcJQHSsnHHGmp",
+        "source_url": "https://x.com/felixrieseberg/status/2119925633564463609",
+        "source_type": "official",
+        "thumbnail_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/2026-11-26/saltline.webp",
+        "cover_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/2026-11-26/saltline.webp",
+        "monetization": "free",
+        "graphics": "3D",
+        "multiplayer": "single-player",
+        "platforms": [
+          "browser"
+        ],
+        "sources": [
+          {
+            "type": "community",
+            "url": "https://github.com/realcodebear/saltline-fable-5.2",
+            "verifiedAt": "2026-11-26T14:31:39.353Z"
+          },
+          {
+            "type": "game",
+            "url": "https://cdn.playbloo.net/games/saltline/index.html",
+            "verifiedAt": "2026-11-26T14:31:39.353Z"
+          }
+        ],
+        "last_verified_at": "2026-11-26T14:31:39.353Z",
+        "content_verified": true,
+        "is_published": true,
+        "is_featured": false,
+        "is_trending": false,
+        "updated_at": "2026-11-26T14:31:45.700Z"
+      },
+      "gameId": "ef2adc30-4b63-4415-a968-a7f669b2586b",
+      "publishedAt": "2026-11-26T14:31:45.700Z",
+      "categories": [
+        "action",
+        "shooting"
+      ],
+      "decision": "published",
+      "missingDetailFields": [],
+      "attributionSource": "https://github.com/realcodebear/saltline-fable-5.2"
+    }
+  ],
+  "media": {
+    "source": "User-provided title screen",
+    "originalBytes": 5229160,
+    "width": 640,
+    "height": 268,
+    "webpBytes": 22294,
+    "sha256": "9285ddacab0cee07b0a6d87d9d309f4916b6a5c3148b30f4d5b82a3d1a168475"
+  },
+  "verification": {
+    "liveDetail": {
+      "title": "Saltline - Play the Harbor FPS | PlayBloo",
+      "titleLength": 41,
+      "descriptionLength": 143
+    },
+    "builtDetail": {
+      "title": "Saltline - Play the Harbor FPS | PlayBloo",
+      "titleLength": 41,
+      "descriptionLength": 143
+    },
+    "oldDatabaseTimestampsUnchanged": 1292,
+    "builtSitemapOldGameDatesChecked": 192,
+    "builtSitemapLastmod": "2026-11-26T14:31:45.700Z",
+    "liveSitemapLastmod": null,
+    "liveNewGamesListed": true
+  }
+}
