@@ -1,0 +1,80 @@
+{
+  "batchDate": "2026-11-26",
+  "inputCount": 1,
+  "entries": [
+    {
+      "game": {
+        "slug": "pet-the-cat",
+        "title": "Pet the Cat",
+        "developer": "PlayBloo",
+        "meta_title": "Pet the Cat - Afternoon Cat Club",
+        "meta_description": "Pet eight cats in Afternoon Cat Club, a free browser game by PlayBloo. Stroke Sesame’s fur, meet Cotton face to face, and turn on the sound to hear them purr.",
+        "short_description": "Spend an afternoon with Sesame, Cotton and six other cats. Stroke their fur from above or switch to a face-to-face visit.",
+        "description": "Pet the Cat is a free browser game by PlayBloo. The game opens in Afternoon Cat Club with Sesame, a black cat, stretched out in front of you. Glide the hand over Sesame’s head and watch the cat lean into your fingers. Run it down the back and the fur settles under your hand, then slowly lifts again.\n\nThe strip below the scene introduces seven more companions, including Cotton the Ragdoll, Pinecone the Maine Coon and Marmalade the orange tabby. Pick Face to face for a closer look at the cat’s expression, or stay in Overhead to stroke its back and play with its tail. You can spend the whole visit with one cat and leave whenever you like.",
+        "how_to_play": "Start with Sesame or choose a companion by name beneath the scene. In Overhead, move slowly across the head and back. To guide the tail, press near its tip, draw it gently to one side, then release. Switch to Face to face and stroke the head to see the reaction up close.",
+        "controls": "- Mouse or touch: Glide over the head or back. Press and drag to guide the tail in Overhead.\n- H, B and T: Try a head, back or tail stroke. The Head, Back and Tail buttons perform the same actions.\n- Select Overhead or Face to face to change the view. Use Sound off to enable audio and Night mode to change the lighting.",
+        "tips": "- Try a single back stroke and lift your hand. Watch the fur rise again before making the next pass.\n- To hear the cat, enable sound and keep stroking gently.\n- If you are looking at the cat face to face, switch back to Overhead to reach its back or tail.",
+        "features": "- Eight named companions, from Chestnut the American Shorthair to Frosting the Persian\n- Overhead and face-to-face views\n- Day and night lighting, with optional recorded purrs and trills\n- Mouse, touch and keyboard petting controls",
+        "monetization": "free",
+        "multiplayer": "single-player",
+        "platforms": [
+          "browser"
+        ],
+        "content_verified": true,
+        "is_published": true,
+        "is_featured": false,
+        "is_trending": false,
+        "source_type": "official",
+        "iframe_url": "https://cdn.playbloo.net/games/pet-the-cat/index.html",
+        "source_url": "https://cdn.playbloo.net/games/pet-the-cat/index.html",
+        "original_game_url": "https://cdn.playbloo.net/games/pet-the-cat/index.html",
+        "thumbnail_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/2026-11-26/pet-the-cat.webp",
+        "cover_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/2026-11-26/pet-the-cat.webp",
+        "sources": [
+          {
+            "type": "official",
+            "url": "https://cdn.playbloo.net/games/pet-the-cat/index.html",
+            "verifiedAt": "2026-11-26T15:37:27.459Z"
+          }
+        ],
+        "last_verified_at": "2026-11-26T15:37:27.459Z",
+        "updated_at": "2026-11-26T15:37:30.369Z"
+      },
+      "gameId": "e0726b41-8fd3-4bb1-94f1-ebb9369cee83",
+      "publishedAt": "2026-11-26T15:37:30.369Z",
+      "categories": [
+        "casual",
+        "simulation"
+      ],
+      "decision": "published",
+      "identity": "https://playbloo.net/game/pet-the-cat",
+      "missingDetailFields": [],
+      "developerAttribution": "PlayBloo, confirmed by owner",
+      "releaseDateEvidence": "Original release date of this independent game was not provided."
+    }
+  ],
+  "media": {
+    "source": "front-black portrait embedded in the playable build",
+    "width": 640,
+    "height": 400,
+    "bytes": 19174,
+    "sha256": "6e281ad9f7890baef296945faa8febb07c10ff790a9a07b0f863097ff2c1e96f"
+  },
+  "verification": {
+    "liveDetail": {
+      "title": "Pet the Cat - Afternoon Cat Club | PlayBloo",
+      "titleLength": 43,
+      "descriptionLength": 158
+    },
+    "builtDetail": {
+      "title": "Pet the Cat - Afternoon Cat Club | PlayBloo",
+      "titleLength": 43,
+      "descriptionLength": 158
+    },
+    "oldDatabaseTimestampsUnchanged": 1293,
+    "builtSitemapOldGameDatesChecked": 193,
+    "builtSitemapLastmod": "2026-11-26T15:37:30.369Z",
+    "liveSitemapLastmod": "2026-11-26T15:37:30.369Z",
+    "liveNewGamesListed": true
+  }
+}
