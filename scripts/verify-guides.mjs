@@ -199,9 +199,11 @@ const home = await homeResponse.text();
 const header = home.match(/<header\b[\s\S]*?<\/header>/)?.[0] || "";
 assert.ok(header.includes('href="/guides"'), "Primary navigation links to Guides");
 assert.ok(!header.includes("playMode=embedded"), "Redundant Playable navigation removed");
-assert.ok(home.includes('href="/guides"'), "Homepage mosaic links to the guides hub");
-assert.ok(home.includes("Game Guides: get good, faster"), "Homepage mosaic shows the guides card");
-assert.ok(home.includes("/images/guides/vox-seas.webp"), "Guides card features the newest guide cover");
+const guidesRow = home.match(/<section[^>]*aria-label="Game guides"[^>]*>[\s\S]*?<\/section>/)?.[0] ?? "";
+assert.ok(guidesRow.includes('href="/guides"'), "Homepage guides row links to the hub");
+const articleLinks = [...guidesRow.matchAll(/href="(\/guides\/[^"/]+\/[^"/]+)"/g)].map(match => match[1]);
+assert.equal(new Set(articleLinks).size, 3, "Homepage features three distinct articles");
+assert.ok(articleLinks.every(path => pages.includes(path)), "Homepage cards link to published guides");
 assert.ok(!(home.match(/<nav aria-label="Game feed"[\s\S]*?<\/nav>/)?.[0] || "").includes("playMode=embedded"), "Redundant feed tab removed");
 console.log("PASS unknown routes, canonical redirect, sitemap, internal links and homepage navigation");
 

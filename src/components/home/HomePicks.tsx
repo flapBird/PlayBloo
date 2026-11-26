@@ -1,3 +1,4 @@
+import { HomeRail } from "./HomeRail";
 import Image from "next/image";
 import Link from "next/link";
 import { Sparkles } from "lucide-react";
@@ -22,7 +23,7 @@ export function HomePicks({ games }: { games: HomePickGame[] }) {
   if (!picks.length) return null;
 
   return (
-    <section aria-labelledby="home-picks-heading" className="home-row mt-10">
+    <section aria-labelledby="home-picks-heading" className="home-row">
       <div className="home-row-head">
         <h2 id="home-picks-heading" className="home-row-title">
           <Sparkles className="home-row-title-icon" aria-hidden="true" />
@@ -30,7 +31,7 @@ export function HomePicks({ games }: { games: HomePickGame[] }) {
         </h2>
         <p className="home-row-note">Hand-picked by the editors</p>
       </div>
-      <div className="home-row-track home-picks-track">
+      <HomeRail label="featured games">
         {picks.map((pick) => (
           <Link key={pick.slug} href={`/game/${pick.slug}`} prefetch={false} aria-label={`View ${pick.title}`}
             className="home-pick-card group relative flex shrink-0 flex-col overflow-hidden rounded-xl border bg-card transition-[border-color,box-shadow] duration-150 hover:border-primary/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none">
@@ -55,7 +56,7 @@ export function HomePicks({ games }: { games: HomePickGame[] }) {
             </span>
           </Link>
         ))}
-      </div>
+      </HomeRail>
     </section>
   );
 }

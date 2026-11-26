@@ -1,24 +1,13 @@
+import { HomeRail } from "./HomeRail";
 import Image from "next/image";
 import Link from "next/link";
 import { CoverFallback } from "@/components/games/CoverFallback";
 import { shouldBypassImageOptimization } from "@/lib/game-utils";
 import type { GameCardGame } from "@/components/games/GameCard";
 
-/**
- * The homepage's top visual anchor, CrazyGames-style: a horizontally
- * scrolling strip of six groups, each one big cover beside a 2×2 of four
- * smaller ones. Cards come from the curated /admin/featured slots (30
- * positions, 6 big + 24 small) with the trending feed filling unset slots —
- * the strip never shrinks or repeats a game. Guides keep out of the first
- * screen; they are a search-engine surface, not a homepage billboard.
- *
- * Big and small cards share one cover-plus-title-strip treatment; the big
- * tile is simply larger and its art loads eagerly (first screen).
- */
-
 const GROUP_SIZE = 5;
 
-function CoverCard({ game, big = false }: { game: GameCardGame; big?: boolean }) {
+function CoverCard({ game, eager, big = false }: { game: GameCardGame; eager: boolean; big?: boolean }) {
   return (
     <Link
       href={`/game/${game.slug}`}
@@ -33,7 +22,7 @@ function CoverCard({ game, big = false }: { game: GameCardGame; big?: boolean })
             src={game.thumbnail_url}
             alt=""
             fill
-            loading={big ? "eager" : "lazy"}
+            loading={eager ? "eager" : "lazy"}
             unoptimized={shouldBypassImageOptimization(game.thumbnail_url)}
             className="object-cover transition-transform duration-200 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:transform-none"
             sizes={big ? "(max-width: 640px) 60vw, 520px" : "(max-width: 640px) 30vw, 250px"}
@@ -55,20 +44,20 @@ export function HomeTopBar({ games }: { games: GameCardGame[] }) {
 
   return (
     <section aria-label="Top picks" className="home-topbar">
-      <div className="home-topbar-track">
+      <HomeRail label="top picks" className="home-topbar-track">
         {groups.map((group, index) => {
           const [big, ...smalls] = group;
           if (!big) return null;
           return (
             <div className="home-topbar-group" key={index}>
-              <CoverCard game={big} big />
+              <CoverCard game={big} eager={index < 2} big />
               <div className="home-topbar-smalls">
-                {smalls.map((game) => <CoverCard key={game.id} game={game} />)}
+                {smalls.map((game) => <CoverCard key={game.id} game={game} eager={index < 2} />)}
               </div>
             </div>
           );
         })}
-      </div>
+      </HomeRail>
     </section>
   );
 }

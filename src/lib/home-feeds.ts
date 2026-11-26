@@ -2,6 +2,8 @@ import "server-only";
 
 import { unstable_cache } from "next/cache";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { getCategory, getCategoryGames } from "@/lib/category-data";
+import { getCategoryNav } from "@/lib/category-nav";
 import { queryTimeout } from "@/lib/query-timeout";
 import { HOME_GAME_CARD_FIELDS, LEGACY_GAME_CARD_FIELDS, normalizePublicGameCards } from "@/lib/discovery-data";
 import { HOME_PICKS } from "@/lib/priority-pages";
@@ -118,12 +120,27 @@ async function getTopBarGames(trending: GameCardGame[]): Promise<HomeTopBarConte
   }
 }
 
+async function getSpotlightCategory() {
+  try {
+    const nav = await getCategoryNav();
+    const choice = nav.find(category => ["puzzle", "horror"].includes(category.slug));
+    if (!choice) return null;
+    const category = await getCategory(choice.slug);
+    if (!category) return null;
+    const { games } = await getCategoryGames(category.id, choice.slug, 1);
+    return { category, games };
+  } catch (error) {
+    console.warn("Could not load homepage category", error);
+    return null;
+  }
+}
+
 export async function getHomeContent() {
-  const [newest, trending, released, instant] = await Promise.all([
-    getFeed("newest"), getFeed("trending"), getFeed("released"), getFeed("instant"),
+  const [newest, trending, released, instant, spotlight] = await Promise.all([
+    getFeed("newest"), getFeed("trending"), getFeed("released"), getFeed("instant"), getSpotlightCategory(),
   ]);
   const topBar = await getTopBarGames(trending.games);
-  return { feeds: { newest, trending, released, instant } satisfies HomeFeeds, topBar };
+  return { feeds: { newest, trending, released, instant } satisfies HomeFeeds, topBar, spotlight };
 }
 
 /** One row per "Featured games" pick: just enough to render its card. */

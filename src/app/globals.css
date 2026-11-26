@@ -886,26 +886,33 @@ body.game-fullscreen .site-main {
 .site-brand-icon { filter: saturate(2.4) brightness(.9); }
 .home-discovery-toolbar { margin-top: 1rem; border: 0; border-bottom: 1px solid var(--border); background: transparent; border-radius: 0; box-shadow: none; padding: 0 0 .75rem; }
 
-/* Homepage top bar (CrazyGames-style): a horizontally scrolling strip of six
-   groups, each one big cover beside a 2×2 of four small ones. Group width is
-   4/5 of the container — exactly the old featured mosaic's footprint — so the
-   big tile and small covers keep the card sizes the old mosaic had at every
-   breakpoint; the partially visible next group is the scroll cue. */
-.home-topbar { margin-top: .5rem; }
-.home-topbar-track { display: flex; gap: 1.1rem; overflow-x: auto; padding-bottom: .5rem; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--border) transparent; overscroll-behavior-x: contain; --tb-gap: .8rem; }
-.home-topbar-group { width: 80%; flex-shrink: 0; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--tb-gap); scroll-snap-align: start; }
+.home-topbar-track { display: flex; gap: .5rem; overflow-x: auto; overscroll-behavior-x: contain; --tb-gap: .5rem; }
+.home-topbar-group { width: 68%; flex-shrink: 0; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--tb-gap); }
 .home-topbar-big { grid-column: 1; grid-row: 1 / span 2; min-width: 0; }
 .home-topbar-smalls { grid-column: 2 / span 2; grid-row: 1 / span 2; display: grid; grid-template-columns: 1fr 1fr; gap: var(--tb-gap); min-width: 0; }
 .home-topbar-small { min-width: 0; aspect-ratio: 16 / 9; }
-.home-topbar-big, .home-topbar-small { position: relative; border-radius: .75rem; }
-@media (width < 640px) { .home-topbar-group { width: 130%; } }
+.home-topbar-big, .home-topbar-small { position: relative; border-radius: .95rem; }
+@media (width < 640px) {
+  .home-topbar-group { display: flex; width: auto; }
+  .home-topbar-smalls { display: contents; }
+  .home-topbar-big, .home-topbar-small { width: 58vw; aspect-ratio: 16 / 9; }
+}
 
-/* Homepage discovery rows: one horizontal strip per ranking, every module
-   server-rendered and visible by scrolling (replaces the tab switcher). Row
-   titles are big and clickable — they are the module's only browse entry,
-   linking to its landing page (the old top-right "Browse all" is gone). The
-   last visible card is intentionally cut by the viewport edge as the scroll
-   affordance; the thin scrollbar stays for discoverability. */
+.home-rail { position: relative; min-width: 0; }
+.home-rail-arrow { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .home-rail-arrow {
+    position: absolute; top: 50%; z-index: 1; transform: translateY(-50%);
+    display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
+    border-radius: 50%; background: #191a22ed; color: white;
+    box-shadow: 0 2px 12px #0004; opacity: 0; pointer-events: none;
+  }
+  .home-rail:hover .home-rail-arrow:enabled,
+  .home-rail:focus-within .home-rail-arrow:enabled { opacity: 1; pointer-events: auto; }
+  .home-rail-arrow:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+}
+.home-rail:has(.home-rail-arrow:enabled) > div { scrollbar-width: none; }
+.home-topbar-track:focus-within a:focus-visible { outline-offset: -3px; }
 .home-rows { display: flex; flex-direction: column; gap: 2.25rem; margin-top: 2.5rem; }
 .home-row { min-width: 0; }
 .home-row-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: .9rem; }
@@ -916,7 +923,7 @@ body.game-fullscreen .site-main {
 .home-row-title-chevron { width: 1.35rem; height: 1.35rem; margin-left: .15rem; color: var(--muted-foreground); transition: transform 150ms ease, color 150ms ease; }
 .home-row-title-link:hover .home-row-title-chevron { transform: translateX(.2rem); color: var(--primary); }
 .home-row-note { color: var(--muted-foreground); font-size: .8125rem; }
-.home-row-track { display: flex; gap: .85rem; overflow-x: auto; padding-bottom: .45rem; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--border) transparent; overscroll-behavior-x: contain; }
+.home-row-track { display: flex; gap: .85rem; overflow-x: auto; padding-bottom: .45rem; scrollbar-width: thin; scrollbar-color: var(--border) transparent; overscroll-behavior-x: contain; }
 .home-row-item { width: clamp(148px, 16.5vw, 196px); flex-shrink: 0; scroll-snap-align: start; }
 
 /* "Featured games" editorial strip: the picks as cover cards with their
