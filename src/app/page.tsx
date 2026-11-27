@@ -29,7 +29,7 @@ export default async function HomePage() {
   return (
     <div className="home-page pb-8">
       <div className="container mx-auto px-4 pt-5 md:pt-7">
-        <h1 className="home-title mb-4">Discover browser games</h1>
+        <h1 className="sr-only">Discover browser games</h1>
         <HomeTopBar games={topBar.games} />
         <div className="home-rows">
           <HomeRow title="Trending now" browseHref="/trending" games={trending} failed={feeds.trending.failed} />

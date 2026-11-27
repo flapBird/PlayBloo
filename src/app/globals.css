@@ -882,7 +882,6 @@ body.game-fullscreen .site-main {
 :root:not(.dark) .header-actions { background: #F7F8FA; }
 :root:not(.dark) .header-nav-link { color: color-mix(in srgb, var(--foreground) 86%, var(--muted-foreground)); }
 .home-intro { padding-top: .5rem; padding-bottom: .75rem; }
-.home-title { font-weight: 700; font-size: clamp(1.75rem, 3vw, 2.375rem); letter-spacing: -.025em; line-height: 1.2; text-wrap: balance; }
 .site-brand-icon { filter: saturate(2.4) brightness(.9); }
 .home-discovery-toolbar { margin-top: 1rem; border: 0; border-bottom: 1px solid var(--border); background: transparent; border-radius: 0; box-shadow: none; padding: 0 0 .75rem; }
 
@@ -933,6 +932,9 @@ body.game-fullscreen .site-main {
    family — only the blurb line sets them apart. */
 .home-pick-card { width: var(--home-card-width); scroll-snap-align: start; }
 @media (width >= 1024px) {
+  .site-header-home .site-header-content { padding-inline: 4rem 0; }
+  html[data-sidebar="closed"] .site-header-home .site-header-content { padding-inline-start: 0; }
+  .site-header-home .site-header-content > .container { max-width: none; margin-inline: 0; padding-inline: 1rem 0; }
   /* Reserve the icon rail's width. The home container supplies the 1rem gutter. */
   .site-main:has(> .home-page) { padding-inline: 4rem 0; }
   html[data-sidebar="closed"] .site-main:has(> .home-page) { padding-inline-start: 0; }
