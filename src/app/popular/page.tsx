@@ -31,8 +31,6 @@ export default async function PopularPage({ searchParams }: Props) {
   const totalPages = Math.ceil(feed.total / LANDING_PAGE_SIZE);
   if (page > 1 && page > totalPages) notFound();
 
-  const lead = <>The all-time chart: <strong>{feed.total.toLocaleString()} browser games</strong> ranked by how many visitors actually started playing them, with page views settling ties.</>;
-
   const about = {
     heading: "How the most-played ranking works",
     paragraphs: [
@@ -51,9 +49,8 @@ export default async function PopularPage({ searchParams }: Props) {
       basePath="popular"
       eyebrow="Ranked by real play starts"
       h1="Most Played Browser Games"
-      lead={lead}
+      lead="Games are ranked by all-time play starts on PlayBloo. Page views break ties."
       about={about}
-      pageLead={<>Page {page} of the all-time most-played ranking, ordered by play starts. The full introduction and the top of the chart are on <strong>page 1</strong>.</>}
       feed={feed}
       page={page}
     />

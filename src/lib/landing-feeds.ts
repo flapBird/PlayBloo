@@ -68,33 +68,18 @@ export const getCachedLandingPage = (sort: LandingSort, page: number) =>
     }
   }, ["landing-page-v2", sort, String(page)], { revalidate: 900, tags: ["public-recommendations"] })();
 
-/**
- * Games added to the catalogue within the last 7 days, plus how long ago the
- * newest one joined, for the intro copy. A factory like getCachedLandingPage:
- * the wrapped read must execute per request cycle, never at module import
- * time (import-time execution would run inside build/HMR worker contexts
- * that have no request environment). The age is computed here rather than in
- * the page so `Date.now()` stays out of render.
- */
+/** Weekly additions count used in the Trending page's editorial section. */
 export const getCachedRecentAdditions = () =>
-  unstable_cache(async (): Promise<{ weekCount: number; latestTitle: string | null; latestAgeDays: number | null }> => {
+  unstable_cache(async () => {
     try {
-      const supabase = createAdminClient();
       const since = new Date(Date.now() - 7 * 86_400_000).toISOString();
-      const [{ count }, latest] = await Promise.all([
-        supabase.from("games").select("id", { count: "exact", head: true }).eq("is_published", true).gte("created_at", since),
-        supabase.from("games").select("title, created_at").eq("is_published", true).order("created_at", { ascending: false }).order("id", { ascending: true }).limit(1),
-      ]);
-      const latestAddedAt = latest.data?.[0]?.created_at;
-      return {
-        weekCount: count || 0,
-        latestTitle: latest.data?.[0]?.title ?? null,
-        latestAgeDays: latestAddedAt
-          ? Math.max(0, Math.floor((Date.now() - new Date(latestAddedAt).getTime()) / 86_400_000))
-          : null,
-      };
+      const { count, error } = await createAdminClient()
+        .from("games").select("id", { count: "exact", head: true })
+        .eq("is_published", true).gte("created_at", since);
+      if (error) throw error;
+      return { weekCount: count || 0 };
     } catch (error) {
       console.error("Could not load recent additions:", error);
-      return { weekCount: 0, latestTitle: null, latestAgeDays: null };
+      return { weekCount: 0 };
     }
   }, ["landing-recent-additions-v2"], { revalidate: 900, tags: ["public-recommendations"] })();

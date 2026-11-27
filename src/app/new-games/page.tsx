@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { GameLanding, landingMetadata } from "@/components/landing/GameLanding";
-import { getCachedLandingPage, getCachedRecentAdditions } from "@/lib/landing-feeds";
+import { getCachedLandingPage } from "@/lib/landing-feeds";
 import { LANDING_PAGE_SIZE } from "@/lib/constants";
 
 interface Props {
@@ -27,18 +27,9 @@ export const revalidate = 3600;
 
 export default async function NewGamesPage({ searchParams }: Props) {
   const page = pageNumber((await searchParams).page);
-  const [feed, additions] = await Promise.all([
-    getCachedLandingPage("new", page),
-    getCachedRecentAdditions(),
-  ]);
+  const feed = await getCachedLandingPage("new", page);
   const totalPages = Math.ceil(feed.total / LANDING_PAGE_SIZE);
   if (page > 1 && page > totalPages) notFound();
-
-  const lead = additions.weekCount > 0
-    ? <>Every game added to PlayBloo, newest first. <strong>{additions.weekCount} games</strong> joined in the last seven days{additions.latestTitle && additions.latestAgeDays !== null
-      ? <> — the newest, <strong>{additions.latestTitle}</strong>, landed {additions.latestAgeDays === 0 ? "today" : additions.latestAgeDays === 1 ? "yesterday" : `${additions.latestAgeDays} days ago`}</>
-      : null}.</>
-    : <>Every game added to PlayBloo, newest first — fresh imports land here the moment they are published.</>;
 
   const about = {
     heading: "How the new-games list works",
@@ -58,9 +49,8 @@ export default async function NewGamesPage({ searchParams }: Props) {
       basePath="new-games"
       eyebrow="Fresh off the import queue"
       h1="New Browser Games"
-      lead={lead}
+      lead="Browse games by the date they were added to PlayBloo, newest first."
       about={about}
-      pageLead={<>Page {page} of the catalogue&apos;s newest additions, ordered newest first. The full introduction and the freshest cards live on <strong>page 1</strong>.</>}
       feed={feed}
       page={page}
     />

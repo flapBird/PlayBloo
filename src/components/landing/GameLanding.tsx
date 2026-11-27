@@ -42,12 +42,12 @@ export interface GameLandingProps {
   /** Page-1 long-form copy, rendered below the grid. */
   about: LandingAbout;
   /** Short lead line for pages 2+. */
-  pageLead: ReactNode;
+  pageLead?: ReactNode;
   feed: LandingFeed;
   page: number;
 }
 
-export function GameLanding({ basePath, eyebrow, h1, lead, about, pageLead, feed, page }: GameLandingProps) {
+export function GameLanding({ basePath, eyebrow, h1, lead, about, pageLead = lead, feed, page }: GameLandingProps) {
   const { games, total } = feed;
   const totalPages = Math.max(1, Math.ceil(total / LANDING_PAGE_SIZE));
   const pageHref = (value: number) => (value === 1 ? `/${basePath}` : `/${basePath}?page=${value}`);
