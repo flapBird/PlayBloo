@@ -933,7 +933,9 @@ body.game-fullscreen .site-main {
    family — only the blurb line sets them apart. */
 .home-pick-card { width: var(--home-card-width); scroll-snap-align: start; }
 @media (width >= 1024px) {
-  .site-main:has(> .home-page) { padding-inline-end: 0; }
+  /* Reserve the icon rail's width. The home container supplies the 1rem gutter. */
+  .site-main:has(> .home-page) { padding-inline: 4rem 0; }
+  html[data-sidebar="closed"] .site-main:has(> .home-page) { padding-inline-start: 0; }
   .home-page > .container { max-width: none; }
   .home-rail {
     margin-inline-end: -1rem;
