@@ -6,13 +6,13 @@ import ts from 'typescript';
 import * as jsx from 'react/jsx-runtime';
 import { renderToStaticMarkup } from 'react-dom/server';
 
-const code = ts.transpileModule(await readFile(new URL('../../src/app/category/[slug]/page.tsx', import.meta.url), 'utf8'), {
+const code = ts.transpileModule(await readFile(new URL('../../src/app/category/[slug]/[[...pagination]]/page.tsx', import.meta.url), 'utf8'), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX },
 }).outputText;
 const arcade = { id: 'arcade-id', name: 'Arcade', slug: 'arcade', content_verified: true,
   meta_title: 'Arcade Games – Play Free Online Arcade Games', meta_description: 'Free arcade games in your browser.',
   description: 'Play quick arcade challenges.', source_url: 'https://example.com/editorial' };
-const props = (page = '1') => ({ params: Promise.resolve({ slug: 'arcade' }), searchParams: Promise.resolve({ page }) });
+const props = (page = '1') => ({ params: Promise.resolve({ slug: 'arcade', pagination: page === '1' ? [] : ['page', page] }) });
 function load({ category = arcade, total = 196, length = 24 } = {}) {
   const exports = {};
   vm.runInNewContext(code, { exports, require(name) {
@@ -29,6 +29,7 @@ function load({ category = arcade, total = 196, length = 24 } = {}) {
     if (name === '@/components/layout/category-icons') return { CategoryIcon: () => null };
     if (name === '@/lib/category-data') return { getCategory: async () => category,
       getCategoryGames: async () => ({ total, games: Array.from({ length }, (_, i) => ({ id: String(i) })) }) };
+    if (name === '@/lib/discovery-data') return { getCachedCategoryCatalog: async () => [{ slug: 'arcade', game_count: total }] };
     if (name === '@/lib/constants') return { SITE_URL: 'https://playbloo.net', PAGE_SIZE: 24, MIN_INDEXABLE_CATEGORY_GAMES: 3 };
     throw new Error(`Unexpected import ${name}`);
   } });
@@ -48,7 +49,8 @@ test('keyword metadata, paginated canonical and thin-category noindex are preser
   assert.equal(metadata.title, arcade.meta_title);
   assert.equal(metadata.description, arcade.meta_description);
   assert.equal(metadata.alternates.canonical, '/category/arcade?page=2');
-  assert.equal(metadata.robots, undefined);
+  assert.equal(metadata.robots.index, false);
+  assert.equal((await load().generateMetadata(props())).robots, undefined);
   assert.equal((await load({ total: 2, length: 2 }).generateMetadata(props())).robots.index, false);
 });
 
@@ -63,4 +65,11 @@ test('genuinely missing categories and out-of-range pages still return not found
   await assert.rejects(load({ category: null }).default(props()), /NOT_FOUND/);
   await assert.rejects(load({ category: null }).generateMetadata(props()), /NOT_FOUND/);
   await assert.rejects(load().default(props('99')), /NOT_FOUND/);
+});
+
+test('prerender includes the first page of empty categories and every valid pagination key', async () => {
+  for (const [total, expected] of [[0, ['']], [48, ['', 'page/2']], [49, ['', 'page/2', 'page/3']]]) {
+    const paths = await load({ total }).generateStaticParams();
+    assert.deepEqual(Array.from(paths, ({ pagination }) => pagination.join('/')), expected);
+  }
 });

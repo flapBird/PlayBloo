@@ -10,7 +10,7 @@ import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { HeaderSearch } from "@/components/layout/HeaderSearch";
 import { CategoryIcon } from "@/components/layout/category-icons";
 import { useSidebar } from "@/components/layout/SidebarProvider";
-import type { SidebarCategory } from "@/components/layout/CategorySidebar";
+import { isCurrentCategory, type SidebarCategory } from "@/components/layout/CategorySidebar";
 import type { GuideSearchEntry } from "@/lib/guides/types";
 import { getFavorites, LIBRARY_CHANGE_EVENT } from "@/lib/user-library";
 import { SITE_NAME } from "@/lib/constants";
@@ -151,9 +151,9 @@ export function Header({ categories = [], guides = [] }: { categories?: SidebarC
                         prefetch={false}
                         key={category.slug}
                         href={`/category/${category.slug}`}
-                        aria-current={pathname === `/category/${category.slug}` ? "page" : undefined}
+                        aria-current={isCurrentCategory(pathname, category.slug) ? "page" : undefined}
                         className={`flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-medium transition-colors hover:bg-muted ${
-                          pathname === `/category/${category.slug}` ? "text-primary" : "text-muted-foreground hover:text-foreground"
+                          isCurrentCategory(pathname, category.slug) ? "text-primary" : "text-muted-foreground hover:text-foreground"
                         }`}
                         onClick={() => setMobileMenuOpen(false)}
                       >

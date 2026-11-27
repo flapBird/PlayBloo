@@ -5,21 +5,37 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { GameCard } from "@/components/games/GameCard";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { CategoryIcon } from "@/components/layout/category-icons";
+import { getCachedCategoryCatalog } from "@/lib/discovery-data";
 import { getCategory, getCategoryGames } from "@/lib/category-data";
 import { SITE_URL, PAGE_SIZE, MIN_INDEXABLE_CATEGORY_GAMES } from "@/lib/constants";
 
 interface Props {
-  params: Promise<{ slug: string }>;
-  searchParams: Promise<{ page?: string }>;
+  params: Promise<{ slug: string; pagination?: string[] }>;
 }
 
-function pageNumber(value?: string) {
-  return Math.min(100, Math.max(1, parseInt(value || "1") || 1));
+export async function generateStaticParams() {
+  const categories = await getCachedCategoryCatalog();
+  return categories.flatMap(({ slug, game_count }) => {
+    const pages = Math.min(100, Math.max(1, Math.ceil(game_count / PAGE_SIZE)));
+    return Array.from({ length: pages }, (_, index) => ({
+      slug,
+      pagination: index === 0 ? [] : ["page", String(index + 1)],
+    }));
+  });
 }
 
-export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
-  const { slug } = await params;
-  const page = pageNumber((await searchParams).page);
+function pageNumber(pagination?: string[]) {
+  if (!pagination?.length) return 1;
+  const [segment, value] = pagination;
+  const page = Number(value);
+  if (pagination.length !== 2 || segment !== "page" || !Number.isInteger(page) ||
+      page < 2 || page > 100 || String(page) !== value) notFound();
+  return page;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug, pagination } = await params;
+  const page = pageNumber(pagination);
   const category = await getCategory(slug);
   if (!category) notFound();
   const { total } = await getCategoryGames(category.id, slug, page);
@@ -51,11 +67,11 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   };
 }
 
-export const revalidate = 21600;
+export const revalidate = 3600;
 
-export default async function CategoryPage({ params, searchParams }: Props) {
-  const { slug } = await params;
-  const page = pageNumber((await searchParams).page);
+export default async function CategoryPage({ params }: Props) {
+  const { slug, pagination } = await params;
+  const page = pageNumber(pagination);
   const category = await getCategory(slug);
   if (!category) notFound();
 

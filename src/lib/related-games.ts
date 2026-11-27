@@ -82,7 +82,7 @@ export const getRecommendationPool = unstable_cache(async (): Promise<Recommenda
       seriesIds: seriesIdsByGame.get(game.id) || [],
     };
   });
-}, ["public-recommendation-pool-v4"], { revalidate: 3600, tags: ["public-recommendations"] });
+}, ["public-recommendation-pool-v4"], { revalidate: 21600, tags: ["public-recommendations"] });
 
 /** Only the fields the ranking actually reads, so pages can pass a Game or a pool candidate. */
 export interface RelatedSource {

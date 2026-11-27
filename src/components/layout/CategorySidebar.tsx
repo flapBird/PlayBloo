@@ -13,6 +13,12 @@ export interface SidebarCategory {
   gameCount: number;
 }
 
+// Prerendered pagination uses /page/N internally; visitors see ?page=N.
+export function isCurrentCategory(pathname: string, slug: string) {
+  const href = `/category/${slug}`;
+  return pathname === href || pathname.startsWith(`${href}/page/`);
+}
+
 const QUICK_LINKS = [
   { label: "Home", href: "/", icon: House, color: "text-lime-600 dark:text-lime-300" },
   { label: "Game Gacha", href: "/gacha", icon: Dices, color: "text-amber-600 dark:text-amber-400" },
@@ -89,7 +95,7 @@ export function CategorySidebar({ categories, children }: { categories: SidebarC
             <ul className="space-y-1">
               {categories.map((category) => {
                 const href = `/category/${category.slug}`;
-                const isActive = pathname === href;
+                const isActive = isCurrentCategory(pathname, category.slug);
                 return (
                   <li key={category.slug}>
                     <Link

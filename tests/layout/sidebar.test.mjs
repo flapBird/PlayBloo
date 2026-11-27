@@ -15,6 +15,7 @@ function render(url) {
   const location = new URL(url, 'https://playbloo.net');
   const exports = {};
   vm.runInNewContext(code, { exports, require(name) {
+    if (name === '@/components/layout/SidebarProvider') return { useSidebar: () => ({ open: true }) };
     if (name === 'react') return React;
     if (name === 'react/jsx-runtime') return jsx;
     if (name === 'lucide-react') return icons;
@@ -34,10 +35,9 @@ test('Home and Recently played match their own destinations', () => {
   assert.deepEqual(activeLabels(render('/recently-played')), ['Recently played']);
 });
 
-test('New, Hot Games and Trending are distinct even though they share the search route', () => {
+test('New, Hot Games and Trending match their landing pages', () => {
   for (const [url, label] of [
-    ['/search', 'New'], ['/search?sort=newest', 'New'],
-    ['/search?sort=popular&page=2&view=list', 'Hot Games'], ['/search?sort=trending', 'Trending'],
+    ['/new-games', 'New'], ['/popular?page=2', 'Hot Games'], ['/trending', 'Trending'],
   ]) assert.deepEqual(activeLabels(render(url)), [label]);
   assert.deepEqual(activeLabels(render('/search?q=chess')), []);
   assert.deepEqual(activeLabels(render('/search?sort=released')), []);
@@ -45,12 +45,13 @@ test('New, Hot Games and Trending are distinct even though they share the search
 
 test('category and category index remain independently highlighted', () => {
   assert.deepEqual(activeLabels(render('/category/arcade?page=2')), ['Arcade Games']);
+  assert.deepEqual(activeLabels(render('/category/arcade/page/2')), ['Arcade Games']);
   assert.deepEqual(activeLabels(render('/category')), ['All categories']);
 });
 
 test('collapsed server markup retains accessible links without showing game counts or hiding page content', () => {
   const html = render('/');
-  assert.match(html, /aria-expanded="false"/);
+  assert.match(html, /<aside[^>]*class="[^"]* w-16"/);
   for (const name of ['Home', 'Recently played', 'New', 'Hot Games', 'Trending', 'Arcade Games']) assert.ok(html.includes(`aria-label="${name}"`));
   assert.doesNotMatch(html, /987654/);
   assert.match(html, /<main>Page content<\/main>/);

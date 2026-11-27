@@ -13,19 +13,26 @@ const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.Modu
  * sitemap does with that catalogue; the paging itself is covered by
  * tests/catalog/paging.test.mjs.
  */
-function loadSitemap(catalog, levels = []) {
+function loadSitemap(catalog) {
   const exports = {};
   const client = {
     from(table) {
+      assert.equal(table, 'games');
+      let start, end;
       const query = {
         select() { return query; },
         eq() { return query; },
         order() { return query; },
-        range() { return query; },
+        or(filter) {
+          assert.ok(filter.includes('view_count.gte.3'));
+          assert.ok(filter.includes('iframe_url.like.http*'));
+          return query;
+        },
+        range(first, last) { start = first; end = last; return query; },
         abortSignal() { return query; },
         then(resolve, reject) {
-          const data = table === 'game_levels' ? levels : [];
-          return Promise.resolve({ data, error: null }).then(resolve, reject);
+          const featured = catalog.games.filter(game => game.view_count >= 3);
+          return Promise.resolve({ data: featured.slice(start, end + 1), count: featured.length, error: null }).then(resolve, reject);
         },
       };
       return query;
@@ -47,6 +54,7 @@ function loadSitemap(catalog, levels = []) {
 const game = (index) => ({
   id: `id-${index}`,
   slug: `game-${index}`,
+  view_count: 3,
   updated_at: index < 1000 ? '2025-05-06T00:00:00Z' : '2026-10-19T00:00:00Z',
 });
 
@@ -61,7 +69,7 @@ const catalogOf = (games, overrides = {}) => ({
   ...overrides,
 });
 
-test('emits every published game with its own lastmod', async () => {
+test('emits each featured game with its own lastmod across database pages', async () => {
   const games = [...Array.from({ length: 1003 }, (_, index) => game(index))];
   const entries = await loadSitemap(catalogOf(games))();
   const gameEntries = entries.filter(entry => /\/game\/game-\d+$/.test(entry.url));
@@ -77,6 +85,8 @@ test('includes a category page once it holds enough published games', async () =
     categoryMembership: [{ id: 'category', gameIds: games.map(entry => entry.id) }],
   });
   const entries = await loadSitemap(catalog)();
+  assert.deepEqual(Array.from(entries.filter(entry => entry.url.includes('/category/')), entry => entry.url),
+    ['https://playbloo.net/category/puzzle']);
   const categoryEntry = entries.find(entry => entry.url.endsWith('/category/puzzle'));
   assert.ok(categoryEntry, 'category page should be listed');
   assert.equal(categoryEntry.lastModified.toISOString(), '2025-05-06T00:00:00.000Z');
@@ -97,16 +107,9 @@ test('handles an empty catalogue', async () => {
   assert.ok(entries.some(entry => entry.url === 'https://playbloo.net/'));
 });
 
-test('lists the level pages of games that have levels', async () => {
-  const levels = [
-    { slug: 'level-one', updated_at: '2025-03-01T00:00:00Z', games: { slug: 'game-0' } },
-    { slug: 'level-two', updated_at: '2025-04-01T00:00:00Z', games: { slug: 'game-0' } },
-  ];
-  const entries = await loadSitemap(catalogOf([game(0)]), levels)();
-  assert.ok(entries.some(entry => entry.url.endsWith('/game/game-0/level')));
-  assert.ok(entries.some(entry => entry.url.endsWith('/game/game-0/level/level-one')));
-  assert.equal(
-    entries.find(entry => entry.url.endsWith('/game/game-0/level/level-one')).lastModified.toISOString(),
-    '2025-03-01T00:00:00.000Z',
-  );
+test('game entries use canonical detail URLs and omit internal pagination and level URLs', async () => {
+  const entries = await loadSitemap(catalogOf([game(0)]))();
+  assert.deepEqual(Array.from(entries.filter(entry => entry.url.includes('/game/')), entry => entry.url),
+    ['https://playbloo.net/game/game-0']);
+  assert.ok(entries.every(entry => !entry.url.includes('?page=') && !entry.url.includes('/page/')));
 });

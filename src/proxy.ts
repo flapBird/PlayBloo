@@ -40,6 +40,18 @@ const gonePage = (slug: string) => `<!DOCTYPE html>
 </html>`;
 
 export async function proxy(request: NextRequest) {
+  // Give each public ?page=N its own ISR pathname. Both HTML and RSC requests
+  // go through the same rewrite. Links and canonical URLs keep the query form.
+  if (request.nextUrl.pathname.startsWith("/category/")) {
+    const url = request.nextUrl.clone();
+    const page = Math.min(100, parseInt(url.searchParams.get("page") || "1") || 1);
+    if (page > 1) {
+      url.pathname = url.pathname.replace(/\/$/, "") + `/page/${page}`;
+      return NextResponse.rewrite(url);
+    }
+    return;
+  }
+
   const match = /^\/game\/([^/]+)$/.exec(request.nextUrl.pathname);
   if (!match) return;
   const rawSlug = match[1];
@@ -67,7 +79,6 @@ export async function proxy(request: NextRequest) {
   }
 }
 
-// Only invoke the proxy for bare game pages; everything else skips it entirely.
 export const config = {
-  matcher: "/game/:slug",
+  matcher: ["/game/:slug", { source: "/category/:slug", has: [{ type: "query", key: "page" }] }],
 };

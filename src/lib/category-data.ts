@@ -48,45 +48,35 @@ function loadPriorityHits(categoryId: string, slug: string): Promise<GameCardGam
  * category's priority games (the Search Console-indexed set), pulled forward
  * regardless of their age. Every page reads from the list with those slugs
  * excluded, so a game promoted onto page 1 never repeats deeper in the
- * pagination, and `total` comes from an unfiltered count so the pagination
- * math (and the too-far-page 404) keeps working on later pages.
+ * pagination, and the total adds the promoted games back to the exact filtered count.
  */
 export const getCategoryGames = cache((categoryId: string, slug: string, page: number) => unstable_cache(async () => {
   const hits = await loadPriorityHits(categoryId, slug);
   const hitSlugs = new Set(hits.map((game) => game.slug));
 
-  const buildRequest = (withCount: boolean, excludeHits: boolean) => {
-    let request = createAdminClient()
-      .from("games")
-      // Filter in Postgres rather than downloading a capped list of membership
-      // IDs and sending it back in a potentially oversized `in` query string.
-      .select(`${HOME_GAME_CARD_FIELDS}, category_filter:game_categories!inner(category_id)`, withCount ? { count: "exact" } : undefined)
-      .eq("is_published", true)
-      .eq("category_filter.category_id", categoryId);
-    if (excludeHits && hitSlugs.size) {
-      request = request.not("slug", "in", `(${[...hitSlugs].map((s) => `"${s}"`).join(",")})`);
-    }
-    return request
-      .order("created_at", { ascending: false })
-      .order("id", { ascending: true });
-  };
-
-  const from = (page - 1) * PAGE_SIZE;
-  const { data, count, error } = await buildRequest(true, true)
-    .range(from, from + PAGE_SIZE - 1)
-    .abortSignal(AbortSignal.timeout(queryTimeout(8000)));
-  if (error) throw new Error(`Could not load category games: ${error.message}`);
-
-  let total = count || 0;
+  const start = (page - 1) * PAGE_SIZE;
+  const end = start + PAGE_SIZE;
+  const promoted = hits.slice(start, end);
+  let request = createAdminClient()
+    .from("games")
+    .select(`${HOME_GAME_CARD_FIELDS}, category_filter:game_categories!inner(category_id)`, { count: "exact" })
+    .eq("is_published", true)
+    .eq("category_filter.category_id", categoryId);
   if (hitSlugs.size) {
-    const { count: unfiltered } = await buildRequest(true, false)
-      .range(0, 0)
-      .abortSignal(AbortSignal.timeout(queryTimeout(8000)));
-    if (unfiltered) total = unfiltered;
+    request = request.not("slug", "in", `(${[...hitSlugs].map((s) => `"${s}"`).join(",")})`);
   }
-
-  const games = normalizePublicGameCards(data);
-  return { games: page === 1 ? [...hits, ...games] : games, total };
-}, ["category-games-v5", categoryId, slug, String(page)], {
+  // Priority games occupy slots at the front of the same paginated list.
+  const { data, count, error } = await request
+    .order("created_at", { ascending: false })
+    .order("id", { ascending: true })
+    .range(Math.max(0, start - hits.length), Math.max(0, end - hits.length - 1))
+    .abortSignal(AbortSignal.timeout(queryTimeout(8000)));
+  // PostgREST may return 416 for a page past the end. Other failures must
+  // propagate so a transient database error cannot replace a valid ISR page.
+  if (error?.code === "PGRST103" && start > hits.length) return { games: [], total: 0 };
+  if (error) throw new Error(`Could not load category games: ${error.message}`);
+  const games = [...promoted, ...normalizePublicGameCards(data).slice(0, PAGE_SIZE - promoted.length)];
+  return { games, total: (count || 0) + hits.length };
+}, ["category-games-v6", categoryId, slug, String(page)], {
   revalidate: 3600, tags: [`category:${slug}`],
 })());

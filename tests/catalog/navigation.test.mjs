@@ -86,7 +86,7 @@ test('navigation ranks by published plays, counts and name; excludes thin catego
   await app.getCategoryNav();
   assert.equal(app.calls.length, requests, 'successful navigation is cached');
   assert.deepEqual(plain(app.cacheOptions.at(-1)), {
-    revalidate: 3600, tags: ['public-category-catalog', 'public-recommendations'],
+    revalidate: 21600, tags: ['public-category-catalog', 'public-recommendations'],
   });
 });
 

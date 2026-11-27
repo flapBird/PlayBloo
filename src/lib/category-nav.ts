@@ -63,7 +63,7 @@ const getCachedCategoryNav = unstable_cache(async (): Promise<CategoryNavItem[]>
     )
     .map(({ name, slug, gameCount }) => ({ name, slug, gameCount }));
 }, ["public-category-navigation-v1"], {
-  revalidate: 3600,
+  revalidate: 21600,
   tags: ["public-category-catalog", "public-recommendations"],
 });
 
@@ -72,7 +72,7 @@ export async function getCategoryNav(): Promise<CategoryNavItem[]> {
     return await getCachedCategoryNav();
   } catch (error) {
     // Keep the fallback outside the data cache: a cold-cache outage must not
-    // store an empty navigation for an hour, nor take down the root layout.
+    // store an empty navigation for the full TTL, nor take down the root layout.
     // The permanent Browse Categories links remain available in the UI.
     console.warn("[category-nav] Navigation temporarily unavailable", error);
     return [];
