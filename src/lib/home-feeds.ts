@@ -119,24 +119,25 @@ async function getTopBarGames(trending: GameCardGame[]): Promise<HomeTopBarConte
   }
 }
 
-async function getSpotlightCategory() {
+async function getSpotlightCategory(slug: string) {
   try {
-    const category = await getCategory("simulation");
+    const category = await getCategory(slug);
     if (!category) return null;
     const { games } = await getCategoryGames(category.id, category.slug, 1);
     return { category, games };
   } catch (error) {
-    console.warn("Could not load homepage category", error);
+    console.warn(`Could not load homepage category ${slug}`, error);
     return null;
   }
 }
 
 export async function getHomeContent() {
-  const [newest, trending, released, instant, spotlight] = await Promise.all([
-    getFeed("newest"), getFeed("trending"), getFeed("released"), getFeed("instant"), getSpotlightCategory(),
+  const [newest, trending, released, instant, spotlights] = await Promise.all([
+    getFeed("newest"), getFeed("trending"), getFeed("released"), getFeed("instant"),
+    Promise.all(["simulation", "horror"].map(getSpotlightCategory)),
   ]);
   const topBar = await getTopBarGames(trending.games);
-  return { feeds: { newest, trending, released, instant } satisfies HomeFeeds, topBar, spotlight };
+  return { feeds: { newest, trending, released, instant } satisfies HomeFeeds, topBar, spotlights };
 }
 
 /** One row per "Featured games" pick: just enough to render its card. */
