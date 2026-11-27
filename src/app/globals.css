@@ -915,7 +915,7 @@ body.game-fullscreen .site-main {
 }
 .home-rail:has(.home-rail-arrow:enabled) > div { scrollbar-width: none; }
 .home-topbar-track:focus-within a:focus-visible { outline-offset: -3px; }
-.home-rows { display: flex; flex-direction: column; gap: 2.25rem; margin-top: 2.5rem; }
+.home-rows { display: flex; flex-direction: column; gap: clamp(1.25rem, 2vw, 1.625rem); margin-top: clamp(1.5rem, 2.5vw, 2rem); }
 .home-row { min-width: 0; }
 .home-row-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: .9rem; }
 .home-row-title { display: inline-flex; align-items: center; gap: .3rem; font-size: 1.45rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }

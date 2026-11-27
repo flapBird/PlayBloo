@@ -33,11 +33,11 @@ export default async function HomePage() {
         <HomeTopBar games={topBar.games} />
         <div className="home-rows">
           <HomeRow title="Trending now" browseHref="/trending" games={trending} failed={feeds.trending.failed} />
+          <HomeRow title="New games" browseHref="/new-games" games={feeds.newest.games} failed={feeds.newest.failed} />
           {categoryRows.map(({ category, games }) => (
             <HomeRow key={category.slug} title={`${category.name} games`} browseHref={`/category/${category.slug}`} games={games} failed={false} />
           ))}
           <GuidesRow />
-          <HomeRow title="New games" browseHref="/new-games" games={feeds.newest.games} failed={feeds.newest.failed} />
           <HomePicks games={pickGames} />
           <HomeRow title="Recently released" browseHref="/recently-released" games={feeds.released.games} failed={feeds.released.failed} />
           <HomeRow title="Playable right here" games={feeds.instant.games} failed={feeds.instant.failed} />
