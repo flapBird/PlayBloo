@@ -932,6 +932,31 @@ body.game-fullscreen .site-main {
    blurb, same card size as the discovery rows so the strips read as one
    family — only the blurb line sets them apart. */
 .home-pick-card { width: var(--home-card-width); scroll-snap-align: start; }
+@media (width >= 1024px) {
+  .site-main:has(> .home-page) { padding-inline-end: 0; }
+  .home-page > .container { max-width: none; }
+  .home-rail {
+    margin-inline-end: -1rem;
+    container-type: inline-size;
+    --home-columns: 5;
+    --home-rail-gap: .5rem;
+    /* Leave the first 32px of the next cover in view at each page stop. */
+    --home-card-width: calc((100cqi - 2rem) / var(--home-columns) - var(--home-rail-gap));
+  }
+  .home-topbar-group { max-width: 58rem; }
+  .home-rows { gap: 1rem; margin-top: 1.25rem; }
+  .home-row-head { margin-bottom: .625rem; }
+  .home-row-track { gap: var(--home-rail-gap); padding-bottom: .2rem; }
+  .home-row-track .home-row-item .game-card-copy { padding: .4rem .15rem .1rem; }
+  /* An offscreen two-line title would otherwise increase the height of the entire rail. */
+  .home-row-item .game-card-title { display: block; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+}
+@media (width >= 1280px) {
+  .home-rail { --home-columns: 6; }
+}
+@media (width >= 1680px) {
+  .home-rail { --home-columns: 8; }
+}
 :root:not(.dark) .home-discovery-toolbar .discovery-tabs { gap: .25rem; }
 :root:not(.dark) .home-discovery-toolbar .discovery-tabs button { min-height: 2.5rem; padding-inline: 1rem; font-weight: 550; font-size: .8125rem; border-radius: .5rem; }
 :root:not(.dark) .home-discovery-toolbar .discovery-tabs .is-active { color: var(--primary); background: var(--accent); font-weight: 650; }
