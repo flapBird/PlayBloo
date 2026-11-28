@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Middle Word — Daily Alphabetical Word Puzzle | PlayBloo</title>
+<meta name="description" content="Two words bracket a secret word in the dictionary. Guess it in 10 tries with distance feedback, unlimited practice, and a solver. Free on PlayBloo.">
+<meta name="theme-color" content="#0b0d12">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238177ff'/%3E%3Ctext x='32' y='42' font-family='sans-serif' font-size='26' font-weight='bold' text-anchor='middle' fill='white'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="mw" data-mw-root>
+  <header class="mw-header">
+    <div class="mw-brand">
+      <span class="mw-logo" aria-hidden="true">M</span>
+      <span class="mw-title">Middle <em>Word</em></span>
+    </div>
+    <nav class="mw-mode" role="group" aria-label="Game mode">
+      <button type="button" class="mw-mode-btn" data-mw-mode="daily" aria-pressed="true">Daily</button>
+      <button type="button" class="mw-mode-btn" data-mw-mode="unlimited" aria-pressed="false">Unlimited</button>
+    </nav>
+  </header>
+
+  <section class="mw-board" data-mw-board aria-label="Middle Word puzzle board">
+    <div class="mw-bound mw-bound-low" data-mw-low-card>
+      <div class="mw-bound-fill" data-mw-low-fill></div>
+      <div class="mw-bound-inner">
+        <span class="mw-bound-word" data-mw-low>—</span>
+        <span class="mw-bound-meta"><strong data-mw-low-dist>—</strong><small>alphabetically before</small></span>
+      </div>
+    </div>
+
+    <form class="mw-input" data-mw-form autocomplete="off">
+      <input data-mw-input type="text" inputmode="text" autocapitalize="none" autocomplete="off"
+        autocorrect="off" spellcheck="false" maxlength="20" aria-label="Guess the middle word"
+        placeholder="Guess the middle word">
+      <button type="submit" aria-label="Submit guess">→</button>
+    </form>
+
+    <div class="mw-bound mw-bound-high" data-mw-high-card>
+      <div class="mw-bound-fill" data-mw-high-fill></div>
+      <div class="mw-bound-inner">
+        <span class="mw-bound-word" data-mw-high>—</span>
+        <span class="mw-bound-meta"><strong data-mw-high-dist>—</strong><small>alphabetically after</small></span>
+      </div>
+    </div>
+
+    <p class="mw-msg" data-mw-msg role="status" aria-live="polite"></p>
+
+    <details class="mw-solver" data-mw-solver>
+      <summary>
+        <span class="mw-solver-icon" aria-hidden="true">◎</span> Solver
+        <span class="mw-solver-count" data-mw-solver-count></span>
+      </summary>
+      <div class="mw-solver-body">
+        <p class="mw-solver-line" data-mw-solver-line></p>
+        <div class="mw-solver-actions">
+          <button type="button" class="mw-btn mw-btn-small" data-mw-solver-use>Use suggestion</button>
+        </div>
+        <p class="mw-solver-note">Best split by remaining word count — halves your bracket every time.</p>
+      </div>
+    </details>
+
+    <div class="mw-result" data-mw-result hidden>
+      <div class="mw-result-head">
+        <strong data-mw-result-title>Solved!</strong>
+        <span class="mw-result-bar" data-mw-result-bar aria-hidden="true"></span>
+      </div>
+      <p data-mw-result-sub></p>
+      <div class="mw-result-actions">
+        <button type="button" class="mw-btn mw-btn-primary" data-mw-next>Next puzzle →</button>
+        <button type="button" class="mw-btn" data-mw-share>Share result</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="mw-toolbar" aria-label="Game options">
+    <div class="mw-diff" role="group" aria-label="Difficulty">
+      <button type="button" data-mw-diff="easy" aria-pressed="false">Easy</button>
+      <button type="button" data-mw-diff="standard" aria-pressed="true">Standard</button>
+      <button type="button" data-mw-diff="hard" aria-pressed="false">Hard</button>
+    </div>
+    <div class="mw-toolbar-right">
+      <button type="button" class="mw-chip" data-mw-limit aria-pressed="true" title="Toggle the 10-guess limit">10 tries</button>
+      <button type="button" class="mw-chip" data-mw-hint title="Midpoint hint">Hint</button>
+      <button type="button" class="mw-chip" data-mw-giveup title="Reveal the answer">Give up</button>
+    </div>
+  </section>
+
+  <details class="mw-history" data-mw-log hidden>
+    <summary data-mw-log-summary>Guesses (0)</summary>
+    <ul data-mw-history aria-label="Guess history"></ul>
+  </details>
+
+  <section class="mw-stats" data-mw-stats aria-label="Your stats"></section>
+
+  <footer class="mw-foot">
+    <p>Somewhere between two words is the one you're looking for — follow the alphabet.</p>
+    <p class="mw-foot-brand">A PlayBloo word game · <a href="https://playbloo.net/game/middle-word" target="_blank" rel="noopener">playbloo.net</a></p>
+  </footer>
+</main>
+
+<canvas class="mw-confetti" data-mw-confetti aria-hidden="true" hidden></canvas>
+<script src="app.js" defer></script>
+</body>
+</html>
