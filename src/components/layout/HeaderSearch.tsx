@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowRight, BookOpen, Gamepad2, Loader2, Search, X } from "lucide-react";
 import { CategoryIcon } from "@/components/layout/category-icons";
+import { cdnCoverUrl } from "@/lib/game-utils";
 import type { SidebarCategory } from "@/components/layout/CategorySidebar";
 import type { GuideSearchEntry } from "@/lib/guides/types";
 
@@ -283,7 +284,7 @@ export function HeaderSearch({ categories, guides, autoFocus = false, onNavigate
                       className="header-search-row"
                       data-active={activeIndex === itemIndex}
                     >
-                      <SearchThumb src={game.thumbnail_url} icon={<Gamepad2 className="h-4 w-4" aria-hidden="true" />} />
+                      <SearchThumb src={cdnCoverUrl(game.thumbnail_url) || game.thumbnail_url} icon={<Gamepad2 className="h-4 w-4" aria-hidden="true" />} />
                       <span className="min-w-0 flex-1 truncate text-[13px] font-semibold">{game.title}</span>
                       <ArrowRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
                     </button>

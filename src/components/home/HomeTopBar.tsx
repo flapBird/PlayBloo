@@ -2,7 +2,7 @@ import { HomeRail } from "./HomeRail";
 import Image from "next/image";
 import Link from "next/link";
 import { CoverFallback } from "@/components/games/CoverFallback";
-import { shouldBypassImageOptimization } from "@/lib/game-utils";
+import { cdnCoverUrl, shouldBypassImageOptimization } from "@/lib/game-utils";
 import type { GameCardGame } from "@/components/games/GameCard";
 
 const GROUP_SIZE = 5;
@@ -19,7 +19,7 @@ function CoverCard({ game, eager, big = false }: { game: GameCardGame; eager: bo
       <span className="absolute inset-0" aria-hidden="true">
         {game.thumbnail_url ? (
           <Image
-            src={game.thumbnail_url}
+            src={cdnCoverUrl(game.thumbnail_url) || game.thumbnail_url}
             alt=""
             fill
             loading={eager ? "eager" : "lazy"}

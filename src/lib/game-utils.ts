@@ -60,6 +60,32 @@ export function shouldBypassImageOptimization(value: string | null | undefined):
   }
 }
 
+/**
+ * Game covers are mirrored from Supabase Storage to the R2 bucket behind
+ * cdn.playbloo.net (scripts/migrate-covers-to-r2.mjs). Supabase serves them
+ * with `cache-control: private, no-cache`, so every page view re-fetches every
+ * cover from the origin and RUM shows the cover as a 3-7s LCP element; the R2
+ * copies carry `public, max-age=86400` and sit on the Cloudflare edge.
+ *
+ * The DB keeps its Supabase URLs — this rewrite happens at render time, only
+ * for URLs whose object the mirror script has uploaded (extension-normalised
+ * to .webp: .png/.jpg/.jpeg sources are re-encoded, everything else passes
+ * through with its original key). A Supabase cover that has never been
+ * mirrored must not be rewritten, so new covers must either be pasted as
+ * cdn.playbloo.net URLs directly or mirrored before they go live.
+ */
+const SUPABASE_COVER_MARKER = "/storage/v1/object/public/game-media/covers/";
+const CDN_COVER_BASE = "https://cdn.playbloo.net/covers/";
+
+export function cdnCoverUrl(value: string | null | undefined): string | null | undefined {
+  if (!value) return value;
+  const index = value.indexOf(SUPABASE_COVER_MARKER);
+  if (index === -1) return value;
+  const rest = value.slice(index + SUPABASE_COVER_MARKER.length).split("?")[0].split("#")[0];
+  if (!rest) return value;
+  return `${CDN_COVER_BASE}${rest.replace(/\.(png|jpe?g)$/i, ".webp")}`;
+}
+
 export function parseSourcesText(value: string | null | undefined): GameSource[] {
   return (value || "")
     .split("\n")

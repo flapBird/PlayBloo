@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Sparkles } from "lucide-react";
 import { CoverFallback } from "@/components/games/CoverFallback";
 import { HOME_PICKS } from "@/lib/priority-pages";
-import { shouldBypassImageOptimization } from "@/lib/game-utils";
+import { cdnCoverUrl, shouldBypassImageOptimization } from "@/lib/game-utils";
 import type { HomePickGame } from "@/lib/home-feeds";
 
 /**
@@ -38,7 +38,7 @@ export function HomePicks({ games }: { games: HomePickGame[] }) {
             <span className="relative block aspect-[16/10] overflow-hidden bg-muted" aria-hidden="true">
               {pick.thumbnail_url ? (
                 <Image
-                  src={pick.thumbnail_url}
+                  src={cdnCoverUrl(pick.thumbnail_url) || pick.thumbnail_url}
                   alt=""
                   fill
                   loading="lazy"

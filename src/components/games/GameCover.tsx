@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { shouldBypassImageOptimization } from "@/lib/game-utils";
+import { cdnCoverUrl, shouldBypassImageOptimization } from "@/lib/game-utils";
 
 interface GameCoverProps {
   src: string;
@@ -17,9 +17,10 @@ interface GameCoverProps {
  * media box while the (lazy) bytes are in flight, then removes itself entirely
  * once the image has decoded — so nothing animates on a settled page.
  */
-export function GameCover({ src, alt = "", eager = false, sizes, className = "" }: GameCoverProps) {
+export function GameCover({ src: rawSrc, alt = "", eager = false, sizes, className = "" }: GameCoverProps) {
   const [loaded, setLoaded] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);
+  const src = cdnCoverUrl(rawSrc) || rawSrc;
 
   // Cached images can finish before hydration, so onLoad alone is not enough.
   useEffect(() => {

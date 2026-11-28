@@ -4,6 +4,7 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import { cache } from "react";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { cdnCoverUrl } from "@/lib/game-utils";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { SITE_NAME, SITE_URL } from "@/lib/constants";
 import { ArrowLeft, ArrowRight, Gamepad2, Grid3X3 } from "lucide-react";
@@ -187,7 +188,7 @@ export default async function LevelPage({ params }: Props) {
           {!level.video_url && level.thumbnail_url && (
             <div className="rounded-xl overflow-hidden border">
               <Image
-                src={level.thumbnail_url}
+                src={cdnCoverUrl(level.thumbnail_url) || level.thumbnail_url}
                 alt={level.title}
                 width={1200}
                 height={675}
@@ -226,7 +227,7 @@ export default async function LevelPage({ params }: Props) {
           <div className="rounded-xl border p-4 space-y-3">
             <h3 className="font-semibold text-sm">About {game.title}</h3>
             {game.thumbnail_url && (
-              <Image src={game.thumbnail_url} alt={game.title} width={640} height={360} unoptimized className="w-full rounded-lg" />
+              <Image src={cdnCoverUrl(game.thumbnail_url) || game.thumbnail_url} alt={game.title} width={640} height={360} unoptimized className="w-full rounded-lg" />
             )}
             {game.content_verified && game.description && (
               <p className="text-xs text-muted-foreground line-clamp-3">{game.description}</p>

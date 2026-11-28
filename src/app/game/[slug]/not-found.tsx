@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SearchX, ArrowRight } from "lucide-react";
+import { cdnCoverUrl } from "@/lib/game-utils";
 
 type Suggestion = { id: string; title: string; slug: string; thumbnail_url: string | null };
 
@@ -77,7 +78,7 @@ export default function GameNotFound() {
                 >
                   {suggestion.thumbnail_url && (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={suggestion.thumbnail_url} alt="" className="h-11 w-16 rounded-md object-cover" loading="lazy" />
+                    <img src={cdnCoverUrl(suggestion.thumbnail_url) || suggestion.thumbnail_url} alt="" className="h-11 w-16 rounded-md object-cover" loading="lazy" />
                   )}
                   <span className="flex-1 text-sm font-semibold">{suggestion.title}</span>
                   <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />

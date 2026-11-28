@@ -1,7 +1,7 @@
 import "server-only";
 
 import type { Game } from "@/lib/types";
-import { getExternalGameUrl, isSafeWebUrl } from "@/lib/game-utils";
+import { cdnCoverUrl, getExternalGameUrl, isSafeWebUrl } from "@/lib/game-utils";
 import { getCachedCatalog, type CatalogGame } from "@/lib/catalog";
 import { GACHA_RARITIES, GACHA_RARITY_ORDER, type GachaData, type GachaPoolGame, type GachaRarity, type GachaTheme } from "@/lib/gacha-shared";
 
@@ -80,7 +80,7 @@ export async function getGachaData(): Promise<GachaData> {
       id: game.id,
       slug: game.slug,
       title: game.title,
-      thumbnailUrl: game.thumbnail_url || null,
+      thumbnailUrl: cdnCoverUrl(game.thumbnail_url) || null,
       playsOnSite,
       externalUrl: playsOnSite ? null : getExternalGameUrl(game),
       categorySlug: category?.slug || null,

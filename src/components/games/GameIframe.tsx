@@ -121,7 +121,9 @@ export function GameIframe({ src, title, gameId, slug, thumbnailUrl, externalUrl
   if (!showIframe) {
     return (
       <div id="play-now" className="mx-auto max-w-5xl scroll-mt-20">
-        <section className="grid gap-5 rounded-xl border bg-card p-4 sm:p-5 md:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] md:items-center md:gap-8">
+        {/* Same min-height as the iframe player below so the #play-now hash
+            auto-launch swap (launch card → player) never shifts the layout. */}
+        <section className="grid min-h-[500px] content-center gap-5 rounded-xl border bg-card p-4 sm:p-5 md:min-h-[600px] md:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] md:items-center md:gap-8">
           <div className="relative hidden aspect-[16/10] w-full overflow-hidden sm:block rounded-lg border bg-muted">
               {thumbnailUrl ? (
                 <Image
@@ -129,7 +131,9 @@ export function GameIframe({ src, title, gameId, slug, thumbnailUrl, externalUrl
                   alt=""
                   fill
                   className="object-cover"
-                  loading="eager"
+                  // Above-the-fold LCP element on the detail page: preload it
+                  // from the document head instead of discovering it mid-parse.
+                  priority
                   sizes="(max-width: 768px) calc(100vw - 4rem), 352px"
                   unoptimized={shouldBypassImageOptimization(thumbnailUrl)}
                 />

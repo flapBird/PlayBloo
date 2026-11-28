@@ -4,11 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, Gamepad2 } from "lucide-react";
+import { cdnCoverUrl } from "@/lib/game-utils";
 
 type Neighbor = { title: string; slug: string; thumbnail_url: string | null } | null;
 
-function NeighborThumb({ src }: { src: string | null }) {
+function NeighborThumb({ src: rawSrc }: { src: string | null }) {
   const [failed, setFailed] = useState(false);
+  const src = cdnCoverUrl(rawSrc) || rawSrc;
   if (!src || failed) {
     return <span className="grid h-14 w-20 shrink-0 place-items-center rounded-md border border-border/60 bg-muted/40"><Gamepad2 className="h-5 w-5 text-muted-foreground" aria-hidden="true" /></span>;
   }

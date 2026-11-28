@@ -23,7 +23,7 @@ import { GameIframe } from "@/components/games/GameIframe";
 import type { Category, Game, GameUpdate, Series, Tag } from "@/lib/types";
 import { LevelSearch } from "@/components/levels/LevelSearch";
 import { FavoriteButton } from "@/components/games/FavoriteButton";
-import { getExternalGameUrl, getGamePlayMode } from "@/lib/game-utils";
+import { cdnCoverUrl, getExternalGameUrl, getGamePlayMode } from "@/lib/game-utils";
 import { GameInfo } from "@/components/games/GameInfo";
 import { GameUpdates } from "@/components/games/GameUpdates";
 import { GameNeighbors } from "@/components/games/GameNeighbors";
@@ -131,13 +131,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title,
       description,
-      ...(game.thumbnail_url ? { images: [{ url: game.thumbnail_url }] } : {}),
+      ...(game.thumbnail_url ? { images: [{ url: cdnCoverUrl(game.thumbnail_url) || game.thumbnail_url }] } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      ...(game.thumbnail_url ? { images: [game.thumbnail_url] } : {}),
+      ...(game.thumbnail_url ? { images: [cdnCoverUrl(game.thumbnail_url) || game.thumbnail_url] } : {}),
     },
   };
 }
@@ -197,7 +197,7 @@ export default async function GamePage({ params }: Props) {
         name={game.title}
         description={game.content_verified ? game.description || "" : getMetaDescription(null, game.title)}
         url={`${SITE_URL}/game/${game.slug}`}
-        image={game.thumbnail_url}
+        image={cdnCoverUrl(game.thumbnail_url) || game.thumbnail_url}
         isPaid={game.monetization === "paid"}
       />
 
@@ -213,7 +213,7 @@ export default async function GamePage({ params }: Props) {
           </div>
 
           {/* Game launch */}
-          <GameIframe src={game.iframe_url} title={game.title} gameId={game.id} slug={game.slug} thumbnailUrl={game.thumbnail_url} externalUrl={externalGameUrl} />
+          <GameIframe src={game.iframe_url} title={game.title} gameId={game.id} slug={game.slug} thumbnailUrl={cdnCoverUrl(game.thumbnail_url) || game.thumbnail_url} externalUrl={externalGameUrl} />
           <div className="flex flex-wrap items-center gap-3">
               {hasLevels && (
               <>
