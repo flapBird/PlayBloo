@@ -680,7 +680,7 @@
     var ctx = canvas.getContext("2d");
     if (!ctx) { canvas.hidden = true; return; }
     ctx.scale(dpr, dpr);
-    var palette = ["#8177ff", "#30a46c", "#e5a03d", "#e26d4f", "#14b8a6", "#f2f4f8"];
+    var palette = ["#a84e2a", "#3f8f5f", "#d99a2b", "#c96b3f", "#7d6c59", "#e8b64c"];
     var parts = [];
     for (var i = 0; i < 90; i++) {
       var mode = i % 3;
@@ -730,14 +730,14 @@
   /* ---------- share ---------- */
 
   function shareResult() {
-    var label = "Middle Word" +
+    var label = "Middle Word Game" +
       (state.mode === "daily" ? " · " + prettyDay(boardDayKey()) : " · Unlimited (" + (DIFFS[state.diff] || DIFFS.standard).label + ")");
     var summary = state.won
       ? (label + " — Solved in " + state.guesses.length + (state.limit > 0 ? "/" + state.limit : ""))
       : (label + " — " + state.guesses.length + " guesses");
     var text = summary + "\n" + guessBar() + "\nhttps://playbloo.net/game/middle-word";
     if (navigator.share && typeof navigator.share === "function") {
-      navigator.share({ title: "Middle Word", text: text }).catch(function () {});
+      navigator.share({ title: "Middle Word Game", text: text }).catch(function () {});
     } else if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () {
         setMsg("Result copied to clipboard!", "ok");
