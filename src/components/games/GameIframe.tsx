@@ -225,7 +225,7 @@ export function GameIframe({ src, title, gameId, slug, thumbnailUrl, externalUrl
               ? "w-full h-full"
               : "w-full min-h-[500px] md:min-h-[600px]"
           }
-          allow="autoplay; fullscreen; gamepad; microphone; camera; clipboard-read; clipboard-write; accelerometer; gyroscope; xr-spatial-tracking"
+          allow="autoplay; fullscreen; gamepad; microphone; camera; clipboard-read; clipboard-write; web-share; accelerometer; gyroscope; xr-spatial-tracking"
           allowFullScreen
           title={title}
           onLoad={() => { iframeLoaded.current = true; setIframeLoading(false); }}

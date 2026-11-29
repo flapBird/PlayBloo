@@ -736,14 +736,42 @@
       ? (label + " — Solved in " + state.guesses.length + (state.limit > 0 ? "/" + state.limit : ""))
       : (label + " — " + state.guesses.length + " guesses");
     var text = summary + "\n" + guessBar() + "\nhttps://playbloo.net/game/middle-word";
+
+    // Feedback must land on the Share button itself — the board message bar is
+    // too far from the result panel to notice (2026-11-29 "click does nothing").
+    function flashCopied(msg, tone) {
+      setMsg(msg, tone);
+      if (!el.share) return;
+      var original = el.share.textContent;
+      el.share.textContent = "Copied ✓";
+      el.share.disabled = true;
+      setTimeout(function () {
+        el.share.textContent = original;
+        el.share.disabled = false;
+      }, 1800);
+    }
+
+    function copyFallback() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          flashCopied("Result copied to clipboard!", "ok");
+        }).catch(function () {
+          setMsg("Copy failed — select and copy manually.", "warn");
+        });
+      } else {
+        setMsg("Sharing unavailable — select and copy manually.", "warn");
+      }
+    }
+
     if (navigator.share && typeof navigator.share === "function") {
-      navigator.share({ title: "Middle Word Game", text: text }).catch(function () {});
-    } else if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () {
-        setMsg("Result copied to clipboard!", "ok");
-      }).catch(function () {
-        setMsg("Copy failed — select and copy manually.", "warn");
+      navigator.share({ title: "Middle Word Game", text: text }).catch(function (err) {
+        // User canceling the share sheet is normal; anything else (policy
+        // blocks, embed without web-share grant) falls back to the clipboard.
+        if (err && err.name === "AbortError") return;
+        copyFallback();
       });
+    } else {
+      copyFallback();
     }
   }
 
