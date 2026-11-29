@@ -5,11 +5,11 @@ import { useEffect, useRef } from "react";
 const AD_SCRIPT_SRC = "https://bauval.org/21/ad3a879f7acefad94dcedffe0b2a6b57";
 const CONTAINER_ID = "container-ad3a879f7acefad94dcedffe0b2a6b57";
 
-// Same runtime guard as GA/Clarity in layout.tsx: the ad network is only ever
-// contacted from the production hostname. localhost, 127.0.0.1, *.local,
-// private-network addresses, file: and preview deployments all fail the exact
-// match, so no external request is ever made outside production.
-const PRODUCTION_HOSTNAME = "playbloo.net";
+// Host allow-list for script injection: production plus local dev so the ad
+// can be verified locally (user request, 2026-11-29). Analytics in layout.tsx
+// keep their strict production-only guard; only this ad slot opens localhost.
+// Preview deployments and unknown hosts stay blocked.
+const ALLOWED_HOSTNAMES = new Set(["playbloo.net", "localhost", "127.0.0.1", "::1", "[::1]"]);
 
 /**
  * Native banner slot for the game detail sidebar. The provider snippet
@@ -23,7 +23,7 @@ export function NativeBannerAd() {
 
   useEffect(() => {
     if (injected.current) return;
-    if (window.location.hostname !== PRODUCTION_HOSTNAME) return;
+    if (!ALLOWED_HOSTNAMES.has(window.location.hostname)) return;
     injected.current = true;
 
     const script = document.createElement("script");
