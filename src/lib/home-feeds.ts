@@ -21,13 +21,20 @@ const ROW_LIMIT = 12;
  * placeholder values through and would surface unplayable cards.
  */
 const PLAYABLE_ROW_LIMIT = 60;
-/** Trending fetches deeper than its row: the top-bar fallback queue draws from it. */
-const TRENDING_LIMIT = 40;
+/**
+ * Trending fetches deeper than its row because two modules claim from the
+ * hot ranking before the trending row sees it: the top-bar fallback queue
+ * (minus reserved featured picks) and the first-screen dedup against the
+ * featured strip.
+ */
+const TRENDING_LIMIT = 56;
 
 const FEED_LIMITS: Record<HomeFeedSort, number> = {
-  newest: ROW_LIMIT,
+  // Deeper than the row: the page-wide dedup drops games shown by the modules
+  // above, and the row must still fill its 12 slots.
+  newest: ROW_LIMIT * 3,
   trending: TRENDING_LIMIT,
-  released: ROW_LIMIT,
+  released: ROW_LIMIT * 3,
   instant: PLAYABLE_ROW_LIMIT,
 };
 
@@ -74,14 +81,17 @@ export interface HomeTopBarContent {
 
 /**
  * The homepage top bar honours hand-picked positions from /admin/featured:
- * 30 positions in six groups of 1 big + 4 small covers, and every unset slot
- * falls back to the trending feed so the bar never shrinks or repeats a game.
+ * 30 positions in six groups of 1 big + 4 small covers. Every unset slot
+ * falls back to the trending feed so the bar never shrinks or repeats a
+ * game — except the "Featured games" strip's picks, which are reserved: they
+ * render with their blurbs right below the trending row, so claiming them
+ * here would just repeat the first screen while gutting the strip.
  */
 const TOPBAR_SLOTS = 30;
 /** Six groups of one big tile + four small covers per top-bar group. */
 const GROUP_SIZE = 5;
 
-async function getTopBarGames(trending: GameCardGame[]): Promise<HomeTopBarContent> {
+async function getTopBarGames(trending: GameCardGame[], reservedPickSlugs: ReadonlySet<string>): Promise<HomeTopBarContent> {
   try {
     const supabase = createAdminClient();
     const { data, error } = await supabase
@@ -100,7 +110,7 @@ async function getTopBarGames(trending: GameCardGame[]): Promise<HomeTopBarConte
       slots[position - 1] = normalizePublicGameCards([game])[0];
       used.add(slots[position - 1]!.id);
     }
-    const fallbackQueue = trending.filter((game) => !used.has(game.id));
+    const fallbackQueue = trending.filter((game) => !used.has(game.id) && !reservedPickSlugs.has(game.slug));
     // Fill unset slots with the trending ranking, but unset BIG tiles draw
     // first: the largest surfaces should own the hottest remaining games
     // instead of whichever game happens to land on position 6, 11, 16…
@@ -136,7 +146,11 @@ export async function getHomeContent() {
     getFeed("newest"), getFeed("trending"), getFeed("released"), getFeed("instant"),
     Promise.all(["simulation", "horror"].map(getSpotlightCategory)),
   ]);
-  const topBar = await getTopBarGames(trending.games);
+  // The featured picks must be known before the top-bar fallback fills unset
+  // slots: the strip owns those games (see getTopBarGames). Same cached read
+  // the page render uses, so this costs nothing beyond the first call.
+  const pickGames = await getCachedHomePickGames();
+  const topBar = await getTopBarGames(trending.games, new Set(pickGames.map((pick) => pick.slug)));
   return { feeds: { newest, trending, released, instant } satisfies HomeFeeds, topBar, spotlights };
 }
 
