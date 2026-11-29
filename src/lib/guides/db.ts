@@ -5,6 +5,32 @@ import { queryTimeout } from "@/lib/query-timeout";
 import type { GuideSection, GuideTopic } from "./types";
 import type { GuideArticle } from "./types";
 
+// Guide images live in the R2 bucket behind cdn.playbloo.net under guides/
+// (mirrored from public/images/guides/ by
+// scripts/migrate-guides-images-to-r2.mjs). DB rows keep the local
+// /images/guides/... paths; this rewrite at the data-mapping layer sends
+// every public surface to the CDN. New guides may also paste cdn URLs
+// directly — anything that is not the local prefix passes through untouched,
+// so an image that was never mirrored still loads from its original URL.
+const GUIDES_IMAGE_PREFIX = "/images/guides/";
+const GUIDES_CDN_BASE = "https://cdn.playbloo.net/guides/";
+
+function mapGuideImageUrl(src: string): string {
+  if (!src.startsWith(GUIDES_IMAGE_PREFIX)) return src;
+  return `${GUIDES_CDN_BASE}${src.slice(GUIDES_IMAGE_PREFIX.length)}`;
+}
+
+function mapSectionImages(sections: GuideSection[]): GuideSection[] {
+  return sections.map((section) => {
+    if (!section.image?.src.startsWith(GUIDES_IMAGE_PREFIX) && !section.puzzle?.image.src.startsWith(GUIDES_IMAGE_PREFIX)) return section;
+    return {
+      ...section,
+      ...(section.image?.src.startsWith(GUIDES_IMAGE_PREFIX) ? { image: { ...section.image, src: mapGuideImageUrl(section.image.src) } } : {}),
+      ...(section.puzzle?.image.src.startsWith(GUIDES_IMAGE_PREFIX) ? { puzzle: { ...section.puzzle, image: { ...section.puzzle.image, src: mapGuideImageUrl(section.puzzle.image.src) } } } : {}),
+    };
+  });
+}
+
 // Guide content lives in Supabase (00014_guides.sql) and is edited through
 // the admin panel; the render components still consume the GuideTopic /
 // GuideArticle interfaces, so this layer only maps snake_case rows back to
@@ -64,12 +90,12 @@ function toArticle(row: GuideArticleRow): GuideArticle {
     title: row.title,
     shortTitle: row.short_title,
     description: row.description,
-    cover: row.cover ?? undefined,
+    cover: row.cover ? { ...row.cover, src: mapGuideImageUrl(row.cover.src) } : undefined,
     category: row.category,
     status: row.status,
     publishedAt: row.published_at,
     updatedAt: row.updated_at,
-    sections: row.sections ?? [],
+    sections: mapSectionImages(row.sections ?? []),
     relatedSlugs: row.related_slugs ?? [],
   };
 }
@@ -90,13 +116,13 @@ function toTopic(row: GuideTopicRow, articles: GuideArticleRow[]): GuideTopic {
     releaseKind: row.release_kind ?? undefined,
     releaseStatus: row.release_status,
     publisher: row.publisher,
-    cover: row.cover,
+    cover: { ...row.cover, src: mapGuideImageUrl(row.cover.src) },
     trailer: row.trailer ?? undefined,
     publishedAt: row.published_at,
     updatedAt: row.updated_at,
     verifiedAt: row.verified_at,
     sources: row.sources ?? [],
-    sections: row.sections ?? [],
+    sections: mapSectionImages(row.sections ?? []),
     articles: articles.map(toArticle),
   };
 }

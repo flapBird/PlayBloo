@@ -45,7 +45,7 @@ export function GuideSchema({ topic, article }: { topic: GuideTopic; article?: G
     "@id": `${url}#article`,
     headline: content.title,
     description: content.description,
-    image: `${SITE_URL}${cover.src}`,
+    image: cover.src.startsWith("http") ? cover.src : `${SITE_URL}${cover.src}`,
     datePublished: content.publishedAt,
     dateModified: content.updatedAt,
     inLanguage: "en",

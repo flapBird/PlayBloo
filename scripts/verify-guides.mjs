@@ -45,10 +45,15 @@ const pages = [...new Set([
     ...guideArticleRows.filter((article) => article.topic_id === topic.id && article.status === "published").map((article) => `/guides/${topic.slug}/${article.slug}`),
   ]),
 ])];
+// Guide cover sources map to the R2 CDN at render time (src/lib/guides/db.ts,
+// mirroring scripts/migrate-guides-images-to-r2.mjs); replicate the mapping
+// so assertions compare like with like.
+const GUIDES_CDN = "https://cdn.playbloo.net";
+const mapGuideImage = (src) => (src?.startsWith("/images/guides/") ? `${GUIDES_CDN}${src.slice("/images".length)}` : src);
 const articleCovers = new Map(
   guideArticleRows
     .filter((article) => article.cover?.src && article.status !== "draft")
-    .map((article) => [`/guides/${topicSlugById.get(article.topic_id)}/${article.slug}`, article.cover.src]),
+    .map((article) => [`/guides/${topicSlugById.get(article.topic_id)}/${article.slug}`, mapGuideImage(article.cover.src)]),
 );
 
 const hub = "/guides/ocarina-of-time-remake";
@@ -131,13 +136,13 @@ for (const path of [...pages, ...previewPaths]) {
   descriptions.add(description);
   assert.equal(attr(html, "link", 'rel="canonical"', "href"), `${canonicalOrigin}${path}`, `${path}: canonical`);
   assert.equal((html.match(/<h1\b/g) || []).length, 1, `${path}: one H1`);
-  assert.ok(attr(html, "meta", 'property="og:image"', "content")?.startsWith(canonicalOrigin), `${path}: absolute OG image`);
+  assert.ok(attr(html, "meta", 'property="og:image"', "content")?.startsWith(canonicalOrigin) || attr(html, "meta", 'property="og:image"', "content")?.startsWith(GUIDES_CDN), `${path}: absolute OG image`);
   const robots = attr(html, "meta", 'name="robots"', "content");
   assert.equal(robots?.includes("noindex"), previewPaths.includes(path), `${path}: correct index state`);
   const schemas = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map((match) => JSON.parse(match[1]));
   const cover = articleCovers.get(path);
   if (cover) {
-    const expectedImage = `${canonicalOrigin}${cover}`;
+    const expectedImage = cover.startsWith("http") ? cover : `${canonicalOrigin}${cover}`;
     assert.equal(attr(html, "meta", 'property="og:image"', "content"), expectedImage, `${path}: article-specific OG image`);
     assert.equal(attr(html, "meta", 'name="twitter:image"', "content"), expectedImage, `${path}: article-specific Twitter image`);
     assert.equal(schemas.find((schema) => schema["@type"] === "Article")?.image, expectedImage, `${path}: article-specific schema image`);
