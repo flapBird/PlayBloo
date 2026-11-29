@@ -4,17 +4,22 @@ import { getGuideTopic, getGuideTopics, guideMetadata } from "@/lib/guides";
 import styles from "@/components/guides/guides.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
-export const dynamicParams = false;
-export function generateStaticParams() { return getGuideTopics().map(({ slug }) => ({ slug })); }
+
+// Topics live in Supabase; build-time params are only a prerender head start.
+// New topics created in the admin panel render on demand (ISR) without a deploy.
+export const revalidate = 21600;
+export async function generateStaticParams() {
+  return (await getGuideTopics()).map(({ slug }) => ({ slug }));
+}
 
 export async function generateMetadata({ params }: Props) {
-  const topic = getGuideTopic((await params).slug);
+  const topic = await getGuideTopic((await params).slug);
   if (!topic) notFound();
   return guideMetadata(topic);
 }
 
 export default async function GuideHubPage({ params }: Props) {
-  const topic = getGuideTopic((await params).slug);
+  const topic = await getGuideTopic((await params).slug);
   if (!topic) notFound();
   return <div className={styles.page}>
     <GuideBreadcrumbs topic={topic} />

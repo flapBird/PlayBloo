@@ -5,14 +5,18 @@ import { getGuideArticle, getGuideCover, getGuideTopic, getGuideTopics, guideMet
 import styles from "@/components/guides/guides.module.css";
 
 type Props = { params: Promise<{ slug: string; articleSlug: string }> };
-export const dynamicParams = false;
-export function generateStaticParams() {
-  return getGuideTopics().flatMap((topic) => topic.articles.filter((article) => article.status !== "draft").map((article) => ({ slug: topic.slug, articleSlug: article.slug })));
+
+// Articles live in Supabase; build-time params are only a prerender head
+// start. New articles created in the admin panel render on demand (ISR)
+// without a deploy.
+export const revalidate = 21600;
+export async function generateStaticParams() {
+  return (await getGuideTopics()).flatMap((topic) => topic.articles.filter((article) => article.status !== "draft").map((article) => ({ slug: topic.slug, articleSlug: article.slug })));
 }
 
 async function resolveArticle(params: Props["params"]) {
   const { slug, articleSlug } = await params;
-  const topic = getGuideTopic(slug);
+  const topic = await getGuideTopic(slug);
   if (!topic) notFound();
   const article = getGuideArticle(topic, articleSlug);
   if (!article) notFound();

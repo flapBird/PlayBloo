@@ -172,7 +172,7 @@ export default async function SearchPage({ searchParams }: Props) {
   const pages = Math.ceil(total / PAGE_SIZE);
   const term = filters.q.toLowerCase();
   const guideMatches = term
-    ? getGuideSearchIndex().filter((entry) => entry.title.toLowerCase().includes(term) || entry.keywords.includes(term)).slice(0, 4)
+    ? (await getGuideSearchIndex()).filter((entry) => entry.title.toLowerCase().includes(term) || entry.keywords.includes(term)).slice(0, 4)
     : [];
   const dateField = filters.sort === "released" ? "released" : filters.sort === "recently-updated" ? "updated" : "added";
   const sortLabels: Record<string, string> = { newest: "Newest games", released: "Recently released games", "recently-updated": "Recently updated games", trending: "Trending games", popular: "Popular games" };

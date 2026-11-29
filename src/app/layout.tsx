@@ -63,7 +63,7 @@ export default async function RootLayout({
   // Shared, cached category navigation feeds the sidebar and mobile menu
   // from one read.
   const categories = await getCategoryNav();
-  const guides = getGuideSearchIndex();
+  const guides = await getGuideSearchIndex();
 
   return (
     <html lang="en" className="dark h-full antialiased" suppressHydrationWarning>

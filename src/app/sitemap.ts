@@ -167,7 +167,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .filter((item) => (seriesCounts.get(item.id) || 0) >= MIN_INDEXABLE_SERIES_GAMES)
     .map((item) => ({ url: `${SITE_URL}/series/${item.slug}`, lastModified: new Date(item.updated_at), changeFrequency: "weekly" as const, priority: 0.6 }));
 
-  const entries = [...staticPages, ...gamePages, ...categoryPages, ...seriesPages, ...getGuidesSitemap()];
+  const entries = [...staticPages, ...gamePages, ...categoryPages, ...seriesPages, ...(await getGuidesSitemap())];
   recordMetric("sitemap_generate_ms", elapsed());
   recordMetric("sitemap_urls", entries.length);
   return entries;

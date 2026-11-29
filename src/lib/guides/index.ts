@@ -1,43 +1,18 @@
 import type { Metadata, MetadataRoute } from "next";
 import { SITE_NAME, SITE_URL } from "@/lib/constants";
-import { ocarinaOfTimeRemake } from "./ocarina-of-time-remake";
-import { worldOfWarcraftForever } from "./world-of-warcraft-forever";
-import { marvelsWolverine } from "./marvels-wolverine";
 import type { GuideArticle, GuideSearchEntry, GuideTopic } from "./types";
+import { getGuideRows } from "./db";
 
-import { shapeWalkthrough } from "./shape-walkthrough";
-import { sploob } from "./sploob";
-import { remember } from "./remember";
-import { nextStationTheMoon } from "./next-station-the-moon";
-import { biteYourTongue } from "./bite-your-tongue";
-import { hellraiserRevival } from "./hellraiser-revival";
-import { modernWarfare4 } from "./modern-warfare-4";
-import { castlevaniaBelmontsCurse } from "./castlevania-belmonts-curse";
-import { enshrouded } from "./enshrouded";
-import { phantomBladeZero } from "./phantom-blade-zero";
-import { monsterHunterOutlanders } from "./monster-hunter-outlanders";
-import { steamFreeGames2026 } from "./steam-free-games-2026";
-import { wikigacha } from "./wikigacha";
-import { fightKaro } from "./fight-karo";
-import { niemPhatOnline } from "./niem-phat-online";
-import { fortnitePirateToken } from "./fortnite-pirate-token";
-import { gta6 } from "./gta-6";
-import { shrek2Remastered } from "./shrek-2-remastered";
-import { playrooms } from "./playrooms";
-import { moonSweepers } from "./moon-sweepers";
-import { unstableSmpFfa } from "./unstable-smp-ffa";
-import { breakGlassIfBored } from "./break-glass-if-bored";
-import { voxSeas } from "./vox-seas";
-
-const topics: GuideTopic[] = [voxSeas, playrooms, moonSweepers, unstableSmpFfa, breakGlassIfBored, shrek2Remastered, fortnitePirateToken, gta6, niemPhatOnline, wikigacha, fightKaro, monsterHunterOutlanders, steamFreeGames2026, phantomBladeZero, castlevaniaBelmontsCurse, enshrouded, worldOfWarcraftForever, marvelsWolverine, ocarinaOfTimeRemake, remember, nextStationTheMoon, biteYourTongue, sploob, shapeWalkthrough, hellraiserRevival, modernWarfare4];
 export const GUIDE_AUTHOR = { name: "PlayBloo Editorial", url: `${SITE_URL}/about` };
 export const GUIDES_DESCRIPTION = "Release dates, beta access, and help getting started with your next game.";
 
-export const getGuideTopics = () => topics.filter((topic) => topic.status === "published");
-export const getGuideTopic = (slug: string) => getGuideTopics().find((topic) => topic.slug === slug);
-export const getLatestGuideTopic = () => [...getGuideTopics()].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))[0];
-export const getGuideArticles = (topic: GuideTopic) => topic.articles.filter((article) => article.status === "published");
-export const getGuideArticle = (topic: GuideTopic, slug: string) => topic.articles.find((article) => article.slug === slug && article.status !== "draft");
+// Content lives in Supabase (see ./db.ts); draft topics and draft articles
+// are filtered here so every surface below keeps its original semantics.
+export const getGuideTopics = async (): Promise<GuideTopic[]> => (await getGuideRows()).filter((topic) => topic.status === "published");
+export const getGuideTopic = async (slug: string): Promise<GuideTopic | undefined> => (await getGuideTopics()).find((topic) => topic.slug === slug);
+export const getLatestGuideTopic = async (): Promise<GuideTopic | undefined> => [...(await getGuideTopics())].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))[0];
+export const getGuideArticles = (topic: GuideTopic): GuideArticle[] => topic.articles.filter((article) => article.status === "published");
+export const getGuideArticle = (topic: GuideTopic, slug: string): GuideArticle | undefined => topic.articles.find((article) => article.slug === slug && article.status !== "draft");
 export const getGuideCover = (topic: GuideTopic, article?: GuideArticle) => article?.cover ?? topic.cover;
 export const guidePath = (topic: GuideTopic, article?: GuideArticle) => `/guides/${topic.slug}${article ? `/${article.slug}` : ""}`;
 export const formatGuideDate = (date: string) => new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }).format(new Date(date));
@@ -47,8 +22,8 @@ export const getTopicModified = (topic: GuideTopic) => [topic.updatedAt, ...getG
  * Flat index for header/search-page suggestions. Keywords stay short on
  * purpose: this array crosses the server/client boundary on every page.
  */
-export function getGuideSearchIndex(): GuideSearchEntry[] {
-  return [...getGuideTopics()]
+export async function getGuideSearchIndex(): Promise<GuideSearchEntry[]> {
+  return [...(await getGuideTopics())]
     .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))
     .flatMap((topic) => {
       const articles = getGuideArticles(topic);
@@ -98,8 +73,8 @@ export function guideMetadata(topic: GuideTopic, article?: GuideArticle): Metada
   };
 }
 
-export function getGuidesSitemap(): MetadataRoute.Sitemap {
-  const publishedTopics = getGuideTopics();
+export async function getGuidesSitemap(): Promise<MetadataRoute.Sitemap> {
+  const publishedTopics = await getGuideTopics();
   if (!publishedTopics.length) return [];
   const latest = publishedTopics.map(getTopicModified).sort((a, b) => Date.parse(b) - Date.parse(a))[0];
   return [

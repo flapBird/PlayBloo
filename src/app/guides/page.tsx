@@ -9,17 +9,22 @@ import styles from "@/components/guides/guides.module.css";
 
 const title = "Game Guides, Release Dates & Comparisons";
 const sortTopicsByPublishDate = (topics: GuideTopic[]) => [...topics].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
-const cover = sortTopicsByPublishDate(getGuideTopics())[0]?.cover;
-export const metadata: Metadata = {
-  title,
-  description: GUIDES_DESCRIPTION,
-  alternates: { canonical: `${SITE_URL}/guides` },
-  openGraph: { type: "website", title: `${title} | ${SITE_NAME}`, description: GUIDES_DESCRIPTION, url: `${SITE_URL}/guides`, siteName: SITE_NAME, images: cover ? [{ url: cover.src, width: cover.width ?? 1600, height: cover.height ?? 1000, alt: cover.alt }] : [] },
-  twitter: { card: "summary_large_image", title, description: GUIDES_DESCRIPTION, images: cover ? [cover.src] : [] },
-};
 
-export default function GuidesPage() {
-  const topics = sortTopicsByPublishDate(getGuideTopics());
+export const revalidate = 21600;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const cover = sortTopicsByPublishDate(await getGuideTopics())[0]?.cover;
+  return {
+    title,
+    description: GUIDES_DESCRIPTION,
+    alternates: { canonical: `${SITE_URL}/guides` },
+    openGraph: { type: "website", title: `${title} | ${SITE_NAME}`, description: GUIDES_DESCRIPTION, url: `${SITE_URL}/guides`, siteName: SITE_NAME, images: cover ? [{ url: cover.src, width: cover.width ?? 1600, height: cover.height ?? 1000, alt: cover.alt }] : [] },
+    twitter: { card: "summary_large_image", title, description: GUIDES_DESCRIPTION, images: cover ? [cover.src] : [] },
+  };
+}
+
+export default async function GuidesPage() {
+  const topics = sortTopicsByPublishDate(await getGuideTopics());
   const latest = topics.flatMap<{ topic: GuideTopic; article?: GuideArticle; updatedAt: string }>((topic) => {
     const articles = getGuideArticles(topic);
     return articles.length

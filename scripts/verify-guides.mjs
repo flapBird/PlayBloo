@@ -2,44 +2,81 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const base = process.argv[2] || "http://localhost:3000";
+
+// Route lists and per-article covers are derived from the guides tables
+// (single source of truth since the 00014 migration) so topics and articles
+// published through the admin panel are verified automatically. The
+// per-topic factual checks below stay hardcoded on purpose: they pin
+// editorial facts and break loudly if the content is edited without
+// re-reviewing them.
+const envFromFile = {};
+for (const file of [".env", ".env.local"]) {
+  try {
+    const text = await readFile(new URL(`../${file}`, import.meta.url), "utf8");
+    for (const line of text.split("\n")) {
+      const match = line.match(/^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/);
+      if (match && !(match[1] in envFromFile)) envFromFile[match[1]] = match[2].replace(/^["']|["']$/g, "");
+    }
+  } catch (error) {
+    if (error.code !== "ENOENT") console.warn(`Ignoring ${file}: ${error.message}`);
+  }
+}
+const envValue = (name) => process.env[name] || envFromFile[name];
+const SUPABASE_URL = (envValue("NEXT_PUBLIC_SUPABASE_URL") || "").replace(/\/$/, "");
+const SUPABASE_KEY = envValue("SUPABASE_SERVICE_ROLE_KEY");
+if (!SUPABASE_URL || !SUPABASE_KEY) throw new Error("verify-guides needs NEXT_PUBLIC_SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY (.env.local)");
+const restGet = async (path) => {
+  const response = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, { headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }, signal: AbortSignal.timeout(30000) });
+  if (!response.ok) throw new Error(`Supabase ${path} → ${response.status}: ${(await response.text()).slice(0, 200)}`);
+  return response.json();
+};
+const guideTopicRows = await restGet("guide_topics?select=id,slug,status&order=sort_order.asc");
+const guideArticleRows = await restGet("guide_articles?select=topic_id,slug,status,cover&order=sort_order.asc");
+const topicSlugById = new Map(guideTopicRows.map((row) => [row.id, row.slug]));
+const publishedTopics = guideTopicRows.filter((topic) => topic.status === "published");
+const publishedTopicIds = new Set(publishedTopics.map((topic) => topic.id));
+const previewPaths = guideArticleRows
+  .filter((article) => article.status === "preview" && publishedTopicIds.has(article.topic_id))
+  .map((article) => `/guides/${topicSlugById.get(article.topic_id)}/${article.slug}`);
+const pages = [...new Set([
+  "/guides",
+  ...publishedTopics.flatMap((topic) => [
+    `/guides/${topic.slug}`,
+    ...guideArticleRows.filter((article) => article.topic_id === topic.id && article.status === "published").map((article) => `/guides/${topic.slug}/${article.slug}`),
+  ]),
+])];
+const articleCovers = new Map(
+  guideArticleRows
+    .filter((article) => article.cover?.src && article.status !== "draft")
+    .map((article) => [`/guides/${topicSlugById.get(article.topic_id)}/${article.slug}`, article.cover.src]),
+);
+
 const hub = "/guides/ocarina-of-time-remake";
-const pages = ["/guides/sploob", "/guides/sploob/how-to-play", "/guides/shape-walkthrough", "/guides/shape-walkthrough/controls-and-camera", "/guides", hub, ...["release-date", "new-features", "remake-vs-original", "gameplay"].map((slug) => `${hub}/${slug}`), "/guides/world-of-warcraft-forever", "/guides/world-of-warcraft-forever/beta", "/guides/marvels-wolverine", "/guides/marvels-wolverine/settings-and-accessibility", "/guides/hellraiser-revival", "/guides/hellraiser-revival/getting-started"];
-const preview = `${hub}/walkthrough`;
 const mw4Hub = "/guides/modern-warfare-4";
 const dmzPages = [`${mw4Hub}/dmz`, `${mw4Hub}/dmz-fob`];
 const dmzUpdatedAt = "2026-10-21T04:48:19.000Z";
 const mw4Pages = [mw4Hub, `${mw4Hub}/release-date`, `${mw4Hub}/campaign-early-access`, ...dmzPages];
-pages.push(...mw4Pages);
 const castlevaniaHub = "/guides/castlevania-belmonts-curse";
 const enshroudedHub = "/guides/enshrouded";
 const starterPath = `${enshroudedHub}/early-game-build`;
 const starterUpdatedAt = "2026-10-21T04:54:14.000Z";
-pages.push(starterPath);
 const newGuidePages = [castlevaniaHub, `${castlevaniaHub}/getting-started`, `${castlevaniaHub}/launch-fixes`, enshroudedHub, `${enshroudedHub}/beginners-guide`, `${enshroudedHub}/skill-tree`];
-pages.push(...newGuidePages);
 const pbzHub = "/guides/phantom-blade-zero";
 const pbzPages = [pbzHub, `${pbzHub}/release-time`, `${pbzHub}/pc-requirements`, `${pbzHub}/difficulty-modes`];
 const pbzUpdatedAt = "2026-10-28T07:30:00.000Z";
-pages.push(...pbzPages);
 const mhoHub = "/guides/monster-hunter-outlanders";
 const mhoPages = [mhoHub, `${mhoHub}/release-date`, `${mhoHub}/beginners-guide`, `${mhoHub}/weapons`];
 const mhoUpdatedAt = "2026-10-29T10:00:00.000Z";
-const fkHub = "/guides/fight-karo";
-const fkPages = [fkHub, `${fkHub}/how-to-play`, `${fkHub}/fighters`, `${fkHub}/friend-rooms`];
-pages.push(...fkPages);
 const steamHub = "/guides/steam-free-games-2026";
 const steamUpdatedAt = "2026-10-29T08:00:00.000Z";
 const ootLaunchPath = `${hub}/launch-checklist`;
 const ootLaunchUpdatedAt = "2026-10-29T09:00:00.000Z";
-pages.push(...mhoPages, steamHub, ootLaunchPath);
 const wkgHub = "/guides/wikigacha";
 const wkgPages = [wkgHub, `${wkgHub}/how-to-play`, `${wkgHub}/rarity`, `${wkgHub}/alternatives`];
 const wkgUpdatedAt = "2026-10-31T09:00:00.000Z";
-pages.push(...wkgPages);
 const npoHub = "/guides/niem-phat-online";
 const npoPages = [npoHub, `${npoHub}/getting-started`, `${npoHub}/practices`, `${npoHub}/world`];
 const npoUpdatedAt = "2026-11-07T16:10:00.000Z";
-pages.push(...npoPages);
 const ftHub = "/guides/fortnite-pirate-token";
 const ftPages = [ftHub, `${ftHub}/drop-rate`, `${ftHub}/how-to-get`];
 const gtaHub = "/guides/gta-6";
@@ -50,11 +87,9 @@ const gtaOriginalPublication = "2026-11-08T13:00:00.000Z";
 const gtaUpdatedAt = "2026-11-19T11:48:00.000Z";
 const newestUpdatedAt = "2026-11-08T13:00:00.000Z";
 const ootDlcPath = `${hub}/master-quest-dlc`;
-pages.push(...ftPages, ...gtaPages, ootDlcPath);
 const shrekHub = "/guides/shrek-2-remastered";
 const shrekPages = [shrekHub, `${shrekHub}/co-op`, `${shrekHub}/cheats`, `${shrekHub}/where-to-buy`];
 const shrekUpdatedAt = "2026-11-11T09:00:00.000Z";
-pages.push(...shrekPages);
 const prHub = "/guides/playrooms";
 const prPages = [prHub, `${prHub}/getting-started`, `${prHub}/demo`, `${prHub}/achievements`];
 const msHub = "/guides/moon-sweepers";
@@ -64,18 +99,15 @@ const ffaPages = [ffaHub, `${ffaHub}/how-to-play`, `${ffaHub}/pvp-tips`];
 const bgHub = "/guides/break-glass-if-bored";
 const bgPages = [bgHub, `${bgHub}/getting-started`, `${bgHub}/secrets`];
 const trendingUpdatedAt = "2026-11-11T10:00:00.000Z";
-pages.push(...prPages, ...msPages, ...ffaPages, ...bgPages);
 const voxHub = "/guides/vox-seas";
 const voxPages = [voxHub, `${voxHub}/codes`, `${voxHub}/fruits`, `${voxHub}/tier-list`, `${voxHub}/beginner-guide`];
 const voxUpdatedAt = "2026-11-16T08:00:00.000Z";
-pages.push(...voxPages);
 const canonicalOrigin = "https://playbloo.net";
 const demoTopics = [
   { slug: "remember", officialUrl: "https://xlaucifer.itch.io/remember" },
   { slug: "next-station-the-moon", officialUrl: "https://comfortkuma.itch.io/next-station-the-moon" },
   { slug: "bite-your-tongue", officialUrl: "https://try-froggery.itch.io/bite-your-tongue" },
 ];
-pages.push(...demoTopics.map(({ slug }) => `/guides/${slug}`));
 const get = (path, options) => fetch(new URL(path, base), { signal: AbortSignal.timeout(30000), ...options });
 const attr = (html, tag, match, name) => {
   const element = [...html.matchAll(new RegExp(`<${tag}\\b[^>]*>`, "g"))].map(([value]) => value).find((value) => value.includes(match));
@@ -84,54 +116,9 @@ const attr = (html, tag, match, name) => {
 const titles = new Set();
 const descriptions = new Set();
 const internalLinks = new Set();
-const articleCovers = new Map([
-  [starterPath, "/images/guides/enshrouded-early-game-build.webp"],
-  [`${mw4Hub}/dmz`, "/images/guides/modern-warfare-4-dmz.webp"],
-  [`${mw4Hub}/dmz-fob`, "/images/guides/modern-warfare-4-fob.webp"],
-  [`${castlevaniaHub}/getting-started`, "/images/guides/castlevania-belmonts-curse-getting-started.webp"],
-  [`${castlevaniaHub}/launch-fixes`, "/images/guides/castlevania-belmonts-curse-launch-fixes.webp"],
-  [`${enshroudedHub}/beginners-guide`, "/images/guides/enshrouded-beginners-guide.webp"],
-  [`${enshroudedHub}/skill-tree`, "/images/guides/enshrouded-skill-tree.webp"],
-  [`${mw4Hub}/release-date`, "/images/guides/modern-warfare-4-release-date.webp"],
-  [`${mw4Hub}/campaign-early-access`, "/images/guides/modern-warfare-4-campaign-early-access.webp"],
-  [`${pbzHub}/release-time`, "/images/guides/phantom-blade-zero-release-time.webp"],
-  [`${pbzHub}/pc-requirements`, "/images/guides/phantom-blade-zero-pc-requirements.webp"],
-  [`${pbzHub}/difficulty-modes`, "/images/guides/phantom-blade-zero-difficulty.webp"],
-  [`${mhoHub}/release-date`, "/images/guides/monster-hunter-outlanders-release-date.webp"],
-  [`${mhoHub}/beginners-guide`, "/images/guides/monster-hunter-outlanders-beginners-guide.webp"],
-  [`${mhoHub}/weapons`, "/images/guides/monster-hunter-outlanders-weapons.webp"],
-  [ootLaunchPath, "/images/guides/ocarina-of-time-launch-checklist.webp"],
-  [`${wkgHub}/how-to-play`, "/images/guides/wikigacha-how-to-play.webp"],
-  [`${wkgHub}/rarity`, "/images/guides/wikigacha-rarity.webp"],
-  [`${wkgHub}/alternatives`, "/images/guides/wikigacha-alternatives.webp"],
-  [`${npoHub}/getting-started`, "/images/guides/niem-phat-online-getting-started.webp"],
-  [`${npoHub}/practices`, "/images/guides/niem-phat-online-practices.webp"],
-  [`${npoHub}/world`, "/images/guides/niem-phat-online-world.webp"],
-  [`${ftHub}/drop-rate`, "/images/guides/fortnite-pirate-token-drop-rate.webp"],
-  [`${ftHub}/how-to-get`, "/images/guides/fortnite-pirate-token-how-to-get.webp"],
-  [gtaPreorderPath, "/images/guides/gta-6-pre-order-guide.webp"],
-  ...gtaNewArticles.map((slug) => [`${gtaHub}/${slug}`, `/images/guides/gta-6-${slug}.webp`]),
-  [ootDlcPath, "/images/guides/ocarina-of-time-master-quest-dlc.webp"],
-  [`${shrekHub}/co-op`, "/images/guides/shrek-2-remastered-co-op.webp"],
-  [`${shrekHub}/cheats`, "/images/guides/shrek-2-remastered-cheats.webp"],
-  [`${shrekHub}/where-to-buy`, "/images/guides/shrek-2-remastered-buy.webp"],
-  [`${prHub}/getting-started`, "/images/guides/playrooms-difficulty.webp"],
-  [`${prHub}/demo`, "/images/guides/playrooms-pool.webp"],
-  [`${prHub}/achievements`, "/images/guides/playrooms-yellow-room.webp"],
-  [`${msHub}/getting-started`, "/images/guides/moon-sweepers-sweeper.webp"],
-  [`${msHub}/co-op`, "/images/guides/moon-sweepers-crew.webp"],
-  [`${ffaHub}/how-to-play`, "/images/guides/unstable-smp-ffa-how-to-play.webp"],
-  [`${ffaHub}/pvp-tips`, "/images/guides/unstable-smp-ffa-pvp.webp"],
-  [`${bgHub}/getting-started`, "/images/guides/break-glass-if-bored-getting-started.webp"],
-  [`${bgHub}/secrets`, "/images/guides/break-glass-if-bored-gold.webp"],
-  [`${voxHub}/codes`, "/images/guides/vox-seas-codes.webp"],
-  [`${voxHub}/fruits`, "/images/guides/vox-seas-fruits.webp"],
-  [`${voxHub}/tier-list`, "/images/guides/vox-seas-tier-list.webp"],
-  [`${voxHub}/beginner-guide`, "/images/guides/vox-seas-beginner-guide.webp"],
-]);
 const checkedCoverCards = new Map([...articleCovers.keys()].map((path) => [path, new Set()]));
 
-for (const path of [...pages, preview]) {
+for (const path of [...pages, ...previewPaths]) {
   const response = await get(path);
   assert.equal(response.status, 200, `${path}: HTTP status`);
   const html = await response.text();
@@ -146,7 +133,7 @@ for (const path of [...pages, preview]) {
   assert.equal((html.match(/<h1\b/g) || []).length, 1, `${path}: one H1`);
   assert.ok(attr(html, "meta", 'property="og:image"', "content")?.startsWith(canonicalOrigin), `${path}: absolute OG image`);
   const robots = attr(html, "meta", 'name="robots"', "content");
-  assert.equal(robots?.includes("noindex"), path === preview, `${path}: correct index state`);
+  assert.equal(robots?.includes("noindex"), previewPaths.includes(path), `${path}: correct index state`);
   const schemas = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map((match) => JSON.parse(match[1]));
   const cover = articleCovers.get(path);
   if (cover) {
@@ -176,7 +163,7 @@ for (const path of [...pages, preview]) {
   for (const [, href] of html.matchAll(/href="(\/guides[^"?#]*)"/g)) internalLinks.add(href);
   console.log(`PASS ${path}`);
 }
-assert.deepEqual([...internalLinks].sort(), [...pages, preview].sort(), "All guide links resolve to public content");
+assert.deepEqual([...internalLinks].sort(), [...pages, ...previewPaths].sort(), "All guide links resolve to public content");
 for (const [path, surfaces] of checkedCoverCards) assert.deepEqual([...surfaces].sort(), ["hub", "listing", "related"], `${path}: cover checked in listing, hub and related cards`);
 console.log("PASS article covers across headers, cards, share metadata and structured data");
 

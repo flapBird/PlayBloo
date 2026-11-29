@@ -3,8 +3,8 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { getGuideTopics, getGuideArticles, guidePath, guideThumb, getGuideCover } from "@/lib/guides";
 
-export function GuidesRow() {
-  const picks = getGuideTopics().flatMap(topic => {
+export async function GuidesRow() {
+  const picks = (await getGuideTopics()).flatMap(topic => {
     const article = getGuideArticles(topic)[0];
     return article ? [{ topic, article }] : [];
   }).slice(0, 3);
