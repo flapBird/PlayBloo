@@ -3,24 +3,20 @@ import Image from "next/image";
 import Link from "next/link";
 import { Sparkles } from "lucide-react";
 import { CoverFallback } from "@/components/games/CoverFallback";
-import { HOME_PICKS } from "@/lib/priority-pages";
 import { cdnCoverUrl, shouldBypassImageOptimization } from "@/lib/game-utils";
 import type { HomePickGame } from "@/lib/home-feeds";
 
 /**
- * "Featured games" banner under the top bar (CrazyGames-style): the curated
- * editorial picks as a horizontal strip of large covers with their blurb.
- * Curated blurbs come from priority-pages; titles and covers from the
- * catalogue. Stays an editorial module — the top bar handles slot curation,
- * this strip is the week's hand-written recommendations.
+ * "Featured games" banner under the trending row (CrazyGames-style): the
+ * curated editorial picks as a horizontal strip of large covers with their
+ * blurb. Rendered in the order the page passes — the admin's home_picks
+ * positions, possibly reordered by the page's first-screen dedup. Stays an
+ * editorial module — the top bar handles slot curation, this strip is the
+ * week's hand-written recommendations.
  */
 export function HomePicks({ games }: { games: HomePickGame[] }) {
-  const bySlug = new Map(games.map((game) => [game.slug, game]));
-  const picks = HOME_PICKS.flatMap((pick) => {
-    const game = bySlug.get(pick.slug);
-    return game ? [{ ...game, blurb: pick.blurb }] : [];
-  });
-  if (!picks.length) return null;
+  if (!games.length) return null;
+  const picks = games;
 
   return (
     <section aria-labelledby="home-picks-heading" className="home-row">

@@ -14,32 +14,28 @@ export const metadata: Metadata = {
 export default async function HomePage() {
   const [{ feeds, topBar, spotlights }, pickGames] = await Promise.all([getHomeContent(), getCachedHomePickGames()]);
 
-  // First-screen modules claim covers top-down so the same game never repeats
-  // on the first screen: the hero bar (its fallback already reserves the
-  // featured picks), then the editorial strip, then the hot ranking, then the
-  // fresh rows. The playable, high-view games the bar showcases continue
-  // through the deep hot ranks, so dedup only moves a repeat off the page —
-  // it never hides a game entirely. A module that would come up empty shows
-  // its unfiltered feed instead: one visible repeat beats a missing row.
-  const claimed = new Set(topBar.games.map(game => game.slug));
-  const featured = pickGames.filter(pick => !claimed.has(pick.slug));
-  const featuredShown = featured.length >= 4 ? featured : pickGames;
-  for (const pick of featuredShown) claimed.add(pick.slug);
-  const trendingPool = feeds.trending.games.filter(game => !claimed.has(game.slug));
-  const trending = (trendingPool.length ? trendingPool : feeds.trending.games).slice(0, 12);
-  for (const game of trending) claimed.add(game.slug);
-  const newest = feeds.newest.games.filter(game => !claimed.has(game.slug)).slice(0, 12);
-  for (const game of newest) claimed.add(game.slug);
+  const visiblePicks = new Set(topBar.games.slice(0, 10).map(game => game.id));
+  const remainingTrending = feeds.trending.games.filter(game => !visiblePicks.has(game.id));
+  const trending = (remainingTrending.length ? remainingTrending : feeds.trending.games).slice(0, 12);
+  const shown = new Set([...topBar.games, ...trending].map(game => game.id));
   const categoryRows = spotlights.flatMap(spotlight => {
     if (!spotlight) return [];
-    const games = spotlight.games.filter(game => game.thumbnail_url && !claimed.has(game.slug)).slice(0, 10);
+    const games = spotlight.games.filter(game => game.thumbnail_url && !shown.has(game.id)).slice(0, 10);
     if (games.length < 8) return [];
-    for (const game of games) claimed.add(game.slug);
+    for (const game of games) shown.add(game.id);
     return [{ category: spotlight.category, games }];
   });
-  // "Playable right here" deliberately skips the claim set: it is the full
-  // in-place catalogue, so its overlap with the rows above is the point.
-  const released = feeds.released.games.filter(game => !claimed.has(game.slug)).slice(0, 12);
+  // The featured strip skips only the games front-and-center in the hero's
+  // first groups, and sinks the ones the trending row already shows to its
+  // tail; beyond that it keeps its editorial list. With ~45 locally playable
+  // games the picks ARE the popular games, so deduping them any harder would
+  // push the favourites off the first screen entirely.
+  const heroFront = new Set(topBar.games.slice(0, 10).map(game => game.slug));
+  const shownAbove = new Set([...topBar.games, ...trending].map(game => game.slug));
+  const featured = pickGames.filter(pick => !heroFront.has(pick.slug));
+  const featuredShown = featured.length >= 6
+    ? [...featured].sort((a, b) => Number(shownAbove.has(a.slug)) - Number(shownAbove.has(b.slug)))
+    : pickGames;
 
   return (
     <div className="home-page pb-8">
@@ -49,11 +45,11 @@ export default async function HomePage() {
         <div className="home-rows">
           <HomeRow title="Trending now" browseHref="/trending" games={trending} failed={feeds.trending.failed} />
           <HomePicks games={featuredShown} />
-          <HomeRow title="New games" browseHref="/new-games" games={newest} failed={feeds.newest.failed} />
+          <HomeRow title="New games" browseHref="/new-games" games={feeds.newest.games} failed={feeds.newest.failed} />
           {categoryRows.map(({ category, games }) => (
             <HomeRow key={category.slug} title={`${category.name} games`} browseHref={`/category/${category.slug}`} games={games} failed={false} />
           ))}
-          <HomeRow title="Recently released" browseHref="/recently-released" games={released} failed={feeds.released.failed} />
+          <HomeRow title="Recently released" browseHref="/recently-released" games={feeds.released.games} failed={feeds.released.failed} />
           <HomeRow title="Playable right here" games={feeds.instant.games} failed={feeds.instant.failed} />
           <GuidesRow />
         </div>
