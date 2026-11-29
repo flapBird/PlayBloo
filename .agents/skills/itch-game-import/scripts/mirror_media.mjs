@@ -1,6 +1,14 @@
-// Mirror itch covers + screenshots into Supabase Storage as WebP, keeping GIF
-// animation intact (animated WebP), and point games.thumbnail_url /
-// games.screenshots at the mirrored objects.
+// Process itch covers + screenshots as WebP (GIFs stay animated via ffmpeg +
+// libwebp) and point games.thumbnail_url / games.screenshots at them.
+//
+// Storage split (2026-11-29 policy: covers live ONLY in R2):
+//   * covers      -> R2 bucket cdn-assets, key `covers/<batch>/<slug>.webp`,
+//     content-type image/webp, cache-control "public, max-age=86400". The DB
+//     gets the https://cdn.playbloo.net URL directly — the render-layer
+//     cdnCoverUrl passes non-Supabase URLs through untouched. No Supabase
+//     copy is written anymore (2026-11-29 用户拍板).
+//   * screenshots -> Supabase Storage game-media `screenshots/<batch>/`
+//     (unchanged; the render-layer CDN rewrite only applies to covers/).
 //
 // Usage:
 //   node .agents/skills/itch-game-import/scripts/mirror_media.mjs \
@@ -21,14 +29,22 @@
 //     strip instead of animating. ffmpeg + libwebp does it correctly.
 //
 // Gotchas baked in (each one broke production at least once):
-//   * The storage public URL MUST include the bucket name:
-//       /storage/v1/object/public/game-media/covers/<batch>/<slug>.webp
+//   * R2 uploads go through the Wrangler OAuth session (the R2 S3 token in
+//     .env.local is bucket-scoped to playbloo-next-cache and cannot touch
+//     cdn-assets). Wrangler needs Node >= 22.12, so we pick the newest local
+//     nvm Node. `--remote` is MANDATORY: wrangler defaults r2 object commands
+//     to the local Miniflare simulator and every "Upload complete" would
+//     silently land on disk.
+//   * Verify the cover via a cache-buster GET (a previously-probed 404 or an
+//     older object version can sit in the Cloudflare edge cache for hours).
+//   * The Supabase storage public URL MUST include the bucket name:
+//       /storage/v1/object/public/game-media/screenshots/<batch>/<slug>.webp
 //   * ALL supabase.co traffic must go DIRECT; through a local proxy it fails
 //     with nonsense errors such as "Bucket not found".
 //   * itch image downloads go direct with pacing (0.35s); the proxy egress is
 //     rate-limited by itch and returns HTTP 400 on bursts.
 import { createRequire } from "node:module";
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -69,6 +85,62 @@ const KEY = env.SUPABASE_SERVICE_ROLE_KEY;
 const auth = { apikey: KEY, Authorization: `Bearer ${KEY}` };
 const TMP = path.join(tmpdir(), `itch-media-${BATCH}`);
 mkdirSync(TMP, { recursive: true });
+
+// --- R2 cover uploads via Wrangler OAuth ---
+const CDN_BUCKET = "cdn-assets";
+const CDN_BASE = "https://cdn.playbloo.net";
+const CDN_CACHE_CONTROL = "public, max-age=86400";
+
+// Wrangler needs Node >= 22.12; pick the newest matching Node from the local
+// nvm installations (same pattern as scripts/migrate-covers-to-r2.mjs).
+const WRANGLER_ENTRY = path.join(REPO, "node_modules/wrangler/bin/wrangler.js");
+const MIN_NODE = [22, 12, 0];
+
+function parseVersion(tag) {
+  const match = tag.replace(/^v/, "").match(/^(\d+)\.(\d+)\.(\d+)$/);
+  return match ? match.slice(1).map(Number) : null;
+}
+function versionAtLeast(version, minimum) {
+  if (!version) return false;
+  for (let i = 0; i < 3; i += 1) {
+    if (version[i] !== minimum[i]) return version[i] > minimum[i];
+  }
+  return true;
+}
+function resolveRunnerNode() {
+  const current = parseVersion(process.version);
+  if (versionAtLeast(current, MIN_NODE)) return process.execPath;
+  const nvmRoot = path.join(process.env.HOME || "", ".nvm/versions/node");
+  const candidates = readdirSync(nvmRoot)
+    .map((tag) => ({ tag, version: parseVersion(tag) }))
+    .filter((entry) => versionAtLeast(entry.version, MIN_NODE))
+    .sort((a, b) => b.version[0] - a.version[0] || b.version[1] - a.version[1]);
+  if (candidates.length) return path.join(nvmRoot, candidates[0].tag, "bin/node");
+  throw new Error(
+    `Wrangler needs Node >= ${MIN_NODE.join(".")} but this shell runs ${process.version}; install a newer Node via nvm or run the script with one.`,
+  );
+}
+const runnerNode = resolveRunnerNode();
+
+function r2Put(key, buf) {
+  const file = path.join(TMP, `r2-${key.replace(/\//g, "_")}`);
+  writeFileSync(file, buf);
+  try {
+    // `r2 object put` prints progress to stderr even on success, so judge by
+    // exit code only. --remote is mandatory: wrangler defaults r2 object
+    // commands to the local Miniflare simulator and every "Upload complete"
+    // would silently land on disk instead of the real bucket.
+    execFileSync(runnerNode, [
+      WRANGLER_ENTRY, "r2", "object", "put", `${CDN_BUCKET}/${key}`,
+      "--file", file,
+      "--content-type", "image/webp",
+      "--cache-control", CDN_CACHE_CONTROL,
+      "--remote",
+    ], { timeout: 60000 });
+  } finally {
+    rmSync(file, { force: true });
+  }
+}
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -185,12 +257,18 @@ for (const rec of enriched) {
     await sleep(350);
     const { buf, animated } = await convert(raw, coverUrl, `cover-${slug}`, COVER_OPTS);
     const objectPath = `covers/${BATCH}/${slug}.webp`;
-    await upload(objectPath, buf);
-    const check = await publicGet(objectPath);
-    await rest(`/rest/v1/games?id=eq.${game.id}`, { thumbnail_url: check.url }, "PATCH");
+    r2Put(objectPath, buf);
+    // Cache-buster: a previously-probed 404 or an older object version can
+    // sit in the Cloudflare edge cache for hours.
+    const check = await fetch(`${CDN_BASE}/${objectPath}?cb=${Date.now()}`, { headers: { "User-Agent": UA } });
+    if (!check.ok) throw new Error(`CDN GET ${objectPath} -> ${check.status}`);
+    const cdnBuf = Buffer.from(await check.arrayBuffer());
+    if (!cdnBuf.equals(buf)) throw new Error(`CDN bytes differ from upload for ${objectPath}`);
+    const url = `${CDN_BASE}/${objectPath}`;
+    await rest(`/rest/v1/games?id=eq.${game.id}`, { thumbnail_url: url }, "PATCH");
     entry.cover = {
-      source: coverUrl, objectPath, url: check.url, sourceBytes: raw.length,
-      bytes: check.bytes, ctype: check.ctype, sha256: check.sha256, animated,
+      source: coverUrl, objectPath, storage: "r2", url, sourceBytes: raw.length,
+      bytes: cdnBuf.length, ctype: check.headers.get("content-type"), sha256: crypto.createHash("sha256").update(cdnBuf).digest("hex"), animated,
     };
   } catch (e) {
     manifest.errors.push(`${slug} cover: ${e.message}`);

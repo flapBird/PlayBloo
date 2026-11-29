@@ -100,7 +100,7 @@ npx --no-install wrangler r2 object put "cdn-assets/games/<slug>/<key>" --file <
 
 ### 新游戏 → 新增（读 `references/manual-add.md`）
 
-按 itch-game-import 的 `references/content-guide.md` 规范写英文文案（含原创性三件套），三表插入（games / game_categories / game_updates），封面截图按其 mirror_media.mjs 惯例镜像（封面另须 `migrate-covers-to-r2.mjs --prefix covers/<批次>/` 补 R2，见 manual-add.md）。**入库前把将写入的记录摘要（标题/slug/分类/文案要点/来源）给用户确认**——这是生产库。
+按 itch-game-import 的 `references/content-guide.md` 规范写英文文案（含原创性三件套），三表插入（games / game_categories / game_updates），封面截图按其 mirror_media.mjs 惯例处理：**封面直传 R2、DB 存 CDN 直链（2026-11-29 起不再写 Supabase），截图存 Supabase**，细节见 manual-add.md。**入库前把将写入的记录摘要（标题/slug/分类/文案要点/来源）给用户确认**——这是生产库。
 
 ## 第 9 步：收尾
 

@@ -62,9 +62,9 @@
 - `added_at`/`created_at` 是实际入库时间；`updated_at` 在首次发布动作记录真实上线时刻，sitemap 从它取 lastmod。`release_date`/`last_updated_at` 指作品本身发行/更新，未知留 null。批次日期和之后构建日期不能代替这些日期。
 - 老游戏默认不补写、不改状态、不刷新 `updated_at`。存在草稿记为重复，不以本次投稿为由顺带发布。`game_updates` 只记录真实游戏更新，不自动创建 “Added to PlayBloo”。
 - 素材使用 `sharp` 或项目已有工具压缩为 WebP：封面最长边 ≤640px、截图 ≤1280px、不放大；视觉检查尺寸、文字和归属。镜像仅本批素材，别扫描覆盖历史游戏封面。
-- 公开 bucket：`game-media`；本流程可用 `covers/submissions-YYYY-MM-DD/{slug}.webp` 和 `screenshots/submissions-YYYY-MM-DD/{slug}-{n}.webp`。存在同名对象先核对，复用相同内容或选新路径，不能静默覆盖其他批次。
-- 验证公开地址包含 `/storage/v1/object/public/game-media/`，解码确为图像，类型/尺寸/字节正确，必要时比较上传与读取哈希；成功后再写封面字段。保留原图 URL 和镜像结果，不把 logo/加载图说成游戏实拍。
-- 封面（不含截图）还必须补镜像到 R2 桶 `cdn-assets`：`node scripts/migrate-covers-to-r2.mjs --prefix covers/submissions-<批次日期>/`。2026-11-28 起渲染层 `cdnCoverUrl` 把库里的 Supabase 封面 URL 统一改写成 `cdn.playbloo.net/covers/...`，R2 缺对象就是线上裂图（GameCover 无 onError 兜底）。DB 落库仍用 Supabase URL，不改写成 CDN 直链。脚本对动画 WebP 字节透传（sharp 重编码只读第一帧会静帧化 GIF 封面），`--prefix` 限定本批目录避免全量重传；抽验带 cache-buster 的 CDN URL 返回 200 + `image/webp`。
+- 存储分工（2026-11-29 起）：**截图**用公开 bucket `game-media` 的 `screenshots/submissions-YYYY-MM-DD/{slug}-{n}.webp`；**封面直传 R2 桶 `cdn-assets`** 的 `covers/submissions-YYYY-MM-DD/{slug}.webp`，不再写 Supabase Storage。存在同名对象先核对，复用相同内容或选新路径，不能静默覆盖其他批次。
+- 封面上传与落库：压缩成 WebP（≤640px，GIF 走动画 WebP 原样直传）后 `wrangler r2 object put cdn-assets/covers/submissions-<批次日期>/<slug>.webp --content-type image/webp --cache-control 'public, max-age=86400' --remote`（Wrangler OAuth，wrangler 需 Node ≥ 22.12；`--remote` 缺了会静默写进本地 Miniflare 模拟器）。`thumbnail_url` 直存 `https://cdn.playbloo.net/covers/submissions-<日期>/<slug>.webp`——渲染层 `cdnCoverUrl` 对非 Supabase URL 原样放行。校验用带 cache-buster 的 GET 确认 200 + `image/webp` 且字节与上传内容一致（GameCover 无 onError 兜底，CDN 缺对象就是线上裂图）。
+- 验证截图公开地址包含 `/storage/v1/object/public/game-media/`，解码确为图像，类型/尺寸/字节正确，必要时比较上传与读取哈希；成功后再写字段。保留原图 URL 和镜像结果，不把 logo/加载图说成游戏实拍。
 - `images.unoptimized: true` 保留，禁止请求 `/_next/image` 的 loader。`scripts/warm-image-cache.mjs` 已过时，不运行。
 
 ## Sitemap、缓存与收尾

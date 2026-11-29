@@ -24,7 +24,7 @@ curl -s "$SUPABASE_URL/rest/v1/games?slug=eq.<最近导入的slug>&select=*" -H 
 | `source_url` / `source_type` / `sources` / `official_website_url` | 非 itch 官方来源（作者官网/官方频道/更新通道），`sources` 为 JSONB 数组 `[{"url":"...","type":"official","verifiedAt":"<YYYY-MM-DD>"}]`——满足 `games_verified_content_has_source` 约束 |
 | `is_published` | true（用户确认后） |
 | `developer` | 游戏页有明确作者名就写真实作者（与去 itch 展示不冲突：这是署名不是 itch 链接；用户明确要求匿名化才置 null） |
-| `thumbnail_url` / `cover_url` | 按 itch-game-import 的 mirror_media.mjs 惯例镜像到 Supabase Storage `game-media`（封面 640px/截图 1280px，GIF 转动画 WebP），**不要热链 itch 图片**。落库用 Supabase URL，但封面还必须补镜像到 R2：`node scripts/migrate-covers-to-r2.mjs --prefix covers/<日期>/`——渲染层会把封面 URL 统一改写成 `cdn.playbloo.net/covers/...`，R2 缺对象 = 线上裂图（GameCover 无兜底）。截图只进 Supabase 即可 |
+| `thumbnail_url` / `cover_url` | 封面**直传 R2、不再写 Supabase**（2026-11-29 起）：按 itch-game-import mirror_media.mjs 的惯例压缩（WebP 最长边 640，GIF 转 6fps/560px/q42 动画 WebP）后 `wrangler r2 object put cdn-assets/covers/<日期>/<slug>.webp --content-type image/webp --cache-control 'public, max-age=86400' --remote` 上传，`thumbnail_url` 直存 `https://cdn.playbloo.net/covers/<日期>/<slug>.webp`（渲染层 `cdnCoverUrl` 对非 Supabase URL 原样放行）。上传后带 cache-buster 回读校验 200 + 字节一致。**不要热链 itch 图片**。截图仍存 Supabase `game-media`（最长边 1280），渲染层改写只针对 covers/ |
 
 `created_at`/`updated_at` 用默认 NOW；`view_count`/`play_count`/`hot_score` 用默认 0。
 

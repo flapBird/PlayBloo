@@ -48,21 +48,20 @@ python3 .agents/skills/itch-game-import/scripts/import_games.py \
 ```
 PROBLEM 行必须清零再执行正式入库。脚本会自动查重（slug / itch_project_slug / external_url 对 DB 和批内）、创建每款游戏的 "Added to PlayBloo" Updates 记录（否则前台 Updates 模块永远空白）。
 
-### 5. 素材镜像（mirror_media.mjs + migrate-covers-to-r2.mjs）
+### 5. 素材镜像（mirror_media.mjs）
 ```bash
 node .agents/skills/itch-game-import/scripts/mirror_media.mjs \
   --enriched /tmp/itch-import/enriched.json --batch 2026-10-21
-# 封面补 R2：渲染层会把库里的 Supabase 封面 URL 改写成 cdn.playbloo.net，
-# R2 没有对应对象就是线上裂图（GameCover 无 onError 兜底），所以必须跑：
-node scripts/migrate-covers-to-r2.mjs --prefix covers/2026-10-21/
 ```
-把 `img.itch.zone` 的封面与截图转存到 Supabase Storage 公开 bucket `game-media`（`covers/<日期>/`、`screenshots/<日期>/`），并 PATCH `thumbnail_url` 与 `screenshots`——不再受 itch 热链影响（国内访客裂图，这是加镜像机制前的事故形态）。**封面要求两处都有**：Supabase（DB 落库约定，URL 保持 `/storage/v1/object/public/game-media/covers/...` 形态）+ R2 `cdn-assets` 同路径（2026-11-28 起渲染层 `cdnCoverUrl` 统一改写到 `cdn.playbloo.net/covers/...` 直连）。截图只进 Supabase 即可，前台仍直连 Supabase，无需 R2。
+处理 itch 封面与截图并 PATCH `thumbnail_url` / `screenshots`，不再受 itch 热链影响（国内访客裂图，这是加镜像机制前的事故形态）。存储分工（2026-11-29 起）：
 
-- **GIF 封面/截图必须保留动效**：mirror_media 对 GIF 走 ffmpeg + libwebp 转成**动画 WebP**（封面 6fps/560px/q42，截图 10fps/640px/q52），sharp 不能用（会把帧拼成超高长条）。转完按帧校验：libwebp 解码后页数 > 1 且抽帧哈希各不相同，才算动图保住。R2 侧 migrate 脚本对动画 WebP **字节透传、任何大小都不重编码**（sharp 重编码只读第一帧=静帧化事故），动效到 CDN 原样保留。
+- **封面只传 R2、不再写 Supabase**：脚本压缩后直传 `cdn-assets` 桶 `covers/<批次>/<slug>.webp`（image/webp + `public, max-age=86400`，经 Wrangler OAuth 上传，wrangler 需 Node ≥ 22.12、`--remote` 缺了会静默写进本地模拟器），DB `thumbnail_url` 直存 `https://cdn.playbloo.net/covers/...`——渲染层 `cdnCoverUrl` 对非 Supabase URL 原样放行。上传后脚本自动带 cache-buster 回读校验字节一致。
+- **截图仍进 Supabase** `game-media`（`screenshots/<日期>/`）：渲染层改写只针对 covers/，截图直连 Supabase，无需 R2。
+- **GIF 封面/截图必须保留动效**：GIF 走 ffmpeg + libwebp 转成**动画 WebP**（封面 6fps/560px/q42，截图 10fps/640px/q52），sharp 不能用（会把帧拼成超高长条）。转完按帧校验：libwebp 解码后页数 > 1 且抽帧哈希各不相同，才算动图保住。封面直传 R2 无任何重编码环节，动效原样落桶。
 - 静态图走 sharp 转 WebP（封面最长边 640，截图最长边 1280，不放大）。
-- `--prefix` 只镜像本批日期文件夹，别每次全量重传（脚本无 LIST，全量跑会把整个目录重 PUT 一遍）。
 - 抽验 1-2 张：`curl -sI "https://cdn.playbloo.net/covers/<日期>/<slug>.webp?cb=<随机数>"` 须 200 + `image/webp`（带 cache-buster 避开边缘缓存的旧 404）。
-- `mirror_covers.py` 是早期只处理封面的旧脚本，处理历史遗留封面时仍可用；它只写 Supabase，处理后同样要跑 migrate-covers-to-r2.mjs 补 R2。
+- `scripts/migrate-covers-to-r2.mjs` 只服务存量 Supabase URL 封面：渲染层会把 `/storage/v1/object/public/game-media/covers/` 形态改写成 CDN 同路径，R2 缺对象 = 裂图（GameCover 无兜底）。新批次封面是 CDN 直链，不经过它。
+- `mirror_covers.py` 是早期只写 Supabase 的旧脚本，仅查档用，不再用于新收编。
 
 ### 6. 验证与收尾
 - 抓 2-3 个 `/game/<slug>` 页面确认标题/简介/图片/外链按钮渲染正常。封面 `<img>` 的 src 应是 `https://cdn.playbloo.net/covers/...`（渲染层改写结果）且 GET 200——不是 Supabase URL、更不是 itch URL。
@@ -84,6 +83,6 @@ import_games.py 已把**实际入库**的 external_url 写进 imported-urls.txt�
 ## 已知边界
 
 - 老游戏的内容回填（editorial_take / meta_title / meta_description 三件套）不在本 skill 的导入流程里，但写作规范复用 `references/content-guide.md` 的「原创性三件套」一节；工作清单 = 后台 Games 列表勾选 "Missing editorial take"（按 view_count 倒序）。回填只写这三个字段，不动 updated_at/last_updated_at。
-- 后台手工添加的 itch 游戏 thumbnail 仍指向 itch CDN，需再跑一次 mirror_covers.py 收编；收编后同样要跑 migrate-covers-to-r2.mjs 补 R2，否则渲染层改写到 cdn.playbloo.net 后 404 裂图。
+- 后台手工添加的 itch 游戏 thumbnail 仍指向 itch CDN，需收编：下载压缩后按 mirror_media.mjs 的方式直传 R2 `covers/`、DB 存 CDN 直链（旧 mirror_covers.py 只写 Supabase，不再用于新收编）。
 - `/api/stats` 接口 devtools 显示 2s+ 属正常（serverless 冷启动），fire-and-forget 不影响渲染，不要"优化"它。
 - 游戏页打开慢先分清源站 vs 线路：看 `x-opennext-cache` 命中情况（命中还慢 = 本地到 Cloudflare 线路问题，改代码无用）。
