@@ -29,24 +29,27 @@ export async function GET(request: NextRequest) {
     ((titleMatches.data || []) as SuggestionGame[]).map((game) => [game.id, game])
   );
 
-  // Aliases (migration 00011) carry the visitor vocabulary that never appears
-  // in a title — Chinese community names like 异宠包裹 → MY SWEET PETS. The
-  // table is tiny and the query only runs when titles came up short on
-  // matches, so the extra round trip stays rare. Degrades silently when the
-  // migration has not been applied yet (404 on the relation).
+  // Matching must mirror /search (search_public_game_ids): pasted terms like
+  // "1Say That You Love Me" or "-The Midnight Troupe" CONTAIN the alias
+  // rather than being contained by it, which a one-sided alias ILIKE cannot
+  // express. The RPC runs title, developer, category, tag and both alias
+  // directions in SQL — one round trip, only paid when titles alone came up
+  // short, where match sets are small. A missing function (migration not
+  // applied) degrades silently to title-only suggestions.
   if (suggestions.size < 6) {
-    const aliasMatches = await supabase
-      .from("game_aliases")
-      .select("game_id, games!inner(id, title, slug, thumbnail_url)")
-      .ilike("alias", `%${q}%`)
-      .limit(20);
-    for (const row of (aliasMatches.data || []) as Array<{ games: SuggestionGame | SuggestionGame[] | null }>) {
-      const games = Array.isArray(row.games) ? row.games : row.games ? [row.games] : [];
-      for (const game of games) {
+    const { data: rpcMatches, error: rpcError } = await supabase.rpc("search_public_game_ids", { search_term: q });
+    const ids = ((rpcMatches as Array<{ game_id: string }> | null) || []).map((row) => row.game_id).slice(0, 100);
+    if (!rpcError && ids.length) {
+      const filler = await supabase
+        .from("games")
+        .select("id, title, slug, thumbnail_url")
+        .eq("is_published", true)
+        .in("id", ids)
+        .order("play_count", { ascending: false })
+        .limit(6 - suggestions.size);
+      for (const game of (filler.data || []) as SuggestionGame[]) {
         if (!suggestions.has(game.id)) suggestions.set(game.id, game);
-        if (suggestions.size >= 6) break;
       }
-      if (suggestions.size >= 6) break;
     }
   }
 

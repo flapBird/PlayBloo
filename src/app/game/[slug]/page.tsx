@@ -23,6 +23,7 @@ import { GameIframe } from "@/components/games/GameIframe";
 import type { Category, Game, GameUpdate, Series, Tag } from "@/lib/types";
 import { LevelSearch } from "@/components/levels/LevelSearch";
 import { FavoriteButton } from "@/components/games/FavoriteButton";
+import { ShareButton } from "@/components/games/ShareButton";
 import { cdnCoverUrl, getExternalGameUrl, getGamePlayMode } from "@/lib/game-utils";
 import { GameInfo } from "@/components/games/GameInfo";
 import { GameUpdates } from "@/components/games/GameUpdates";
@@ -209,6 +210,7 @@ export default async function GamePage({ params }: Props) {
             <h1 className="text-3xl md:text-4xl font-black tracking-tight">{game.title}</h1>
             <div className="flex flex-wrap items-center gap-2 shrink-0">
               <FavoriteButton gameId={game.id} gameTitle={game.title} />
+              <ShareButton gameTitle={game.title} slug={game.slug} />
             </div>
           </div>
 
