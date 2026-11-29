@@ -68,7 +68,7 @@ export default async function RootLayout({
   return (
     <html lang="en" className="dark h-full antialiased" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: `try { document.documentElement.classList.toggle("dark", localStorage.getItem("playbloo-theme") !== "light"); } catch {} try { document.documentElement.dataset.sidebar = localStorage.getItem("playbloo-sidebar") === "closed" ? "closed" : "open"; } catch {}` }} />
+        <script dangerouslySetInnerHTML={{ __html: `try { document.documentElement.classList.toggle("dark", localStorage.getItem("playbloo-theme") !== "light"); } catch {} try { document.documentElement.dataset.sidebar = localStorage.getItem("playbloo-sidebar") === "closed" ? "closed" : "open"; } catch {} try { if (window.location.hash === "#play-now") document.documentElement.dataset.autoplay = "1"; } catch {}` }} />
       </head>
       <body className="min-h-full flex flex-col">
         <div className="site-background" aria-hidden="true" />

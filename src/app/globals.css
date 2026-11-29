@@ -1050,6 +1050,19 @@ body.game-fullscreen .site-main {
 }
 .cover-shimmer.is-loaded::after { content: none; }
 
+/* Landing with #play-now (gacha entries) auto-launches the player once the
+   client component hydrates. The head script tags <html data-autoplay> before
+   first paint, and this reserves the player's height immediately, so the
+   card → player swap never shifts the layout. Without it the launch card
+   (262px) grows into the player (600px) after hydration and everything below
+   moves — the 0.3-0.4 CLS entries RUM attributed to game-page footers.
+   Click launches are input-adjacent and CLS-exempt, so normal visits keep
+   the compact card. Heights must mirror the iframe's min-h in GameIframe. */
+html[data-autoplay] #play-now section { min-height: 500px; }
+@media (min-width: 768px) {
+  html[data-autoplay] #play-now section { min-height: 600px; }
+}
+
 /* Branded tile for games without a cover (first letter on the PlayBloo gradient). */
 .cover-fallback {
   position: absolute;
