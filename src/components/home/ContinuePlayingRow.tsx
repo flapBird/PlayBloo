@@ -54,9 +54,9 @@ export function ContinuePlayingRow({ limit = 8 }: { limit?: number }) {
             href={`/game/${play.snapshot!.slug}`}
             prefetch={false}
             aria-label={`Continue playing ${play.snapshot!.title}`}
-            className="group relative block w-[7.25rem] shrink-0 snap-start overflow-hidden rounded-xl border bg-card transition-[border-color,box-shadow] duration-150 hover:border-primary/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none"
+            className="group block w-[7.25rem] shrink-0 snap-start"
           >
-            <span className="relative block aspect-[3/4]" aria-hidden="true">
+            <span className="relative block aspect-square overflow-hidden rounded-xl bg-muted transition-transform duration-150 motion-reduce:transition-none group-hover:scale-[1.03]">
               {play.snapshot!.thumbnailUrl ? (
                 <Image
                   src={cdnCoverUrl(play.snapshot!.thumbnailUrl) || play.snapshot!.thumbnailUrl}
@@ -64,14 +64,14 @@ export function ContinuePlayingRow({ limit = 8 }: { limit?: number }) {
                   fill
                   loading={index < 4 ? "eager" : "lazy"}
                   unoptimized={shouldBypassImageOptimization(play.snapshot!.thumbnailUrl)}
-                  className="object-cover transition-transform duration-200 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:transform-none"
+                  className="object-cover"
                   sizes="116px"
                 />
               ) : (
                 <CoverFallback title={play.snapshot!.title} />
               )}
             </span>
-            <span className="absolute inset-x-0 bottom-0 truncate bg-gradient-to-t from-black/80 via-black/35 to-transparent px-2 pb-1.5 pt-6 text-xs font-bold text-white" aria-hidden="true">
+            <span className="mt-1 block truncate text-xs font-semibold text-muted-foreground transition-colors group-hover:text-foreground">
               {play.snapshot!.title}
             </span>
           </Link>
