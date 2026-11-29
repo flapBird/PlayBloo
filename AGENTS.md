@@ -30,7 +30,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - 站点所有图片直连原始 URL：`next.config.ts` 已设 `images.unoptimized: true` 全局关闭 Vercel 图片优化（2026-10-11 起）。不要移除该配置，不要给单个 `<Image>` 重新启用优化，也不要引入会请求 `/_next/image` 的自定义 loader。
 - 原因：Vercel Transformations 按（图片 × 宽度）计费，Hobby 配额耗尽后所有新转换 402，症状是"线上裂图、本地正常"（2026-10 两次事故）。`scripts/warm-image-cache.mjs` 是优化器时代的产物，已无用且运行只会消耗配额，不要再在部署后运行。
 - 没有优化器兜底，新增图片素材必须预先压缩到位（WebP、合理尺寸，参考 `public/images/guides/` 下 1600px 宽的封面规格），浏览器直接加载原图缩放显示。
-- 游戏封面镜像到 Supabase Storage 的惯例不变——那是为了绕开 itch 热链问题，与图片优化无关。
+- 游戏封面镜像到 Supabase Storage 的惯例不变——那是为了绕开 itch 热链问题，与图片优化无关。2026-11-28 起封面走 CDN 直连：渲染层 `src/lib/game-utils.ts` 的 `cdnCoverUrl` 把库里 `/storage/v1/object/public/game-media/covers/` 形态的 URL 统一改写为 `cdn.playbloo.net/covers/<同路径>.webp`（DB 仍存 Supabase URL，不改直链）。因此新封面必须再镜像进 R2 桶 `cdn-assets` 同路径：`node scripts/migrate-covers-to-r2.mjs --prefix covers/<本批目录>/`（动画 WebP 字节透传、任何大小不重编码——sharp 重编码只读第一帧会静帧化 GIF 封面；`--prefix` 限定本批避免全量重传）。R2 缺对象 = 线上裂图（GameCover 无 onError 兜底），抽验用带 cache-buster 的 CDN URL。截图只存 Supabase，不走该改写。
 
 # CDN 游戏托管约定
 

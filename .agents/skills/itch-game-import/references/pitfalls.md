@@ -42,6 +42,8 @@
 - **GIF 素材要保留动效**：itch 封面/截图里经常有动图。sharp 处理 GIF 会把帧拼成一条超高长条（800×25650），必须走 ffmpeg + libwebp 转**动画 WebP**（`fps=10,scale='min(640,iw)':-2`、`-quality 52`、`-loop 0`）。转完要按帧核对：libwebp 解码页数 > 1、抽帧哈希各不相同，才算动图真的保住了；只看后缀名不算数。
 - **上传后立刻读公开 URL 可能拿到 CDN 旧缓存**（同一路径重传后仍返回上一版字节与 sha）。校验要用带 cache-busting 参数的请求（`?cb=<ts>`），否则会误判成"改了没生效"。
 - Storage CDN 回源对动画 WebP 的 Content-Type 是 `image/webp`，但 `ffprobe` 解不出动画 WebP（报 "image data not found"）；用 libwebp/sharp 读 `pages` 或直接数 RIFF 里的 `ANMF` 块。
+- **封面渲染走 CDN 改写（2026-11-28 起）**：渲染层 `cdnCoverUrl` 把库里 `/storage/v1/object/public/game-media/covers/` URL 改写成 `cdn.playbloo.net/covers/<同路径>.webp`，GameCover 无 onError 兜底——R2 桶 `cdn-assets` 缺同路径对象就是线上裂图。mirror_media.mjs 只传 Supabase，入库后必须跑 `node scripts/migrate-covers-to-r2.mjs --prefix covers/<批次>/` 补 R2（`--prefix` 限定本批：脚本无 LIST 步骤，不带 prefix 全量跑会把 1200+ 张全部重传）。截图不经过该改写，无需 R2。
+- **R2 迁移曾把 18 张动画封面全部静帧化（2026-11-28 事故）**：migrate 脚本早期只对 ≤60KB 的 webp 字节透传，动画 WebP（mirror_media 产物，普遍几百 KB～1MB）被 sharp 重编码只剩第一帧——全量逐个核对发现 18/18 动图封面丢失动效，已用修复版（动画 WebP 任何大小强制字节透传）按目录补传恢复。教训：透传判定必须包含 `metadata.pages > 1`；这种"动图被静默降级"静态 grep 和文件大小抽样都发现不了，必须按 RIFF `ANMF` 块数逐个比对源文件。
 - **站点前端套了 Cloudflare**：非浏览器 UA（Python-urllib、curl 默认 UA）访问 playbloo.net 会被 403。任何打站点的脚本都要带浏览器 UA。
 - **Vercel Transformations 按（图片 × 宽度）计费，配额耗尽后所有新转换 402**，症状是"线上裂图、本地正常"（2026-10-11 事故：本地图片走 `/_next/image` 全裂）。2026-10-11 起 `next.config.ts` 已设 `images.unoptimized: true` 全局关闭优化器，所有图片直连原始 URL，页面不再产生 srcset/`/_next/image` 引用。**不要再运行 `scripts/warm-image-cache.mjs`**（优化器时代脚本，现在运行只会白烧配额）；若线上裂图复发，先查是否有人重新启用了优化器或删了该配置。
 

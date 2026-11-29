@@ -64,6 +64,7 @@
 - 素材使用 `sharp` 或项目已有工具压缩为 WebP：封面最长边 ≤640px、截图 ≤1280px、不放大；视觉检查尺寸、文字和归属。镜像仅本批素材，别扫描覆盖历史游戏封面。
 - 公开 bucket：`game-media`；本流程可用 `covers/submissions-YYYY-MM-DD/{slug}.webp` 和 `screenshots/submissions-YYYY-MM-DD/{slug}-{n}.webp`。存在同名对象先核对，复用相同内容或选新路径，不能静默覆盖其他批次。
 - 验证公开地址包含 `/storage/v1/object/public/game-media/`，解码确为图像，类型/尺寸/字节正确，必要时比较上传与读取哈希；成功后再写封面字段。保留原图 URL 和镜像结果，不把 logo/加载图说成游戏实拍。
+- 封面（不含截图）还必须补镜像到 R2 桶 `cdn-assets`：`node scripts/migrate-covers-to-r2.mjs --prefix covers/submissions-<批次日期>/`。2026-11-28 起渲染层 `cdnCoverUrl` 把库里的 Supabase 封面 URL 统一改写成 `cdn.playbloo.net/covers/...`，R2 缺对象就是线上裂图（GameCover 无 onError 兜底）。DB 落库仍用 Supabase URL，不改写成 CDN 直链。脚本对动画 WebP 字节透传（sharp 重编码只读第一帧会静帧化 GIF 封面），`--prefix` 限定本批目录避免全量重传；抽验带 cache-buster 的 CDN URL 返回 200 + `image/webp`。
 - `images.unoptimized: true` 保留，禁止请求 `/_next/image` 的 loader。`scripts/warm-image-cache.mjs` 已过时，不运行。
 
 ## Sitemap、缓存与收尾

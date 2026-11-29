@@ -18,17 +18,25 @@
 // `/storage/v1/object/public/game-media/covers/<path>` URL maps to
 // `cdn.playbloo.net/covers/<path>` with the extension normalised to .webp
 // (.png/.jpg/.jpeg sources are re-encoded here; webp sources pass through
-// byte-for-byte when they are already small enough). A Supabase cover URL
-// that has never been mirrored by this script would 404 on the CDN, so new
-// covers must either be pasted as cdn.playbloo.net URLs directly or mirrored
-// by re-running this script.
+// byte-for-byte when they are already small enough — animated webp covers
+// pass through at ANY size, because a sharp re-encode reads only the first
+// frame and would silently flatten GIF-derived animated covers). A Supabase
+// cover URL that has never been mirrored by this script would 404 on the CDN
+// (GameCover has no onError fallback), so new covers must either be pasted as
+// cdn.playbloo.net URLs directly or mirrored by re-running this script.
 //
 // Usage
 // -----
-//   node scripts/migrate-covers-to-r2.mjs             # mirror everything missing
-//   node scripts/migrate-covers-to-r2.mjs --dry-run   # report only
-//   node scripts/migrate-covers-to-r2.mjs --limit 20  # small batch
-//   node scripts/migrate-covers-to-r2.mjs --conc 8    # parallelism
+//   node scripts/migrate-covers-to-r2.mjs                       # mirror the whole inventory
+//   node scripts/migrate-covers-to-r2.mjs --prefix covers/2026-11-29/   # only one batch folder
+//   node scripts/migrate-covers-to-r2.mjs --dry-run             # report only
+//   node scripts/migrate-covers-to-r2.mjs --limit 20            # small batch
+//   node scripts/migrate-covers-to-r2.mjs --conc 8              # parallelism
+//
+// There is no LIST step (the S3 token cannot list cdn-assets), so "missing"
+// means "not yet inventoried in the DB" — every matching key is re-PUT with
+// identical content. Use --prefix after a batch import to touch only that
+// batch instead of re-uploading the whole catalog.
 //
 // Uploads go through the Wrangler OAuth session (`npx wrangler r2 object put`)
 // because the R2 S3 token in .env.local is bucket-scoped to playbloo-next-cache
@@ -81,6 +89,8 @@ const limitIndex = args.indexOf("--limit");
 const LIMIT = limitIndex >= 0 ? Number(args[limitIndex + 1]) : Infinity;
 const concIndex = args.indexOf("--conc");
 const CONCURRENCY = concIndex >= 0 ? Math.max(1, Number(args[concIndex + 1]) || 6) : 6;
+const prefixIndex = args.indexOf("--prefix");
+const PREFIX = prefixIndex >= 0 ? args[prefixIndex + 1] : "";
 
 if (!SUPABASE_URL || !SUPABASE_KEY) throw new Error("NEXT_PUBLIC_SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY missing (.env.local)");
 
@@ -172,10 +182,14 @@ async function transform(sourceUrl) {
   const image = sharp(buffer, { failOn: "none" });
   const metadata = await image.metadata();
   const key = coverKey(sourceUrl);
+  // Animated webp (GIF-derived covers) must pass through byte-for-byte at any
+  // size: a sharp re-encode reads only the first frame and would silently
+  // flatten the animation.
   const passthrough =
-    metadata.format === "webp" &&
-    (metadata.width || 0) <= MAX_WIDTH &&
-    buffer.byteLength <= PASS_THROUGH_BYTES;
+    (metadata.format === "webp" && (metadata.pages || 1) > 1) ||
+    (metadata.format === "webp" &&
+      (metadata.width || 0) <= MAX_WIDTH &&
+      buffer.byteLength <= PASS_THROUGH_BYTES);
   if (passthrough) return { key, body: buffer, reencoded: false };
   const body = await image
     .rotate()
@@ -215,7 +229,12 @@ async function main() {
 
   console.log(`${games.length} game rows → ${sourceToKey.size} distinct cover URLs`);
 
-  const pending = [...sourceToKey.entries()].slice(0, LIMIT === Infinity ? Infinity : LIMIT);
+  const pending = [...sourceToKey.entries()]
+    .filter(([, key]) => !PREFIX || key.startsWith(PREFIX))
+    .slice(0, LIMIT === Infinity ? Infinity : LIMIT);
+  if (PREFIX && pending.length === 0) {
+    console.log(`No covers match prefix "${PREFIX}" — nothing to do.`);
+  }
   const uploaded = [], reencoded = [], failed = [];
   let uploadedBytes = 0;
 
