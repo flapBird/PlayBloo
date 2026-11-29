@@ -134,36 +134,62 @@
   scrollbar-color: var(--border) transparent;
 }
 
-/* The rail shares one centred canvas with the header and page content, so the
-   column and the rail read as one block. The attribute is also set
-   pre-hydration so a remembered "closed" state never flashes the rail. */
+/* The rail shares one canvas with the header and page content (anchored to the
+   rail from 1024px up), so the column and the rail read as one block. The
+   attribute is also set pre-hydration so a remembered "closed" state never
+   flashes the rail. */
 html[data-sidebar="closed"] .category-rail {
   width: 0;
   border-right-width: 0;
   box-shadow: none;
 }
 @media (width >= 1024px) {
-  /* The rail hugs the window edge, so the content is centred by symmetric
-     padding instead of a canvas that carried the rail with it. The padding
-     lives on .site-main and .site-footer-inner (not the shared shell) so the
-     footer band can still paint edge to edge behind the centred columns. */
-  .site-header-content,
-  .site-main,
-  .site-footer-inner {
+  /* The rail hugs the window edge and every page shares the home canvas: a
+     fluid canvas anchored to the rail and running to the window edge, with
+     the page container's 1rem padding as the only gutter. Nothing centres in
+     the leftover space, so the gap between rail and content is identical on
+     every page and the grid fills the width. The insets live on the page
+     wrappers (not the shared shell) so the footer band can still paint edge
+     to edge behind the columns. */
+  .site-main {
     width: 100%;
     margin-inline: 0;
-    padding-inline: max(1rem, calc((100% - 1280px) / 2));
+    padding-inline: 4rem 0;
   }
-  .site-header-content,
-  .site-main,
+  /* Inset by margin so the wrapper keeps its own 1rem padding, which lines
+     the footer columns up with the page content exactly. */
   .site-footer-inner {
-    padding-left: max(5rem, calc((100% - 1280px) / 2));
+    margin-inline: 4rem 0;
   }
-  /* Pull the header actions pill toward the window edge — it reads better
-     with the big empty dark band to its right. The same negative margin on
-     every page keeps the no-jump guarantee intact. */
-  .header-actions {
-    margin-inline-end: -3rem;
+  /* A collapsed rail frees its width: content moves to the window's 1rem
+     gutter. */
+  html[data-sidebar="closed"] .site-main {
+    padding-inline-start: 0;
+  }
+  html[data-sidebar="closed"] .site-footer-inner {
+    margin-inline-start: 0;
+  }
+  /* Full-canvas page containers run flush with the rail instead of centring
+     themselves in the leftover space — Tailwind's container caps itself at
+     64rem/72rem, which mx-auto would then centre. Narrow-column pages
+     (max-w-3xl / max-w-5xl) keep their cap and centring. */
+  .site-main .container:not([class*="max-w-"]) {
+    max-width: none;
+    margin-inline: 0;
+  }
+  /* The header mirrors the page canvas: its container supplies the same 1rem
+     gutters, so the logo sits on the content's left edge and the actions pill
+     on its right edge — on the same line as each page's right-aligned
+     controls across navigation. The 4rem on the wrapper reserves the corner
+     toggle's square (open or closed), so the collapsed rail's only reopen
+     affordance never ends up under the logo. */
+  .site-header-content {
+    padding-inline: 4rem 0;
+  }
+  .site-header-content > .container {
+    max-width: none;
+    margin-inline: 0;
+    padding-inline: 1rem 1rem;
   }
   .category-rail {
     left: 0;
@@ -955,17 +981,6 @@ body.game-fullscreen .site-main {
    family — only the blurb line sets them apart. */
 .home-pick-card { width: var(--home-card-width); scroll-snap-align: start; }
 @media (width >= 1024px) {
-  /* Right padding mirrors the 1280px canvas every other page centres on, so
-     the header actions sit on the same line across navigation instead of
-     jumping between the home canvas edge and the centred canvas edge. */
-  /* The header always reserves the corner toggle's 4rem square (open or closed),
-     so the collapsed rail's only reopen affordance never ends up under the logo. */
-  .site-header-home .site-header-content { padding-inline: 4rem max(1rem, calc((100% - 1280px) / 2)); }
-  .site-header-home .site-header-content > .container { max-width: none; margin-inline: 0; padding-inline: 1rem 1rem; }
-  /* Reserve the icon rail's width. The home container supplies the 1rem gutter. */
-  .site-main:has(> .home-page) { padding-inline: 4rem 0; }
-  html[data-sidebar="closed"] .site-main:has(> .home-page) { padding-inline-start: 0; }
-  .home-page > .container { max-width: none; }
   .home-rail {
     margin-inline-end: -1rem;
     container-type: inline-size;
@@ -987,6 +1002,9 @@ body.game-fullscreen .site-main {
 }
 @media (width >= 1680px) {
   .home-rail { --home-columns: 8; }
+  /* Discovery grids follow the same column rhythm as the home rows, so card
+     sizes stay comparable when the fluid canvas stretches. */
+  .category-game-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
 }
 :root:not(.dark) .home-discovery-toolbar .discovery-tabs { gap: .25rem; }
 :root:not(.dark) .home-discovery-toolbar .discovery-tabs button { min-height: 2.5rem; padding-inline: 1rem; font-weight: 550; font-size: .8125rem; border-radius: .5rem; }

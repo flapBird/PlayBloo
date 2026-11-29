@@ -33,7 +33,7 @@ export function Header({ categories = [], guides = [] }: { categories?: SidebarC
   }, []);
 
   return (
-    <header className={`site-header sticky top-0 z-50 w-full ${pathname === "/" ? "site-header-home" : ""}`}>
+    <header className="site-header sticky top-0 z-50 w-full">
       <div className="site-header-content flex w-full">
         {/* Pinned to the window edge so it stays directly above the rail.
             z-10 keeps it clickable even if content ever slides into the corner. */}
