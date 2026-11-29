@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ContinuePlayingRow } from "@/components/home/ContinuePlayingRow";
 import { GuidesRow } from "@/components/home/GuidesRow";
 import { HomePicks } from "@/components/home/HomePicks";
 import { HomeRow } from "@/components/home/HomeRows";
@@ -41,6 +42,7 @@ export default async function HomePage() {
     <div className="home-page pb-8">
       <div className="container mx-auto px-4 pt-5 md:pt-7">
         <h1 className="sr-only">Discover browser games</h1>
+        <ContinuePlayingRow />
         <HomeTopBar games={topBar.games} />
         <div className="home-rows">
           <HomeRow title="Trending now" browseHref="/trending" games={trending} failed={feeds.trending.failed} />
