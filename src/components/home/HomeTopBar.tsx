@@ -2,6 +2,7 @@ import { HomeRail } from "./HomeRail";
 import Image from "next/image";
 import Link from "next/link";
 import { CoverFallback } from "@/components/games/CoverFallback";
+import { TopPicksHead } from "./TopPicksHead";
 import { cdnCoverUrl, shouldBypassImageOptimization } from "@/lib/game-utils";
 import type { GameCardGame } from "@/components/games/GameCard";
 
@@ -44,9 +45,7 @@ export function HomeTopBar({ games }: { games: GameCardGame[] }) {
 
   return (
     <section aria-label="Top picks" className="home-topbar">
-      <div className="home-row-head">
-        <h2 className="home-row-title">Top picks for you</h2>
-      </div>
+      <TopPicksHead />
       <HomeRail label="top picks" className="home-topbar-track">
         {groups.map((group, index) => {
           const [big, ...smalls] = group;

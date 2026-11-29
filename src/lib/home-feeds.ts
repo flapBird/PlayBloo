@@ -163,17 +163,26 @@ export const getCachedHomePickGames = () =>
         .from("home_picks")
         .select("position, blurb, game:games(slug, title, thumbnail_url)")
         .order("position", { ascending: true });
-      // An error here usually means the home_picks table hasn't been migrated
-      // yet; a successful read returning [] means the admin emptied the list.
-      if (error) throw error;
-      return (data || []).flatMap((row: { blurb: string | null; game: unknown }) => {
-        const game = Array.isArray(row.game) ? row.game[0] : row.game;
-        if (!game || typeof game !== "object") return [];
-        const value = game as { slug: string; title: string; thumbnail_url: string | null };
-        return [{ slug: value.slug, title: value.title, thumbnail_url: value.thumbnail_url, blurb: row.blurb || "" }];
-      });
+      if (!error) {
+        // A successful read returning [] means the admin emptied the list.
+        return (data || []).flatMap((row: { blurb: string | null; game: unknown }) => {
+          const game = Array.isArray(row.game) ? row.game[0] : row.game;
+          if (!game || typeof game !== "object") return [];
+          const value = game as { slug: string; title: string; thumbnail_url: string | null };
+          return [{ slug: value.slug, title: value.title, thumbnail_url: value.thumbnail_url, blurb: row.blurb || "" }];
+        });
+      }
+      // A missing table (migration 00013 not applied) is the expected state
+      // until /admin/picks curation goes live: fall back to the static list
+      // quietly instead of painting the dev overlay red. Anything else is
+      // logged, then handled by the same fallback.
+      const code = (error as { code?: string }).code;
+      const text = String((error as { message?: string }).message ?? "");
+      if (code !== "PGRST205" && !/schema cache|does not exist|Could not find the table/i.test(text)) {
+        console.error("Could not load curated home picks:", error);
+      }
     } catch (error) {
-      console.error("Could not load curated home picks (falling back to the static list):", error);
+      console.error("Could not load curated home picks:", error);
     }
     try {
       const supabase = createAdminClient();

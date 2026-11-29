@@ -91,6 +91,14 @@
   * {
     @apply border-border;
   }
+  /* Tailwind v4's preflight leaves buttons on the arrow cursor; every
+     clickable control gets the hand back, links included. */
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  a[href],
+  summary {
+    cursor: pointer;
+  }
   html {
     width: 100%;
     max-width: 100%;
@@ -150,6 +158,12 @@ html[data-sidebar="closed"] .category-rail {
   .site-main,
   .site-footer-inner {
     padding-left: max(5rem, calc((100% - 1280px) / 2));
+  }
+  /* Pull the header actions pill toward the window edge — it reads better
+     with the big empty dark band to its right. The same negative margin on
+     every page keeps the no-jump guarantee intact. */
+  .header-actions {
+    margin-inline-end: -3rem;
   }
   .category-rail {
     left: 0;
