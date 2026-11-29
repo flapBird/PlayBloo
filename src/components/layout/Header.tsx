@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { BookOpen, Calculator, Dices, Heart, History, Menu, PanelLeftClose, PanelLeftOpen, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { HeaderSearch } from "@/components/layout/HeaderSearch";
 import { CategoryIcon } from "@/components/layout/category-icons";
 import { useSidebar } from "@/components/layout/SidebarProvider";
@@ -80,10 +79,9 @@ export function Header({ categories = [], guides = [] }: { categories?: SidebarC
               <div className="header-actions">
                 <Link prefetch={false} href="/favorites" aria-label={`Your favorites${favoriteCount ? ` (${favoriteCount})` : ""}`} className="header-action header-action-saved">
                   <Heart className={`header-action-icon ${favoriteCount ? "fill-current" : ""}`} aria-hidden="true" />
+                  <span className="hidden sm:inline">Favorites</span>
                   {favoriteCount > 0 && <span className="header-favorite-count">{favoriteCount > 99 ? "99+" : favoriteCount}</span>}
                 </Link>
-                <span className="header-action-divider" aria-hidden="true" />
-                <ThemeToggle />
               </div>
 
               {/* Mobile search toggle */}
