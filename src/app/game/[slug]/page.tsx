@@ -26,6 +26,7 @@ import { FavoriteButton } from "@/components/games/FavoriteButton";
 import { ShareButton } from "@/components/games/ShareButton";
 import { cdnCoverUrl, getExternalGameUrl, getGamePlayMode } from "@/lib/game-utils";
 import { GameInfo } from "@/components/games/GameInfo";
+import { NativeBannerAd } from "@/components/games/NativeBannerAd";
 import { GameUpdates } from "@/components/games/GameUpdates";
 import { GameNeighbors } from "@/components/games/GameNeighbors";
 import { GameViewTracker } from "@/components/analytics/GameViewTracker";
@@ -365,6 +366,7 @@ export default async function GamePage({ params }: Props) {
               </ul>
             </section>
           )}
+          <NativeBannerAd />
           {relatedGames.length > 0 && (
             <section>
               <h3 className="mb-3 text-lg font-bold tracking-tight">More like this</h3>

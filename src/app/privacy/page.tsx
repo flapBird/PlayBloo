@@ -45,6 +45,12 @@ export default function PrivacyPage() {
             Some games on {SITE_NAME} may be hosted by third parties. These third parties have their
             own privacy policies governing the use of your information.
           </p>
+          <p className="mt-3">
+            We show advertising on {SITE_NAME}, including native banner placements served by
+            third-party advertising networks. These partners may collect usage data and use cookies
+            or similar technologies to select, serve, and measure ads. Ad slots are labeled as
+            &ldquo;Advertisement&rdquo;.
+          </p>
         </section>
         <section>
           <h2 className="text-lg font-bold text-foreground mb-2">5. Contact</h2>
