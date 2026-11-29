@@ -40,7 +40,7 @@ export default async function HomePage() {
 
   return (
     <div className="home-page pb-8">
-      <div className="container mx-auto px-4 pt-5 md:pt-7">
+      <div className="container mx-auto px-4 pt-5 md:pt-3">
         <h1 className="sr-only">Discover browser games</h1>
         <ContinuePlayingRow />
         <HomeTopBar games={topBar.games} />

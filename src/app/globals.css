@@ -1153,3 +1153,16 @@ html[data-autoplay] #play-now section { min-height: 500px; }
 @media (prefers-reduced-motion: reduce) {
   .gacha-burst-stage, .gacha-burst-flash, .gacha-burst-core, .gacha-burst-rays, .gacha-burst-ring, .gacha-card-enter { animation: none; }
 }
+
+/* Continue-playing hover name: long titles loop a seamless marquee (two
+   identical copies, translated -50% = exactly one copy), short ones just
+   show. Runs only while the card is hovered (data-run set by JS overflow
+   detection). */
+.cp-marquee-track { display: inline-flex; min-width: max-content; }
+.cp-marquee-track > span { padding-right: 2.5rem; }
+.cp-marquee-track[data-run="true"] { animation: cp-marquee 8s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .cp-marquee-track[data-run="true"] { animation: none; }
+}
+@keyframes cp-marquee { to { transform: translateX(-50%); } }
+

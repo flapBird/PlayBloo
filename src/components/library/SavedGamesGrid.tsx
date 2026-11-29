@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Heart, History, Trash2 } from "lucide-react";
 import { GameCard, type GameCardGame } from "@/components/games/GameCard";
+import { GameCover } from "@/components/games/GameCover";
 import { FavoriteButton } from "@/components/games/FavoriteButton";
 import { getFavorites, getRecentPlays, removePlayRecord, restorePlayRecord, LIBRARY_CHANGE_EVENT, type RecentPlayRecord } from "@/lib/user-library";
 
@@ -64,14 +65,32 @@ export function SavedGamesGrid({ kind }: { kind: "favorites" | "recent" }) {
       <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">{kind === "favorites" ? "Open a game page and press Favorite to save it here." : "Games appear here after you launch a game or open its game site."}</p>
       <Link href="/search" className="mt-5 inline-flex rounded-xl bg-primary px-4 py-2.5 text-sm font-bold text-primary-foreground">Discover games</Link>
     </div> : null}
-    {games.length > 0 && <><p className="text-sm text-muted-foreground">{games.length} saved game{games.length === 1 ? "" : "s"}</p><div className="grid grid-cols-2 gap-x-3 gap-y-7 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+    {games.length > 0 && <><div className="grid grid-cols-2 gap-x-3 gap-y-7 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
       {games.map((game) => {
         const record = recent.find((item) => item.gameId === game.id);
-        return <div key={game.id} className="min-w-0 space-y-2"><GameCard game={game} />
-          {kind === "favorites" ? <FavoriteButton gameId={game.id} gameTitle={game.title} /> : <>
-            {record && <p className="text-xs leading-5 text-muted-foreground">Last played <time dateTime={new Date(record.lastPlayedAt).toISOString()}>{new Date(record.lastPlayedAt).toLocaleString("en", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}</time></p>}
-            <button className="inline-flex min-h-11 items-center gap-1.5 text-xs font-bold text-muted-foreground hover:text-foreground" aria-label={`Remove ${game.title} from recently played`} onClick={() => { if (removePlayRecord(game.id)) setRemoved(record || null); else setError("This browser could not save the change. Please try again."); }}><Trash2 className="h-4 w-4" />Remove</button>
-          </>}
+        if (kind === "recent") {
+          // Minimal resume card (CrazyGames-style): cover + name, the remove
+          // affordance tucked into the cover corner on hover/focus.
+          return <div key={game.id} className="group relative min-w-0">
+            <Link href={`/game/${game.slug}`} prefetch={false} className="block">
+              <span className="relative block aspect-[3/4] overflow-hidden rounded-xl bg-muted">
+                <GameCover src={game.thumbnail_url || ""} sizes="(max-width: 640px) 45vw, 220px" className="h-full" />
+              </span>
+              <span className="mt-2 block truncate text-sm font-bold text-foreground">{game.title}</span>
+            </Link>
+            <button
+              type="button"
+              aria-label={`Remove ${game.title} from recently played`}
+              onClick={() => { if (removePlayRecord(game.id)) setRemoved(record || null); else setError("This browser could not save the change. Please try again."); }}
+              className="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-lg border border-border/70 bg-slate-950/80 text-slate-300 opacity-0 transition-opacity hover:text-foreground focus-visible:opacity-100 group-focus-within:opacity-100 group-hover:opacity-100 motion-reduce:transition-none"
+            >
+              <Trash2 className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>;
+        }
+        return <div key={game.id} className="min-w-0 space-y-2">
+          <GameCard game={game} />
+          <FavoriteButton gameId={game.id} gameTitle={game.title} />
         </div>;
       })}
     </div></>}
