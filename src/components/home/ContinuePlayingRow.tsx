@@ -38,7 +38,7 @@ export function ContinuePlayingRow({ limit = 8 }: { limit?: number }) {
   if (!plays.length) return null;
 
   return (
-    <section className="home-row" aria-label="Continue playing">
+    <section className="home-row mb-5" aria-label="Continue playing">
       <div className="home-row-head">
         <Link href="/recently-played" prefetch={false} className="home-row-title-link">
           <h2 className="home-row-title">
@@ -54,7 +54,7 @@ export function ContinuePlayingRow({ limit = 8 }: { limit?: number }) {
             href={`/game/${play.snapshot!.slug}`}
             prefetch={false}
             aria-label={`Continue playing ${play.snapshot!.title}`}
-            className="group block w-[7.25rem] shrink-0 snap-start"
+            className="group block w-24 shrink-0 snap-start"
           >
             <span className="relative block aspect-square overflow-hidden rounded-xl bg-muted transition-transform duration-150 motion-reduce:transition-none group-hover:scale-[1.03]">
               {play.snapshot!.thumbnailUrl ? (
@@ -65,14 +65,11 @@ export function ContinuePlayingRow({ limit = 8 }: { limit?: number }) {
                   loading={index < 4 ? "eager" : "lazy"}
                   unoptimized={shouldBypassImageOptimization(play.snapshot!.thumbnailUrl)}
                   className="object-cover"
-                  sizes="116px"
+                  sizes="96px"
                 />
               ) : (
                 <CoverFallback title={play.snapshot!.title} />
               )}
-            </span>
-            <span className="mt-1 block truncate text-xs font-semibold text-muted-foreground transition-colors group-hover:text-foreground">
-              {play.snapshot!.title}
             </span>
           </Link>
         ))}
