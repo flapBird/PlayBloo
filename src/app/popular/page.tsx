@@ -47,9 +47,7 @@ export default async function PopularPage({ searchParams }: Props) {
   return (
     <GameLanding
       basePath="popular"
-      eyebrow="Ranked by real play starts"
       h1="Most Played Browser Games"
-      lead="Games are ranked by all-time play starts on PlayBloo. Page views break ties."
       about={about}
       feed={feed}
       page={page}

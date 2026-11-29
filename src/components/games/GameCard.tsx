@@ -12,13 +12,11 @@ export type GameCardGame = Pick<Game, "id" | "title" | "slug" | "thumbnail_url">
 interface GameCardProps {
   game: GameCardGame;
   badges?: string[];
-  showDate?: boolean;
-  dateField?: "added" | "released" | "updated";
   eagerImage?: boolean;
   overlayMeta?: boolean;
 }
 
-export function GameCard({ game, badges = [], showDate = false, dateField = "added", eagerImage = false, overlayMeta = false }: GameCardProps) {
+export function GameCard({ game, badges = [], eagerImage = false, overlayMeta = false }: GameCardProps) {
   const playMode = getGamePlayMode({
     iframe_url: game.iframe_url || null,
     external_url: game.external_url || null,
@@ -28,8 +26,6 @@ export function GameCard({ game, badges = [], showDate = false, dateField = "add
   const statusBadge = getDiscoveryStatusBadge(game);
   const visibleBadge = badges[0] || statusBadge;
   const primaryCategory = game.categories?.[0];
-  const rawDate = dateField === "released" ? game.release_date : dateField === "updated" ? game.last_updated_at : game.added_at || game.created_at;
-  const dateValue = rawDate ? new Date(rawDate) : null;
 
   const genre = primaryCategory?.name || "Browser game";
   const modeLabel = playMode === "embedded" ? "Play here" : playMode === "external" ? "External" : "Details only";
@@ -66,11 +62,6 @@ export function GameCard({ game, badges = [], showDate = false, dateField = "add
         <div className="game-card-copy">
           <h3 className="game-card-title line-clamp-2">{game.title}</h3>
           {!overlayMeta && meta}
-          {(showDate && dateValue && !Number.isNaN(dateValue.getTime())) && (
-            <div className="game-card-details">
-              {showDate && dateValue && !Number.isNaN(dateValue.getTime()) && <time dateTime={rawDate || undefined}>{dateField === "released" ? "Released" : dateField === "updated" ? "Updated" : "Added"} {dateValue.toLocaleDateString("en", { month: "short", day: "numeric", timeZone: "UTC" })}</time>}
-            </div>
-          )}
         </div>
       </Link>
     </article>

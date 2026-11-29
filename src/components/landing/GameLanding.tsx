@@ -7,14 +7,15 @@ import { LANDING_PAGE_SIZE, SITE_URL } from "@/lib/constants";
 import type { LandingFeed } from "@/lib/landing-feeds";
 
 /**
- * Shared shell for the three indexable discovery landing pages. The page
- * files own their copy and metadata; this component owns the compact hero
- * (one lead line plus a New/Popular/Trending switcher), the grid, the
- * crawlable pagination and the "about this list" block below the grid.
+ * Shared shell for the indexable discovery landing pages. The page
+ * files own their metadata and the "about this list" copy; this component
+ * owns the compact hero (title plus a New/Popular/Trending switcher), the
+ * grid, the crawlable pagination and the "about this list" block below the
+ * grid.
  *
  * The first screen belongs to the games: the long-form intro SEO needs lives
  * below the grid (still server-rendered on page 1) instead of pushing the
- * grid under the fold. Page 2+ render only a short lead line — lean
+ * grid under the fold. Page 2+ render only the H1 with a page marker — lean
  * duplicates of page 1, per the pagination noindex convention.
  */
 
@@ -35,19 +36,14 @@ export interface LandingAbout {
 export interface GameLandingProps {
   /** Single path segment, e.g. "new-games". */
   basePath: string;
-  eyebrow: string;
   h1: string;
-  /** Page-1 lead line (~25 words) rendered under the H1. */
-  lead: ReactNode;
   /** Page-1 long-form copy, rendered below the grid. */
   about: LandingAbout;
-  /** Short lead line for pages 2+. */
-  pageLead?: ReactNode;
   feed: LandingFeed;
   page: number;
 }
 
-export function GameLanding({ basePath, eyebrow, h1, lead, about, pageLead = lead, feed, page }: GameLandingProps) {
+export function GameLanding({ basePath, h1, about, feed, page }: GameLandingProps) {
   const { games, total } = feed;
   const totalPages = Math.max(1, Math.ceil(total / LANDING_PAGE_SIZE));
   const pageHref = (value: number) => (value === 1 ? `/${basePath}` : `/${basePath}?page=${value}`);
@@ -68,7 +64,6 @@ export function GameLanding({ basePath, eyebrow, h1, lead, about, pageLead = lea
       <header className="mb-5 md:mb-6">
         <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
           <div className="min-w-0">
-            <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">{eyebrow}</p>
             <h1 className="text-2xl font-black tracking-tight sm:text-3xl">{h1}{!isFirstPage && <span className="text-muted-foreground"> — page {page}</span>}</h1>
           </div>
           <nav aria-label="Discovery rankings" className="flex shrink-0 items-center gap-1 rounded-xl border bg-card p-1">
@@ -81,14 +76,13 @@ export function GameLanding({ basePath, eyebrow, h1, lead, about, pageLead = lea
             ))}
           </nav>
         </div>
-        <p className="mt-2.5 max-w-2xl text-sm leading-6 text-muted-foreground">{isFirstPage ? lead : pageLead}</p>
       </header>
 
       {games.length > 0 ? (
         <section aria-label={h1}>
           <div className="category-game-grid grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 md:gap-4">
             {games.map((game, index) => (
-              <GameCard key={game.id} game={game} eagerImage={index < 6} overlayMeta showDate={basePath === "new-games" || basePath === "recently-released"} dateField={basePath === "recently-released" ? "released" : "added"} />
+              <GameCard key={game.id} game={game} eagerImage={index < 6} overlayMeta />
             ))}
           </div>
 

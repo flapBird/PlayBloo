@@ -47,9 +47,7 @@ export default async function NewGamesPage({ searchParams }: Props) {
   return (
     <GameLanding
       basePath="new-games"
-      eyebrow="Fresh off the import queue"
       h1="New Browser Games"
-      lead="Browse games by the date they were added to PlayBloo, newest first."
       about={about}
       feed={feed}
       page={page}

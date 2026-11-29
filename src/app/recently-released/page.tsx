@@ -31,8 +31,6 @@ export default async function RecentlyReleasedPage({ searchParams }: Props) {
   const totalPages = Math.ceil(feed.total / LANDING_PAGE_SIZE);
   if (page > 1 && page > totalPages) notFound();
 
-  const lead = <>Games that <strong>actually launched</strong>, ordered by their release date with the newest first — a launch-date view of the catalogue rather than an import-date one.</>;
-
   const about = {
     heading: "How the recently-released ranking works",
     paragraphs: [
@@ -49,11 +47,8 @@ export default async function RecentlyReleasedPage({ searchParams }: Props) {
   return (
     <GameLanding
       basePath="recently-released"
-      eyebrow="Ranked by real launch date"
       h1="Newly Released Browser Games"
-      lead={lead}
       about={about}
-      pageLead={<>Page {page} of the recently-released ranking, ordered by each game&apos;s actual launch date. The full introduction and the newest launches are on <strong>page 1</strong>.</>}
       feed={feed}
       page={page}
     />

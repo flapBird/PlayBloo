@@ -34,8 +34,6 @@ export default async function TrendingPage({ searchParams }: Props) {
   const totalPages = Math.ceil(feed.total / LANDING_PAGE_SIZE);
   if (page > 1 && page > totalPages) notFound();
 
-  const lead = <>What visitors are launching this week: plays and views blended with a recency decay, so <strong>the last few days outweigh last month</strong>.</>;
-
   const about = {
     heading: "How the trending chart works",
     paragraphs: [
@@ -55,11 +53,8 @@ export default async function TrendingPage({ searchParams }: Props) {
   return (
     <GameLanding
       basePath="trending"
-      eyebrow="Recency-weighted, re-sorted continuously"
       h1="Trending Browser Games"
-      lead={lead}
       about={about}
-      pageLead={<>Page {page} of the trending chart, ordered by recency-weighted play and view activity. The full introduction and the top movers are on <strong>page 1</strong>.</>}
       feed={feed}
       page={page}
     />
