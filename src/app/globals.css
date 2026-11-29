@@ -958,8 +958,9 @@ body.game-fullscreen .site-main {
   /* Right padding mirrors the 1280px canvas every other page centres on, so
      the header actions sit on the same line across navigation instead of
      jumping between the home canvas edge and the centred canvas edge. */
+  /* The header always reserves the corner toggle's 4rem square (open or closed),
+     so the collapsed rail's only reopen affordance never ends up under the logo. */
   .site-header-home .site-header-content { padding-inline: 4rem max(1rem, calc((100% - 1280px) / 2)); }
-  html[data-sidebar="closed"] .site-header-home .site-header-content { padding-inline-start: 0; }
   .site-header-home .site-header-content > .container { max-width: none; margin-inline: 0; padding-inline: 1rem 1rem; }
   /* Reserve the icon rail's width. The home container supplies the 1rem gutter. */
   .site-main:has(> .home-page) { padding-inline: 4rem 0; }

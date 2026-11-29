@@ -35,8 +35,9 @@ export function Header({ categories = [], guides = [] }: { categories?: SidebarC
   return (
     <header className={`site-header sticky top-0 z-50 w-full ${pathname === "/" ? "site-header-home" : ""}`}>
       <div className="site-header-content flex w-full">
-        {/* Pinned to the window edge so it stays directly above the rail */}
-        <div className="absolute left-0 top-0 hidden h-16 w-16 items-center justify-center lg:flex">
+        {/* Pinned to the window edge so it stays directly above the rail.
+            z-10 keeps it clickable even if content ever slides into the corner. */}
+        <div className="absolute left-0 top-0 z-10 hidden h-16 w-16 items-center justify-center lg:flex">
           <button
             type="button"
             onClick={toggleSidebar}
