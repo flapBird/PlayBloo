@@ -1,72 +1,81 @@
 # Guides content
 
-Guides are independent of Supabase `games`, `game_levels`, play counters and iframes.
-The first release uses typed local content, rendered as static HTML. Edits require a
-new deployment; there is no admin editor for Guides yet.
+Since 2026-11-28 guides live in Supabase (`guide_topics` / `guide_articles`,
+migration 00014) and are edited in the admin panel at `/admin/guides` — new
+topics and articles publish without a deployment. The pages render on demand
+(ISR, 21600s fallback TTL) and every admin write revalidates the affected
+routes, the search index and `/sitemap.xml` immediately. The `*.ts` content
+files below were the pre-admin source of truth: they are retired (kept in git
+history) and `scripts/migrate-guides-to-db.mjs` imported them verbatim,
+including the SEO dates.
 
-## Add a game topic
+## Adding or editing a topic / article
 
-1. Add a `GuideTopic` content file alongside `ocarina-of-time-remake.ts`.
-2. Register it in the `topics` array in `index.ts`.
-3. Give it a unique, stable lowercase kebab-case slug and add its own platform,
-   release information, cover, official trailer and sources. Platforms describe
-   hardware/OS; Steam and other stores belong in source links.
-4. Add articles with slugs unique within that topic. Section IDs must be unique
-   within each article, and `sourceIds` must resolve to the topic's source list.
-5. Set related article slugs and verify that they resolve to published articles.
+1. Open `/admin/guides` → **New guide** (or pick an existing topic to edit).
+2. Topic fields: unique kebab-case `slug`, `name`, `officialName`, SEO title
+   (≤49 chars — the rendered `<title>` appends " | PlayBloo" and must stay ≤60),
+   meta description (≤160), status, kind, release facts, publisher, platforms,
+   cover, optional trailer and sources. `quickAnswers` and `sources` are JSON
+   blocks; the server validates every payload and answers with precise errors.
+3. Articles live under their topic's page: **New article** sets slug (unique
+   per topic), title, shortTitle, category, status, dates, optional own cover
+   and related slugs. Sections are edited as structured cards (paragraphs,
+   bullets, tables, images, links, interactive flags) with a per-section raw
+   JSON escape hatch. Section IDs must be unique within each article and
+   `sourceIds` must resolve to the topic's source list.
+4. Publishing states (unchanged semantics): topic `draft` = no public pages;
+   article `draft` = no route; article `preview` = reachable, `noindex`,
+   excluded from listings and sitemap; `published` = everything on. Do not
+   publish empty placeholder pages to reserve search positions.
+5. SEO dates are editorial: keep `publishedAt` stable, bump `updatedAt` only
+   for meaningful content changes, `verifiedAt` records source checking. The
+   sitemap `<lastmod>` derives from them and must never drift mechanically.
 
-Give each new article a subject-specific `cover` using inspected official artwork
-or screenshots, with its own alt text, source URL, credit and intrinsic dimensions.
-Use distinct images for sibling articles and the topic hub. Article covers are
-shared by the article header, every article card, Open Graph/Twitter and Article
-JSON-LD. Existing articles without a `cover` fall back to the topic cover.
-`fit` and `position` control cropping consistently across article surfaces.
+## Images: R2 CDN only
 
-Search suggestions show an 88x64 cover thumbnail from
-`public/images/guides/thumbs/`. Run `npm run guide:thumbs` after adding or
-replacing a cover; it only regenerates thumbs older than their source. A guide
-without a thumb falls back to a book icon.
+Guide images are served from `https://cdn.playbloo.net/guides/...` (R2 bucket
+`cdn-assets`, `guides/` prefix, mirrored from the retired
+`public/images/guides/` folder by `scripts/migrate-guides-images-to-r2.mjs`).
+The DB stores CDN URLs for all migrated content (`scripts/
+migrate-guides-image-urls-to-cdn.mjs` flipped the 97 legacy paths).
 
-The templates generate `/guides`, `/guides/[slug]` and
-`/guides/[slug]/[articleSlug]`. Existing site conventions normalize trailing slashes
-to the non-trailing-slash canonical. Unknown topics/articles return 404.
+For new artwork:
 
-## Publishing states
+1. Pre-compress to WebP at the established 1600px-wide cover spec (no image
+   optimizer runs on this site).
+2. Upload to the bucket: `node scripts/migrate-guides-images-to-r2.mjs` after
+   dropping the file into `public/images/guides/`, or upload directly with
+   Wrangler to `cdn-assets/guides/<name>.webp`.
+3. Paste the `https://cdn.playbloo.net/guides/<name>.webp` URL as the cover
+   src in the admin panel. Do not reference `/images/guides/...` in new
+   content — it still renders (render-time rewrite) only while the local file
+   is mirrored, and local paths are deprecated.
+4. Regenerate search thumbnails with `npm run guide:thumbs` (reads covers from
+   the DB, resizes to 88x64 and uploads to `guides/thumbs/`). Covers without a
+   thumb fall back to an icon in search suggestions.
+5. Article covers are shared by the article header, every card surface, OG /
+   Twitter and Article JSON-LD; missing article covers fall back to the topic
+   cover. A missing R2 object has no onError fallback — broken URL means a
+   broken image, so spot-check with a cache-buster query.
 
-- Topic `draft`: no public hub, articles, listing or sitemap entry.
-- Article `draft`: no public route or listing.
-- Article `preview`: accessible URL, `noindex, follow`, excluded from the article
-  list, related links and sitemap. The current walkthrough is deliberately a
-  preview, with a clearly labeled coverage-status link on the hub.
-- Article `published`: accessible and indexable, included in navigation and sitemap.
+## Facts, schema and verification
 
-Do not publish empty dungeon pages to reserve search positions. Keep plans in
-drafts until they answer a real question. Old N64/3DS routes must not be presented
-as verified Switch 2 instructions. Change the walkthrough to `published` only
-after replacing the preparation text with substantive, verified content.
+Maintain shared release date/platform facts on the topic (`releaseFacts: true`
+sections display them). Metadata and JSON-LD use the same data as the visible
+page; guides use Article schema with a VideoGame subject and no price Offer.
+Sitemap excludes drafts and previews.
 
-## Updating facts
+`node scripts/verify-guides.mjs <local-url> [previous-sitemap.xml]` derives its
+route list from the guides tables (admin-published content is covered
+automatically) and pins editorial facts per topic — when you change facts in
+the admin panel, re-check the corresponding assertions in that script.
 
-Maintain shared release date/platform facts on the topic. Use `releaseFacts: true`
-for sections that display them. Keep `publishedAt` stable. Change `updatedAt` only
-when content meaningfully changes; `verifiedAt` records source checking separately.
-When a topic-level fact changes, update dates on affected articles as well.
-Review `releaseStatus` at launch; it is displayed as status at the last check.
+## Historical editorial records
 
-Metadata and JSON-LD use the same data as the visible page. Sitemap excludes drafts
-and previews and uses actual modification dates. Guides use Article schema with
-a VideoGame subject, without the existing game module's free-price Offer.
-
-## Artwork and editorial sources
-
-The Ocarina cover in `public/images/guides/ocarina-of-time-remake.webp` is Nintendo
-promotional artwork linked from the official US product page. Its source asset is:
-
-https://assets.nintendo.com/image/upload/c_limit,w_1600/q_auto/f_webp/Marketing2/3OKTBMay01784158342jwugZ3wp08zzZXCWrPOIiyNS7pQz0fYoQD300Z0LrEbNS/intro/intro-keyart-large-up
-
-Artwork attribution and source URLs are retained in the content data. Text is original editorial
-coverage; GameWith and other competitors informed navigation planning only.
-The trailer loads YouTube's privacy-enhanced embed after the user clicks play.
+The batch records below document the pre-admin era (2026-09 → 2026-11): how
+each migrated topic was sourced, which artwork was inspected and what was
+verified. They remain the provenance trail for the content now stored in the
+database.
 
 ## SPLOOB (October 2, 2026)
 
