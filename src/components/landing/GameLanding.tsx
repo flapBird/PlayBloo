@@ -88,7 +88,7 @@ export function GameLanding({ basePath, eyebrow, h1, lead, about, pageLead = lea
         <section aria-label={h1}>
           <div className="category-game-grid grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 md:gap-4">
             {games.map((game, index) => (
-              <GameCard key={game.id} game={game} eagerImage={index < 6} showDate={basePath === "new-games" || basePath === "recently-released"} dateField={basePath === "recently-released" ? "released" : "added"} />
+              <GameCard key={game.id} game={game} eagerImage={index < 6} overlayMeta showDate={basePath === "new-games" || basePath === "recently-released"} dateField={basePath === "recently-released" ? "released" : "added"} />
             ))}
           </div>
 

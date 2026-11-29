@@ -8,13 +8,11 @@ export const metadata: Metadata = {
 
 export default function FavoritesPage() {
   return (
-    <div className="container mx-auto space-y-8 px-4 py-10 md:py-14">
-      <div>
-        <p className="mb-2 text-[11px] font-extrabold uppercase tracking-[0.18em] text-primary">Your library</p>
-        <h1 className="text-3xl font-black tracking-tight md:text-4xl">Your Favorites</h1>
-        <p className="mt-3 text-muted-foreground">Saved in this browser. No account required.</p>
+    <div className="container mx-auto px-4 pt-6 pb-10 md:pt-7 md:pb-12">
+      <h1 className="text-3xl font-black tracking-tight md:text-4xl">Your Favorites</h1>
+      <div className="mt-7">
+        <SavedGamesGrid kind="favorites" />
       </div>
-      <SavedGamesGrid kind="favorites" />
     </div>
   );
 }

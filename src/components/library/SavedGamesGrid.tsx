@@ -72,11 +72,11 @@ export function SavedGamesGrid({ kind }: { kind: "favorites" | "recent" }) {
       {games.map((game) => {
         const record = recent.find((item) => item.gameId === game.id);
         if (kind === "recent") {
-          // Minimal resume card (CrazyGames-style): cover + name, the remove
-          // affordance tucked into the cover corner on hover/focus.
+          // Minimal resume card (CrazyGames-style): landscape cover + name,
+          // remove affordance pinned to the cover corner.
           return <div key={game.id} className="group relative min-w-0">
             <Link href={`/game/${game.slug}`} prefetch={false} className="block">
-              <span className="relative block aspect-[3/4] overflow-hidden rounded-xl bg-muted">
+              <span className="relative block aspect-[16/10] overflow-hidden rounded-xl bg-muted">
                 <GameCover src={game.thumbnail_url || ""} sizes="(max-width: 640px) 30vw, 200px" className="h-full" />
               </span>
               <span className="mt-2 block truncate text-sm font-bold text-foreground">{game.title}</span>
@@ -85,15 +85,19 @@ export function SavedGamesGrid({ kind }: { kind: "favorites" | "recent" }) {
               type="button"
               aria-label={`Remove ${game.title} from recently played`}
               onClick={() => { if (removePlayRecord(game.id)) setRemoved(record || null); else setError("This browser could not save the change. Please try again."); }}
-              className="absolute right-2 top-2 grid h-8 w-8 cursor-pointer place-items-center rounded-lg border border-border/70 bg-slate-950/80 text-slate-300 opacity-0 transition-opacity hover:text-foreground focus-visible:opacity-100 group-focus-within:opacity-100 group-hover:opacity-100 motion-reduce:transition-none"
+              className="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-lg border border-border/70 bg-slate-950/80 text-slate-300 transition-colors hover:text-foreground focus-visible:opacity-100 motion-reduce:transition-none"
             >
               <Trash2 className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>;
         }
-        return <div key={game.id} className="min-w-0 space-y-2">
-          <GameCard game={game} />
-          <FavoriteButton gameId={game.id} gameTitle={game.title} />
+        // Favorites render in the homepage card style: genre and play mode
+        // overlaid on the cover, the unfavorite toggle pinned top-right.
+        return <div key={game.id} className="group relative min-w-0">
+          <GameCard game={game} overlayMeta />
+          <span className="absolute right-2 top-2 z-10">
+            <FavoriteButton gameId={game.id} gameTitle={game.title} compact />
+          </span>
         </div>;
       })}
     </div></>}
