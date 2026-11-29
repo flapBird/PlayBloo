@@ -206,9 +206,10 @@ html[data-sidebar="closed"] .category-rail {
   width: 100%;
   align-items: center;
   gap: 0.55rem;
-  border: 1px solid var(--border);
+  border: 1px solid transparent;
   border-radius: 9999px;
-  background: var(--card);
+  /* Filled grey pill (dark mode): reads as a control against the near-black header. */
+  background: color-mix(in srgb, var(--foreground) 12%, transparent);
   padding-inline: 1rem 0.55rem;
   transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
 }
@@ -217,7 +218,7 @@ html[data-sidebar="closed"] .category-rail {
 }
 .header-search-form:focus-within {
   border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
-  background: var(--popover);
+  background: color-mix(in srgb, var(--foreground) 16%, transparent);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 16%, transparent);
 }
 .header-search-input {
@@ -231,7 +232,8 @@ html[data-sidebar="closed"] .category-rail {
   outline: none;
 }
 .header-search-input::placeholder {
-  color: var(--muted-foreground);
+  color: color-mix(in srgb, var(--foreground) 72%, var(--muted-foreground));
+  font-weight: 500;
 }
 .header-search-input::-webkit-search-cancel-button,
 .header-search-input::-webkit-search-decoration {
@@ -877,7 +879,7 @@ body.game-fullscreen .site-main {
 .game-card-status { position: absolute; top: .5rem; left: .5rem; border: 1px solid #ffffff25; border-radius: .35rem; padding: .2rem .45rem; background: #12151ceb; color: #E4E1FF; font-size: .625rem; font-weight: 650; line-height: 1.3; backdrop-filter: blur(8px); }
 .game-card-status.is-trending { color: #FCD34D; }
 :root:not(.dark) .site-header { background: #ffffffed; box-shadow: none; }
-:root:not(.dark) .header-search-form { background: #F7F8FA; }
+:root:not(.dark) .header-search-form { background: #F7F8FA; border-color: var(--border); }
 :root:not(.dark) .header-search-form:focus-within { background: var(--card); }
 :root:not(.dark) .header-actions { background: #F7F8FA; }
 :root:not(.dark) .header-nav-link { color: color-mix(in srgb, var(--foreground) 86%, var(--muted-foreground)); }

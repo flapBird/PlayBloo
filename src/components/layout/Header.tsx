@@ -71,7 +71,7 @@ export function Header({ categories = [], guides = [] }: { categories?: SidebarC
 
             {/* Desktop search, centred in the space between brand and actions */}
             <div className="hidden min-w-0 flex-1 justify-center md:flex">
-              <div className="w-full max-w-[34rem]">
+              <div className="w-full max-w-[28rem]">
                 <HeaderSearch categories={categories} guides={guides} />
               </div>
             </div>
