@@ -41,7 +41,7 @@ export function ContinuePlayingRow({ limit = 8 }: { limit?: number }) {
   if (!plays.length) return null;
 
   return (
-    <section className="home-row mb-5" aria-label="Continue playing">
+    <section className="home-row mb-1" aria-label="Continue playing">
       <div className="home-row-head">
         <Link href="/recently-played" prefetch={false} className="home-row-title-link">
           <h2 className="home-row-title">

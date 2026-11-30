@@ -125,13 +125,11 @@
 }
 
 .category-rail-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: transparent transparent;
+  scrollbar-width: none;
 }
 
-.category-rail:hover .category-rail-scroll,
-.category-rail:focus-within .category-rail-scroll {
-  scrollbar-color: var(--border) transparent;
+.category-rail-scroll::-webkit-scrollbar {
+  display: none;
 }
 
 /* The rail shares one canvas with the header and page content (anchored to the

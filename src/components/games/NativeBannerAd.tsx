@@ -36,12 +36,12 @@ export function NativeBannerAd() {
 
   return (
     <div className="overflow-hidden rounded-xl border" aria-label="Advertisement">
-      <p className="border-b bg-muted/30 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
-        Advertisement
-      </p>
       <div className="p-3">
         <div id={CONTAINER_ID} />
       </div>
+      <p className="border-t bg-muted/30 px-3 py-1.5 text-center text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
+        Advertisement
+      </p>
     </div>
   );
 }

@@ -14,7 +14,7 @@ import {
 import { recordMetric, startTimer } from "@/lib/metrics";
 import { logGameNotFound } from "@/lib/search-logs";
 import { resolvePastedGameSlug } from "@/lib/slug-rescue";
-import { RelatedListItem } from "@/components/games/RelatedListItem";
+import { RelatedGameCard } from "@/components/games/RelatedGameCard";
 import { Badge } from "@/components/ui/badge";
 import { GameJsonLd, BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { SITE_NAME, SITE_URL } from "@/lib/constants";
@@ -22,8 +22,6 @@ import { Play, Eye, Calendar, Grid3X3, ArrowRight, ExternalLink, ShieldAlert, Sh
 import { GameIframe } from "@/components/games/GameIframe";
 import type { Category, Game, GameUpdate, Series, Tag } from "@/lib/types";
 import { LevelSearch } from "@/components/levels/LevelSearch";
-import { FavoriteButton } from "@/components/games/FavoriteButton";
-import { ShareButton } from "@/components/games/ShareButton";
 import { cdnCoverUrl, getExternalGameUrl, getGamePlayMode } from "@/lib/game-utils";
 import { GameInfo } from "@/components/games/GameInfo";
 import { NativeBannerAd } from "@/components/games/NativeBannerAd";
@@ -180,14 +178,14 @@ export default async function GamePage({ params }: Props) {
   recordMetric("game_render_ms", elapsed(), slug);
   const neighbors = getNeighbors(game, recommendationPool);
   const seriesList = getVisibleSeries(rawSeriesList, recommendationPool);
-  const relatedGames = getRelatedGames(game, categories.map((category) => category.id), tags.map((tag) => tag.id), seriesList.map((series) => series.id), recommendationPool);
+  const relatedGames = getRelatedGames(game, categories.map((category) => category.id), tags.map((tag) => tag.id), seriesList.map((series) => series.id), recommendationPool, 12);
   const playMode = getGamePlayMode(game);
   const externalGameUrl = getExternalGameUrl(game);
   // Audience-adjacent guide reads for this game (curated in priority-pages);
   // only the games that earn Search Console exposure get the block.
   const guideLinks = GAME_GUIDE_LINKS[game.slug];
   return (
-    <div className="container mx-auto px-4 py-8 space-y-8">
+    <div className="container mx-auto grid grid-cols-1 items-start gap-8 px-4 py-6 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_360px]">
       <GameViewTracker gameId={game.id} />
       <BreadcrumbJsonLd
         items={[
@@ -204,36 +202,34 @@ export default async function GamePage({ params }: Props) {
       />
 
       {/* Game Header */}
-      <div className="max-w-5xl mx-auto space-y-6">
-        {/* Game Info */}
-        <div className="space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
-            <h1 className="text-3xl md:text-4xl font-black tracking-tight">{game.title}</h1>
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
-              <FavoriteButton gameId={game.id} gameTitle={game.title} />
-              <ShareButton gameTitle={game.title} slug={game.slug} />
+      <div className="min-w-0 space-y-3 px-2 sm:px-8 lg:col-start-1 lg:row-start-1">
+        <div className="space-y-3">
+          <GameIframe
+            key={game.id}
+            src={game.iframe_url}
+            title={game.title}
+            gameId={game.id}
+            slug={game.slug}
+            thumbnailUrl={cdnCoverUrl(game.thumbnail_url) || game.thumbnail_url}
+            externalUrl={externalGameUrl}
+          >
+            <h1 className="min-w-0 text-xl font-black tracking-tight md:text-2xl">{game.title}</h1>
+          </GameIframe>
+          {hasLevels && (
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="w-full sm:w-64">
+                <LevelSearch gameId={game.id} gameSlug={game.slug} />
+              </div>
+              <Link
+                href={`/game/${game.slug}/level`}
+                className="shrink-0 inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-lg border bg-card text-foreground hover:bg-muted transition-all active:scale-95"
+              >
+                <Grid3X3 className="h-3.5 w-3.5" />
+                Walkthroughs
+                <ArrowRight className="h-3 w-3" />
+              </Link>
             </div>
-          </div>
-
-          {/* Game launch */}
-          <GameIframe src={game.iframe_url} title={game.title} gameId={game.id} slug={game.slug} thumbnailUrl={cdnCoverUrl(game.thumbnail_url) || game.thumbnail_url} externalUrl={externalGameUrl} />
-          <div className="flex flex-wrap items-center gap-3">
-              {hasLevels && (
-              <>
-                <div className="w-full sm:w-64">
-                  <LevelSearch gameId={game.id} gameSlug={game.slug} />
-                </div>
-                <Link
-                  href={`/game/${game.slug}/level`}
-                  className="shrink-0 inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-lg border bg-card text-foreground hover:bg-muted transition-all active:scale-95"
-                >
-                  <Grid3X3 className="h-3.5 w-3.5" />
-                  Walkthroughs
-                  <ArrowRight className="h-3 w-3" />
-                </Link>
-              </>
-              )}
-          </div>
+          )}
 
           <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
             {/* Zero counters read as "nobody plays this" — surface them only once there is something to show. */}
@@ -280,12 +276,41 @@ export default async function GamePage({ params }: Props) {
               ))}
             </div>
           )}
+          <GameInfo game={game} playMode={playMode} />
+          {guideLinks && (
+            <section className="rounded-xl border p-4">
+              <h3 className="mb-3 flex items-center gap-2 font-semibold"><BookOpen className="h-4 w-4 text-primary" />From the PlayBloo guides</h3>
+              <ul className="space-y-2 text-sm">
+                {guideLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="inline-flex items-center gap-1.5 font-semibold text-primary hover:underline">
+                      {link.label}<ArrowRight className="h-3 w-3" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </div>
+      </div>
 
+      <aside className="min-w-0 space-y-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <NativeBannerAd />
+          {relatedGames.length > 0 && (
+            <section>
+              <h3 className="mb-3 text-lg font-bold tracking-tight">Play next</h3>
+              <div className="grid grid-cols-2 gap-3">
+                {[...relatedGames]
+                  .sort((a, b) => Number(Boolean(b.iframe_url?.trim())) - Number(Boolean(a.iframe_url?.trim())))
+                  .map((relatedGame) => (
+                    <RelatedGameCard key={relatedGame.id} game={relatedGame} />
+                  ))}
+              </div>
+            </section>
+          )}
+        </aside>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Main Content */}
-        <div className="lg:col-span-2 space-y-8">
+        <div className="min-w-0 space-y-8 px-2 sm:px-8 lg:col-start-1 lg:row-start-2">
           {/* Editorial voice: the one block that is ours, not the source page's. */}
           {game.editorial_take?.trim() && (
             <section className="rounded-xl border border-primary/25 bg-primary/5 p-4">
@@ -347,42 +372,11 @@ export default async function GamePage({ params }: Props) {
             </section>
           )}
           <GameUpdates updates={updates} />
-        </div>
-
-        {/* Sidebar */}
-        <aside className="space-y-6">
-          <GameInfo game={game} playMode={playMode} />
-          {guideLinks && (
-            <section className="rounded-xl border p-4">
-              <h3 className="mb-3 flex items-center gap-2 font-semibold"><BookOpen className="h-4 w-4 text-primary" />From the PlayBloo guides</h3>
-              <ul className="space-y-2 text-sm">
-                {guideLinks.map((link) => (
-                  <li key={link.href}>
-                    <Link href={link.href} className="inline-flex items-center gap-1.5 font-semibold text-primary hover:underline">
-                      {link.label}<ArrowRight className="h-3 w-3" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-          <NativeBannerAd />
-          {relatedGames.length > 0 && (
-            <section>
-              <h3 className="mb-3 text-lg font-bold tracking-tight">More like this</h3>
-              <div className="space-y-2.5">
-                {relatedGames.map((relatedGame) => (
-                  <RelatedListItem key={relatedGame.id} game={relatedGame} />
-                ))}
-              </div>
-            </section>
-          )}
-        </aside>
       </div>
 
       {/* Sequential browsing lives at the end of the page, like article pagination. */}
       {(neighbors.previous || neighbors.next) && (
-        <section className="mt-8 border-t pt-8">
+        <section className="border-t pt-8 lg:col-span-2 lg:col-start-1">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="text-lg font-bold tracking-tight">Keep browsing</h2>
             <Link href="/search" className="text-sm font-bold text-muted-foreground hover:text-primary">Browse all games <span aria-hidden="true">→</span></Link>
@@ -392,8 +386,6 @@ export default async function GamePage({ params }: Props) {
           </div>
         </section>
       )}
-
-      </div>
     </div>
   );
 }

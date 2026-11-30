@@ -29,7 +29,7 @@ const QUICK_LINKS = [
 ];
 
 const itemClass = (active: boolean) => `relative flex h-11 items-center gap-3 rounded-xl px-3.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary ${active
-  ? "bg-primary/15 text-foreground ring-1 ring-inset ring-primary/30 before:absolute before:left-0 before:top-3 before:h-5 before:w-[3px] before:rounded-full before:bg-primary"
+  ? "bg-primary/15 text-foreground ring-1 ring-inset ring-primary/30"
   : "text-muted-foreground hover:bg-muted hover:text-foreground"}`;
 const activeIconClass = "text-lime-700 dark:text-lime-300";
 
