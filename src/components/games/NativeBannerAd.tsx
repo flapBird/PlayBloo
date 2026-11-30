@@ -2,8 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
-const AD_SCRIPT_SRC = "https://bauval.org/21/ad3a879f7acefad94dcedffe0b2a6b57";
-const CONTAINER_ID = "container-ad3a879f7acefad94dcedffe0b2a6b57";
+const AD_SCRIPT_SRC = "https://bauval.org/21/3e76c02371517ac9ced0e672958c6719";
+const CONTAINER_ID = "container-3e76c02371517ac9ced0e672958c6719";
 
 // Host allow-list for script injection: production plus local dev so the ad
 // can be verified locally (user request, 2026-11-29). Analytics in layout.tsx
