@@ -50,9 +50,12 @@ const pages = [...new Set([
 // so assertions compare like with like.
 const GUIDES_CDN = "https://cdn.playbloo.net";
 const mapGuideImage = (src) => (src?.startsWith("/images/guides/") ? `${GUIDES_CDN}${src.slice("/images".length)}` : src);
+// Articles under a draft topic never render on the /guides listing, their hub
+// (404s) or related cards, so they are excluded from the global cover-card
+// check below; their covers are pinned in the Fortnite Infinite preview block.
 const articleCovers = new Map(
   guideArticleRows
-    .filter((article) => article.cover?.src && article.status !== "draft")
+    .filter((article) => article.cover?.src && article.status !== "draft" && publishedTopicIds.has(article.topic_id))
     .map((article) => [`/guides/${topicSlugById.get(article.topic_id)}/${article.slug}`, mapGuideImage(article.cover.src)]),
 );
 
@@ -821,3 +824,30 @@ for (const group of trendingGroups) {
   for (const slug of group.missing) assert.equal((await get(`${group.hub}/${slug}`)).status, 404, `${group.hub}/${slug}: no invented or unmaintainable route`);
 }
 console.log("PASS Playrooms, Moon Sweepers, Unstable SMP FFA and Break Glass If Bored routes, facts, covers, 404 boundaries and sitemap dates");
+
+// Fortnite Infinite — a fully-built topic held as a DRAFT until its facts
+// are confirmed against an official source (the 2026-12-02 shape came from a
+// gamewave.fr write-up, not an Epic announcement, so nothing is published).
+// A draft topic makes every route 404 and keeps it out of the sitemap while
+// it stays editable in /admin/guides; its placeholder covers live in R2 so the
+// admin preview and the eventual publish need no re-upload. This pins that
+// state: the topic row is draft, all five articles exist, every public route
+// 404s, no sitemap entry, and the six WebP covers load from the CDN.
+const fiHub = "/guides/fortnite-infinite";
+const fiArticles = ["codes", "map", "skins", "weapons", "update"];
+const fiAllPaths = [fiHub, ...fiArticles.map((slug) => `${fiHub}/${slug}`)];
+const fiDraftTopic = guideTopicRows.find((topic) => topic.slug === "fortnite-infinite");
+assert.ok(fiDraftTopic, "Fortnite Infinite topic exists in the guides tables");
+assert.equal(fiDraftTopic.status, "draft", "Fortnite Infinite topic stays a draft until facts are confirmed");
+assert.ok(!pages.includes(fiHub), "Fortnite Infinite hub is not a public guide page while draft");
+for (const path of fiAllPaths) assert.equal((await get(path)).status, 404, `${path}: 404s while the topic is a draft (no placeholder pages)`);
+const fiDbArticles = guideArticleRows.filter((article) => topicSlugById.get(article.topic_id) === "fortnite-infinite");
+assert.equal(fiDbArticles.length, fiArticles.length, "Fortnite Infinite has all five articles staged");
+for (const cover of ["fortnite-infinite.webp", ...fiArticles.map((slug) => `fortnite-infinite-${slug}.webp`)]) {
+  const response = await get(`https://cdn.playbloo.net/guides/${cover}?verify=1`);
+  assert.equal(response.status, 200, `${cover}: cover loads from the CDN`);
+  assert.ok(response.headers.get("content-type")?.includes("image/webp"), `${cover}: precompressed WebP`);
+}
+const fiSitemap = await (await get("/sitemap.xml")).text();
+for (const path of fiAllPaths) assert.ok(!fiSitemap.includes(`${canonicalOrigin}${path}`), `${path}: excluded from sitemap while draft`);
+console.log("PASS Fortnite Infinite draft topic: staged articles, 404 routes, CDN covers, sitemap exclusion");
