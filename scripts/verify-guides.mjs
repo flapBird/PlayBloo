@@ -373,7 +373,7 @@ console.log("PASS visual novel Demo status, official entries, covers and Latest 
 
 const hubSection = listing.split('aria-label="Game guide hubs"')[1]?.split("</section>")[0] ?? "";
 const firstHub = hubSection.match(/href="(\/guides\/[^"?#]+)"/)?.[1];
-assert.equal(firstHub, voxHub, "Guide hubs list leads with the newest published topic");
+assert.equal(firstHub, "/guides/fortnite-infinite", "Guide hubs list leads with the newest published topic (Fortnite Infinite, 2026-12-02)");
 console.log("PASS guide hubs list is newest-first");
 
 const voxFruitNames = ["Divide", "Kilo", "Boom", "Elastic", "Dust", "Blaze", "Shine", "Frozen", "Zen", "Mirror", "Vulcanic", "Eclipse", "Orbit", "Poison"];
@@ -825,29 +825,74 @@ for (const group of trendingGroups) {
 }
 console.log("PASS Playrooms, Moon Sweepers, Unstable SMP FFA and Break Glass If Bored routes, facts, covers, 404 boundaries and sitemap dates");
 
-// Fortnite Infinite — a fully-built topic held as a DRAFT until its facts
-// are confirmed against an official source (the 2026-12-02 shape came from a
-// gamewave.fr write-up, not an Epic announcement, so nothing is published).
-// A draft topic makes every route 404 and keeps it out of the sitemap while
-// it stays editable in /admin/guides; its placeholder covers live in R2 so the
-// admin preview and the eventual publish need no re-upload. This pins that
-// state: the topic row is draft, all five articles exist, every public route
-// 404s, no sitemap entry, and the six WebP covers load from the CDN.
+// Fortnite Infinite — a published six-page topic (hub + codes / map / skins /
+// weapons / update), assembled 2026-12-02 from the official Dec 5 launch-event
+// schedule plus two independent fan-run trackers (fortniteinfinite.net /
+// .org). The launch schedule matches fortnite.com; POIs, skins, Battle Pass
+// tiers and the portal code are fan-reported / leaked and called out inline.
+// These assertions pin the live routes, the launch facts, the per-page covers
+// across headers/cards/share data/schema, and the sitemap inclusion.
 const fiHub = "/guides/fortnite-infinite";
 const fiArticles = ["codes", "map", "skins", "weapons", "update"];
-const fiAllPaths = [fiHub, ...fiArticles.map((slug) => `${fiHub}/${slug}`)];
-const fiDraftTopic = guideTopicRows.find((topic) => topic.slug === "fortnite-infinite");
-assert.ok(fiDraftTopic, "Fortnite Infinite topic exists in the guides tables");
-assert.equal(fiDraftTopic.status, "draft", "Fortnite Infinite topic stays a draft until facts are confirmed");
-assert.ok(!pages.includes(fiHub), "Fortnite Infinite hub is not a public guide page while draft");
-for (const path of fiAllPaths) assert.equal((await get(path)).status, 404, `${path}: 404s while the topic is a draft (no placeholder pages)`);
-const fiDbArticles = guideArticleRows.filter((article) => topicSlugById.get(article.topic_id) === "fortnite-infinite");
-assert.equal(fiDbArticles.length, fiArticles.length, "Fortnite Infinite has all five articles staged");
-for (const cover of ["fortnite-infinite.webp", ...fiArticles.map((slug) => `fortnite-infinite-${slug}.webp`)]) {
-  const response = await get(`https://cdn.playbloo.net/guides/${cover}?verify=1`);
-  assert.equal(response.status, 200, `${cover}: cover loads from the CDN`);
-  assert.ok(response.headers.get("content-type")?.includes("image/webp"), `${cover}: precompressed WebP`);
+const fiPages = [fiHub, ...fiArticles.map((slug) => `${fiHub}/${slug}`)];
+for (const path of fiPages) {
+  const response = await get(path);
+  assert.equal(response.status, 200, `${path}: HTTP status`);
+  const html = await response.text();
+  const titleText = html.match(/<title>(.*?)<\/title>/s)?.[1] ?? "";
+  assert.ok(titleText.includes("PlayBloo"), `${path}: title`);
+  assert.ok(titleText.length <= 60, `${path}: rendered title within 60 chars (${titleText.length})`);
+  const desc = attr(html, "meta", 'name="description"', "content") ?? "";
+  assert.ok(desc.length > 0 && desc.length <= 160, `${path}: meta description within 160 chars (${desc.length})`);
+  assert.ok(attr(html, "link", 'rel="canonical"', "href") === `${canonicalOrigin}${path}`, `${path}: canonical`);
+  assert.equal((html.match(/<h1\b/g) || []).length, 1, `${path}: one H1`);
+  assert.ok(!html.includes("/_next/image"), `${path}: direct precompressed cover`);
+  const ids = [...html.matchAll(/<section[^>]*\bid="([^"]+)"/g)].map((match) => match[1]);
+  assert.equal(new Set(ids).size, ids.length, `${path}: unique section IDs`);
+  for (const [, target] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(target), `${path}: contents target ${target} exists`);
 }
+// Launch facts on the hub, sourced and confidence-marked. Source URLs are
+// stored in the DB for provenance but not rendered publicly, so assert on the
+// visible facts and the inline "fan-reported / unconfirmed" honesty cues.
+const fiHubHtml = await (await get(fiHub)).text();
+assert.ok(fiHubHtml.includes("December 5, 2026"), "Hub states the December 5 launch date");
+assert.ok(fiHubHtml.includes("Out of Time"), "Hub ties the launch to the Out of Time finale event");
+assert.ok(fiHubHtml.includes("fan-reported") || fiHubHtml.includes("unconfirmed"), "Hub flags fan-reported / unconfirmed details");
+for (const mode of ["Fortnite Infinite", "Fortnite OG", "Fortnite Reload"]) assert.ok(fiHubHtml.includes(mode), `Hub covers the ${mode} mode`);
+assert.ok(/<time dateTime="2026-12-05">December 5, 2026<\/time>/.test(fiHubHtml), "Hub release-facts block shows the launch date");
+// Codes page carries the portal code and a verification-status table.
+const fiCodes = await (await get(`${fiHub}/codes`)).text();
+assert.ok(fiCodes.includes("1NC-0M1-NG!"), "Codes page carries the portal teaser code");
+assert.ok(fiCodes.includes("portals.fortnite.com"), "Codes page points to the portal redemption site");
+assert.ok(fiCodes.includes("Verification") || fiCodes.includes("verification"), "Codes page explains verification status");
+// Update page carries the launch-day timeline.
+const fiUpdate = await (await get(`${fiHub}/update`)).text();
+assert.ok(fiUpdate.includes("1:20 PM ET") && fiUpdate.includes("2:00 PM ET"), "Update page carries the early-open and event start times");
+// Every page's cover is its own, precompressed WebP, checked across headers, cards, share metadata and schema.
+const fiCoverByPath = new Map([
+  [fiHub, "/images/guides/fortnite-infinite.webp"],
+  [`${fiHub}/codes`, "/images/guides/fortnite-infinite-codes.webp"],
+  [`${fiHub}/map`, "/images/guides/fortnite-infinite-map.webp"],
+  [`${fiHub}/skins`, "/images/guides/fortnite-infinite-skins.webp"],
+  [`${fiHub}/weapons`, "/images/guides/fortnite-infinite-weapons.webp"],
+  [`${fiHub}/update`, "/images/guides/fortnite-infinite-update.webp"],
+]);
+for (const [path, cover] of fiCoverByPath) {
+  const html = await (await get(path)).text();
+  const expectedImage = mapGuideImage(cover);
+  assert.equal(attr(html, "meta", 'property="og:image"', "content"), expectedImage, `${path}: article-specific OG image`);
+  assert.equal(attr(html, "meta", 'name="twitter:image"', "content"), expectedImage, `${path}: article-specific Twitter image`);
+  const articleSchema = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(([, value]) => JSON.parse(value)).find((schema) => schema["@type"] === "Article");
+  assert.equal(articleSchema?.image, expectedImage, `${path}: article-specific schema image`);
+  const coverResponse = await get(cover);
+  assert.equal(coverResponse.status, 200, `${cover}: cover loads`);
+  assert.ok(coverResponse.headers.get("content-type")?.includes("image/webp"), `${cover}: precompressed WebP`);
+}
+// Hub and articles must appear in the sitemap with the 2026-12-02 update date.
 const fiSitemap = await (await get("/sitemap.xml")).text();
-for (const path of fiAllPaths) assert.ok(!fiSitemap.includes(`${canonicalOrigin}${path}`), `${path}: excluded from sitemap while draft`);
-console.log("PASS Fortnite Infinite draft topic: staged articles, 404 routes, CDN covers, sitemap exclusion");
+for (const path of fiPages) {
+  const loc = fiSitemap.match(new RegExp(`<loc>${canonicalOrigin}${path.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</loc>\\s*<lastmod>([^<]+)</lastmod>`));
+  assert.ok(loc, `${path}: in sitemap`);
+  assert.ok(loc[1].startsWith("2026-12-02"), `${path}: sitemap lastmod is the PlayBloo update date`);
+}
+console.log("PASS Fortnite Infinite routes, launch facts, fan-report cues, covers and sitemap dates");

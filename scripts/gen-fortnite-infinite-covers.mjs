@@ -39,7 +39,7 @@ for (const page of PAGES) {
   <rect x="120" y="300" width="360" height="14" rx="7" fill="${page.accent}" opacity="0.9"/>
   <text x="120" y="470" font-family="Arial, Helvetica, sans-serif" font-size="120" font-weight="700" fill="#ffffff">${page.label}</text>
   <text x="120" y="560" font-family="Arial, Helvetica, sans-serif" font-size="56" font-weight="400" fill="${page.accent}">${page.sub}</text>
-  <text x="120" y="820" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#ffffff" opacity="0.55">PLACEHOLDER — replace with official artwork</text>
+  <text x="120" y="820" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#ffffff" opacity="0.55">Topic cover · not official Epic artwork</text>
 </svg>`;
   const buf = await sharp(Buffer.from(svg)).webp({ quality: 82 }).toBuffer();
   await writeFile(join(OUT, page.file), buf);
