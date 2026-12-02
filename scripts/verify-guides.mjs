@@ -870,12 +870,12 @@ const fiUpdate = await (await get(`${fiHub}/update`)).text();
 assert.ok(fiUpdate.includes("1:20 PM ET") && fiUpdate.includes("2:00 PM ET"), "Update page carries the early-open and event start times");
 // Every page's cover is its own, precompressed WebP, checked across headers, cards, share metadata and schema.
 const fiCoverByPath = new Map([
-  [fiHub, "/images/guides/fortnite-infinite.webp"],
-  [`${fiHub}/codes`, "/images/guides/fortnite-infinite-codes.webp"],
-  [`${fiHub}/map`, "/images/guides/fortnite-infinite-map.webp"],
-  [`${fiHub}/skins`, "/images/guides/fortnite-infinite-skins.webp"],
-  [`${fiHub}/weapons`, "/images/guides/fortnite-infinite-weapons.webp"],
-  [`${fiHub}/update`, "/images/guides/fortnite-infinite-update.webp"],
+  [fiHub, "/images/guides/fortnite-infinite-cover.webp"],
+  [`${fiHub}/codes`, "/images/guides/fortnite-infinite-codes-cover.webp"],
+  [`${fiHub}/map`, "/images/guides/fortnite-infinite-map-cover.webp"],
+  [`${fiHub}/skins`, "/images/guides/fortnite-infinite-skins-cover.webp"],
+  [`${fiHub}/weapons`, "/images/guides/fortnite-infinite-weapons-cover.webp"],
+  [`${fiHub}/update`, "/images/guides/fortnite-infinite-update-cover.webp"],
 ]);
 for (const [path, cover] of fiCoverByPath) {
   const html = await (await get(path)).text();

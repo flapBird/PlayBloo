@@ -15,7 +15,7 @@ const updatedAt = "2026-12-02T00:00:00.000Z";
 const cover = (file: string, alt: string) => ({
   src: `/images/guides/${file}`,
   alt,
-  credit: "PlayBloo topic cover — fan-made, not official Epic artwork",
+  credit: "Key art via fortniteinfinite.net (editorial; not PlayBloo original)",
   sourceUrl: "https://fortniteinfinite.net/",
   width: 1600,
   height: 900,
@@ -35,7 +35,7 @@ export const fortniteInfinite: GuideTopic = {
   releaseDate: "2026-12-05",
   releaseStatus: "upcoming",
   publisher: "Epic Games",
-  cover: cover("fortnite-infinite.webp", "Fortnite Infinite topic cover with the infinity era title"),
+  cover: cover("fortnite-infinite-cover.webp", "Fortnite Infinite key art: the Giant Wall between snow-capped peaks and autumn ridges above Barrier Bay"),
   publishedAt: updatedAt,
   updatedAt,
   verifiedAt: "2026-12-02",
@@ -121,7 +121,7 @@ export const fortniteInfinite: GuideTopic = {
       publishedAt: updatedAt,
       updatedAt,
       relatedSlugs: ["map", "weapons", "update"],
-      cover: cover("fortnite-infinite-codes.webp", "Fortnite Infinite daily puzzle codes cover"),
+      cover: cover("fortnite-infinite-codes-cover.webp", "Fortnite Infinite portal anomaly key art"),
       sections: [
         {
           id: "portal-code",
@@ -166,7 +166,7 @@ export const fortniteInfinite: GuideTopic = {
       publishedAt: updatedAt,
       updatedAt,
       relatedSlugs: ["codes", "skins", "weapons"],
-      cover: cover("fortnite-infinite-map.webp", "Fortnite Infinite map and points of interest cover"),
+      cover: cover("fortnite-infinite-map-cover.webp", "Fortnite Infinite map key art of the Giant Wall and Barrier Bay"),
       sections: [
         {
           id: "continent",
@@ -205,7 +205,7 @@ export const fortniteInfinite: GuideTopic = {
       publishedAt: updatedAt,
       updatedAt,
       relatedSlugs: ["map", "weapons", "update"],
-      cover: cover("fortnite-infinite-skins.webp", "Fortnite Infinite skins and Battle Pass cover"),
+      cover: cover("fortnite-infinite-skins-cover.webp", "Fortnite Infinite cosmetics key art at the Winterfest lodge"),
       sections: [
         {
           id: "new-skins",
@@ -241,7 +241,7 @@ export const fortniteInfinite: GuideTopic = {
       publishedAt: updatedAt,
       updatedAt,
       relatedSlugs: ["map", "skins", "update"],
-      cover: cover("fortnite-infinite-weapons.webp", "Fortnite Infinite new weapons cover"),
+      cover: cover("fortnite-infinite-weapons-cover.webp", "Fortnite Infinite action key art"),
       sections: [
         {
           id: "current-status",
@@ -270,7 +270,7 @@ export const fortniteInfinite: GuideTopic = {
       publishedAt: updatedAt,
       updatedAt,
       relatedSlugs: ["codes", "weapons"],
-      cover: cover("fortnite-infinite-update.webp", "Fortnite Infinite update and downtime cover"),
+      cover: cover("fortnite-infinite-update-cover.webp", "Fortnite Infinite download and system requirements art"),
       sections: [
         {
           id: "launch-timeline",
