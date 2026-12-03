@@ -1,6 +1,10 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { resolvePastedGameSlug } from "@/lib/slug-rescue";
+import {
+  CROSS_ORIGIN_ISOLATED_GAME_SLUGS,
+  PARENT_ISOLATION_HEADERS,
+} from "@/lib/cross-origin-isolated-games";
 
 // Games that were removed from the catalogue and will not come back. Their
 // rows are deleted from Supabase, so these URLs would otherwise 404 forever
@@ -69,14 +73,25 @@ export async function proxy(request: NextRequest) {
   } catch {
     // Malformed escapes are themselves paste evidence — keep the raw value.
   }
-  if (CANONICAL_SLUG_RE.test(decoded) && decoded.length <= 80) return;
+  const needsIsolation = CROSS_ORIGIN_ISOLATED_GAME_SLUGS.has(decoded);
+  if (!needsIsolation && CANONICAL_SLUG_RE.test(decoded) && decoded.length <= 80) return;
 
   // Resolver failures must not take the route down: falling through renders
-  // the regular (soft) 404 exactly as before this rescue existed.
+  // the regular (soft) 404 exactly as before this rescue existed. For opted-in
+  // games the fall-through is the happy path — these slugs are canonical and
+  // must never be redirected or 404'd away, since their isolation headers ride
+  // on this exact path.
   const rescued = await resolvePastedGameSlug(rawSlug).catch(() => null);
-  if (rescued) {
+  if (rescued && rescued !== decoded) {
     return NextResponse.redirect(new URL(`/game/${rescued}`, request.url), 308);
   }
+  if (!needsIsolation) return;
+
+  const response = NextResponse.next();
+  for (const [header, value] of Object.entries(PARENT_ISOLATION_HEADERS)) {
+    response.headers.set(header, value);
+  }
+  return response;
 }
 
 export const config = {

@@ -58,6 +58,9 @@ CONTENT_TYPES = {
     ".otf": "font/otf",
     ".fnt": "text/plain; charset=utf-8",
     ".frag": "text/plain; charset=utf-8",
+    # Godot 4 Web 导出主包（this-desert-wont-vacuum-itself 案例，2026-12-03）：
+    # .pck 是引擎数据包，按原始字节直出；漏了会被静默跳过，游戏卡在启动。
+    ".pck": "application/octet-stream",
 }
 SKIP_NAMES = {".gitignore", ".DS_Store"}
 
