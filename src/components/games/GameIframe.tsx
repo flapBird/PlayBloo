@@ -216,12 +216,7 @@ export function GameIframe({ src, title, gameId, slug, thumbnailUrl, externalUrl
               ? "absolute inset-0 h-full w-full"
               : "block h-auto min-h-[500px] w-full md:min-h-[600px]"
           }
-          // `cross-origin-isolated` delegates the permission policy that lets a
-          // threaded-Godot game on cdn.playbloo.net become cross-origin isolated
-          // (SharedArrayBuffer) when both the page and the game document send
-          // COOP/COEP. It is a no-op for every other game, so it is granted
-          // unconditionally rather than tracked per slug.
-          allow="cross-origin-isolated; autoplay; fullscreen; gamepad; microphone; camera; clipboard-read; clipboard-write; web-share; accelerometer; gyroscope; xr-spatial-tracking"
+          allow="autoplay; fullscreen; gamepad; microphone; camera; clipboard-read; clipboard-write; web-share; accelerometer; gyroscope; xr-spatial-tracking"
           allowFullScreen
           title={title}
           onLoad={() => { iframeLoaded.current = true; setIframeLoading(false); }}
