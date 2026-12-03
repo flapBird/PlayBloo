@@ -16,15 +16,10 @@ interface GameIframeProps {
   slug: string;
   thumbnailUrl?: string | null;
   externalUrl?: string | null;
-  // Godot pthread / SharedArrayBuffer builds only boot under cross-origin
-  // isolation. The embedding iframe must delegate that capability via the
-  // `cross-origin-isolated` permission; without it the game's crossOriginIsolated
-  // stays false even when both documents send the COOP/COEP headers.
-  crossOriginIsolated?: boolean;
   children?: ReactNode;
 }
 
-export function GameIframe({ src, title, gameId, slug, thumbnailUrl, externalUrl, crossOriginIsolated = false, children }: GameIframeProps) {
+export function GameIframe({ src, title, gameId, slug, thumbnailUrl, externalUrl, children }: GameIframeProps) {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [iframeLoading, setIframeLoading] = useState(true);
   const [showWakeHint, setShowWakeHint] = useState(false);
@@ -221,7 +216,12 @@ export function GameIframe({ src, title, gameId, slug, thumbnailUrl, externalUrl
               ? "absolute inset-0 h-full w-full"
               : "block h-auto min-h-[500px] w-full md:min-h-[600px]"
           }
-          allow={`${crossOriginIsolated ? "cross-origin-isolated; " : ""}autoplay; fullscreen; gamepad; microphone; camera; clipboard-read; clipboard-write; web-share; accelerometer; gyroscope; xr-spatial-tracking`}
+          // `cross-origin-isolated` delegates the permission policy that lets a
+          // threaded-Godot game on cdn.playbloo.net become cross-origin isolated
+          // (SharedArrayBuffer) when both the page and the game document send
+          // COOP/COEP. It is a no-op for every other game, so it is granted
+          // unconditionally rather than tracked per slug.
+          allow="cross-origin-isolated; autoplay; fullscreen; gamepad; microphone; camera; clipboard-read; clipboard-write; web-share; accelerometer; gyroscope; xr-spatial-tracking"
           allowFullScreen
           title={title}
           onLoad={() => { iframeLoaded.current = true; setIframeLoading(false); }}
