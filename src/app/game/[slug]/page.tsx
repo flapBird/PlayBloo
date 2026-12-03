@@ -23,7 +23,6 @@ import { GameIframe } from "@/components/games/GameIframe";
 import type { Category, Game, GameUpdate, Series, Tag } from "@/lib/types";
 import { LevelSearch } from "@/components/levels/LevelSearch";
 import { cdnCoverUrl, getExternalGameUrl, getGamePlayMode } from "@/lib/game-utils";
-import { needsCrossOriginIsolation } from "@/lib/cross-origin-isolated-games";
 import { GameInfo } from "@/components/games/GameInfo";
 import { NativeBannerAd } from "@/components/games/NativeBannerAd";
 import { GameUpdates } from "@/components/games/GameUpdates";
@@ -213,7 +212,6 @@ export default async function GamePage({ params }: Props) {
             slug={game.slug}
             thumbnailUrl={cdnCoverUrl(game.thumbnail_url) || game.thumbnail_url}
             externalUrl={externalGameUrl}
-            crossOriginIsolated={needsCrossOriginIsolation(game.slug)}
           >
             <h1 className="min-w-0 text-xl font-black tracking-tight md:text-2xl">{game.title}</h1>
           </GameIframe>
