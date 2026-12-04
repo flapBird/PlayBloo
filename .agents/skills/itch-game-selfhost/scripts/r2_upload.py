@@ -61,6 +61,21 @@ CONTENT_TYPES = {
     # Godot 4 Web 导出主包（this-desert-wont-vacuum-itself 案例，2026-12-03）：
     # .pck 是引擎数据包，按原始字节直出；漏了会被静默跳过，游戏卡在启动。
     ".pck": "application/octet-stream",
+    # Unity Addressables 内容包（idle-marble 案例，2026-12-04）：
+    # 本地/本地化资源按 .bundle 直出；catalog.hash 是 32 位十六进制文本。
+    ".bundle": "application/octet-stream",
+    ".hash": "text/plain; charset=utf-8",
+}
+
+# Unity WebGL 的 .br 后缀文件：源站（itch）实际下发的是**已解压**的原始字节
+# （wasm magic / UnityWebData 头 / 明文 JS 都在文件开头），所以 Content-Type
+# 要按内层扩展名给真实类型，且**绝不能**再设 Content-Encoding: br——否则浏览器
+# 会二次解压失败（Unity loader 也会按 Content-Encoding 与磁盘内容不一致报错）。
+# 漏配会被静默跳过（idle-marble 案例，2026-12-04）。
+BR_CONTENT_TYPES = {
+    ".wasm": "application/wasm",
+    ".js": "text/javascript; charset=utf-8",
+    ".data": "application/octet-stream",
 }
 SKIP_NAMES = {".gitignore", ".DS_Store"}
 
@@ -75,11 +90,19 @@ def build_rows(game_dir):
             full = os.path.join(root, f)
             rel = os.path.relpath(full, game_dir)
             ext = os.path.splitext(f)[1].lower()
-            if ext not in CONTENT_TYPES:
-                print(f"SKIP（未知类型）: {rel}")
-                continue
+            if ext == ".br":
+                inner = os.path.splitext(f[:-3])[1].lower()
+                ct = BR_CONTENT_TYPES.get(inner)
+                if not ct:
+                    print(f"SKIP（未知 .br 内层类型）: {rel}")
+                    continue
+            else:
+                ct = CONTENT_TYPES.get(ext)
+                if not ct:
+                    print(f"SKIP（未知类型）: {rel}")
+                    continue
             cc = "public, max-age=300" if f == "index.html" or ext == ".json" else "public, max-age=86400"
-            rows.append((rel, full, CONTENT_TYPES[ext], cc))
+            rows.append((rel, full, ct, cc))
     return rows
 
 
