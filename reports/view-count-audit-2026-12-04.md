@@ -1055,3 +1055,17 @@
 - sitemap：被删游戏本就不在收录范围（外链且 view_count<3），无 sitemap 改动；分类页无空分类（24/24 仍达标），系列页由 2 条变为 1 条收录（某系列不足 3 款自动退出 sitemap）。
 - 备份（可完整恢复，含级联数据与受影响投稿）：`reports/deleted-games-backup-2026-12-04/`（games.json / relations.json / submissions.json）。
 - 未处理：R2 `cdn-assets` 中这些游戏对应的封面对象、Supabase Storage 的截图对象均**未删除**，占用不变；封面清理需单独执行。R2 增量缓存（`playbloo-next-cache`）要到下一次部署预填时才会减少约 60%（游戏页约 393MB→约 80MB），旧命名空间由 `cleanup-r2-cache.mjs` 在再下一次部署回收。
+
+### 素材清理（2026-12-04，紧随删除执行）
+
+被删 797 款游戏引用的自有素材已全部清理：
+
+| 位置 | 内容 | 数量 | 体积 | 结果 |
+| --- | --- | --- | --- | --- |
+| R2 `cdn-assets` | `covers/` 封面对象（789 webp + 7 gif） | 796 | 17.2 MB | 已删除，无失败；`covers/` 对象 1288→492 |
+| Supabase `game-media` | 封面 | 796 | — | 已删除，13 批全部成功 |
+| Supabase `game-media` | 截图 | 407 | — | 已删除，13 批全部成功 |
+
+- 未处理：1740 张 `img.itch.zone` 外链截图（第三方资源，不属于本站）；492 个现存封面对象恰好等于剩余 502 款游戏的有效封面，无遗留。
+- 校验：被删对象在 R2 列表与 Storage 复核均不存在；抽样剩余游戏封面/截图仍可访问（线上渲染的是 `.webp`，DB 中少数 `.png` 旧 URL 为历史遗留，不影响展示）。
+- 边缘缓存：CDN 上仍有少量已删封面的旧副本（`cf-cache-status: HIT`，`max-age=86400`），当前 wrangler OAuth token 无 zone 级 purge 权限（API 返回 401），将在 24 小时内自然过期；页面已不再引用这些 URL，无实际影响。
