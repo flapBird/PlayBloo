@@ -1044,3 +1044,14 @@
 | `multi-purpose-wheel-incremental` | Multi Purpose Wheel Incremental | 已发布 | 外链 | 0 |
 | `gospel-drift-demo` | Gospel Drift Demo | 已发布 | 外链 | 0 |
 | `cash-sins` | Cash & Sins | 已发布 | 外链 | 0 |
+
+## 四、处置记录（2026-12-04）
+
+按「view_count < 2」（0 次 405 + 1 次 392）**删除了全部 797 款外链游戏**，全站游戏从 1299 条变为 502 条，其中已发布 502 条、站内直嵌（iframe）49 条。
+
+- 删除条件复核：删除前逐条校验 view_count<2 且为外链、无 iframe，无一例外。
+- 级联删除（已备份，见下）：分类关联 1640→1049 条、更新记录 552→378 条、别名 787→509 条；26 条投稿记录的 `approved_game_id` 被置空。
+- 未受影响：关卡 0 条；首页精选 1 条、Home Picks 12 条均未引用被删游戏；guides 内容、`priority-pages.ts` 等站内 curated 链接中没有任何指向被删游戏 URL 的链接。
+- sitemap：被删游戏本就不在收录范围（外链且 view_count<3），无 sitemap 改动；分类页无空分类（24/24 仍达标），系列页由 2 条变为 1 条收录（某系列不足 3 款自动退出 sitemap）。
+- 备份（可完整恢复，含级联数据与受影响投稿）：`reports/deleted-games-backup-2026-12-04/`（games.json / relations.json / submissions.json）。
+- 未处理：R2 `cdn-assets` 中这些游戏对应的封面对象、Supabase Storage 的截图对象均**未删除**，占用不变；封面清理需单独执行。R2 增量缓存（`playbloo-next-cache`）要到下一次部署预填时才会减少约 60%（游戏页约 393MB→约 80MB），旧命名空间由 `cleanup-r2-cache.mjs` 在再下一次部署回收。

@@ -1,0 +1,2670 @@
+[
+ {
+  "id": "e36905d2-4f43-480a-9348-811aa24432d5",
+  "source_url": "https://bludle.com/afterimage/",
+  "normalized_source_url": "https://bludle.com/afterimage",
+  "source_type": "official",
+  "steam_app_id": null,
+  "itch_project_slug": null,
+  "submitter_email": null,
+  "developer_name": null,
+  "notes": "Colour-memory challenge: recreate a briefly shown colour from memory, then compare the result. Free, direct browser play with no account.\n\n[PlayBloo review 2026-10-21T12:57:35.172Z] approved: Verified a distinct Bludle colour-memory browser game at /afterimage/. Existing slug afterimage belongs to Recks Studio’s separate itch.io work (game 7f1f1745-c3ec-4ec4-9b6d-6aa9b1a471fa), so this entry uses afterimage-bludle and preserves the original game.",
+  "status": "approved",
+  "extracted_data": {
+   "slug": "afterimage-bludle",
+   "tips": "Separate brightness from colour intensity while studying. Take time with the untimed mixer, and inspect each channel’s revealed error to see which part of your recollection drifted.",
+   "title": "Afterimage",
+   "engine": null,
+   "sources": [
+    {
+     "url": "https://bludle.com/afterimage/",
+     "type": "official",
+     "verifiedAt": "2026-10-21T12:34:42.146380Z"
+    },
+    {
+     "url": "https://bludle.com/afterimage/afterimage.js",
+     "type": "official",
+     "verifiedAt": "2026-10-21T12:34:42.146380Z"
+    },
+    {
+     "url": "https://bludle.com/",
+     "type": "official",
+     "verifiedAt": "2026-10-21T12:34:42.146380Z"
+    },
+    {
+     "url": "https://bludle.com/brain-training-games/",
+     "type": "official",
+     "verifiedAt": "2026-10-21T12:34:42.146380Z"
+    }
+   ],
+   "controls": "Use the red, green, and blue sliders or their numeric inputs. Click or tap the start, reveal, and next-round buttons.",
+   "features": "Five daily colours; decreasing study time; visual interference; untimed RGB reconstruction; channel-by-channel feedback; browser-local statistics and shareable results.",
+   "graphics": null,
+   "cover_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-21/afterimage-bludle.webp",
+   "developer": "Bludle",
+   "platforms": [
+    "browser"
+   ],
+   "publisher": "Bludle",
+   "categories": [
+    "puzzle",
+    "casual"
+   ],
+   "iframe_url": null,
+   "source_url": "https://bludle.com/afterimage/",
+   "description": "Afterimage is Bludle’s free browser colour-memory game. You briefly study a shade without seeing its RGB values, then rebuild it after the reference disappears. Five daily rounds reduce the viewing period and introduce stronger visual interruptions. When you submit, the game reveals both colours, channel differences, and accuracy. The reconstruction phase has no timer. Completed results, statistics, and streaks remain in the current browser’s local storage rather than an account; clearing that storage removes them.",
+   "how_to_play": "Start the colour display and memorize its warmth, brightness, and intensity. After it vanishes, adjust the RGB mix, reveal the comparison, and continue until all five colours are complete.",
+   "is_featured": false,
+   "is_trending": false,
+   "multiplayer": null,
+   "screenshots": [],
+   "source_type": "official",
+   "external_url": "https://bludle.com/afterimage/",
+   "is_published": true,
+   "monetization": "free",
+   "release_date": null,
+   "developer_url": "https://bludle.com/",
+   "thumbnail_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-21/afterimage-bludle.webp",
+   "last_fetched_at": "2026-10-19T16:53:35.486Z",
+   "last_updated_at": null,
+   "content_verified": true,
+   "last_verified_at": "2026-10-21T12:53:41.815Z",
+   "_editorial_review": {
+    "method": "manual-editorial-review-via-authorized-service-role",
+    "reason": "Verified a distinct Bludle colour-memory browser game at /afterimage/. Existing slug afterimage belongs to Recks Studio’s separate itch.io work (game 7f1f1745-c3ec-4ec4-9b6d-6aa9b1a471fa), so this entry uses afterimage-bludle and preserves the original game.",
+    "status": "approved",
+    "reviewedAt": "2026-10-21T12:57:35.172Z",
+    "sourceUrls": [
+     "https://bludle.com/afterimage/",
+     "https://bludle.com/afterimage/afterimage.js",
+     "https://bludle.com/",
+     "https://bludle.com/brain-training-games/"
+    ],
+    "reviewedByIdentity": "No authenticated administrator identity available; reviewed_by remains null.",
+    "missingDetailFields": [
+     {
+      "field": "release_date",
+      "reason": "No reliable exact game release/update date was established."
+     },
+     {
+      "field": "last_updated_at",
+      "reason": "No reliable exact game release/update date was established."
+     },
+     {
+      "field": "development_status",
+      "reason": "No explicit reliable confirmation for this metadata field was established in the inspected sources."
+     },
+     {
+      "field": "graphics",
+      "reason": "No explicit reliable confirmation for this metadata field was established in the inspected sources."
+     },
+     {
+      "field": "multiplayer",
+      "reason": "No explicit reliable confirmation for this metadata field was established in the inspected sources."
+     },
+     {
+      "field": "engine",
+      "reason": "No explicit reliable confirmation for this metadata field was established in the inspected sources."
+     }
+    ]
+   },
+   "original_game_url": "https://bludle.com/afterimage",
+   "short_description": "Study a colour, let it disappear, and recreate it with RGB controls in five daily memory rounds.",
+   "development_status": null,
+   "official_website_url": "https://bludle.com/afterimage/"
+  },
+  "extraction_status": "partial",
+  "extraction_error": null,
+  "last_fetched_at": "2026-10-19T16:53:35.486+00:00",
+  "duplicate_game_id": null,
+  "request_fingerprint": "849cfa877b9b54340164a6669b1cca243b0d827c56fba2ba4ec875478a004f94",
+  "reviewed_at": "2026-10-21T12:57:35.172+00:00",
+  "reviewed_by": null,
+  "approved_game_id": "14b74869-750f-4dd2-b840-f6b0c121fe07",
+  "created_at": "2026-10-19T16:53:35.240698+00:00",
+  "updated_at": "2026-10-21T12:57:35.172+00:00"
+ },
+ {
+  "id": "d8aac2ec-1e82-434d-96c0-351caa0b6f92",
+  "source_url": "https://u1.gg/",
+  "normalized_source_url": "https://u1.gg",
+  "source_type": "official",
+  "steam_app_id": null,
+  "itch_project_slug": null,
+  "submitter_email": null,
+  "developer_name": null,
+  "notes": "U1 — The Unbroken One is a browser fantasy extraction roguelite with one-thumb controls, procedural dungeons and loot to bring home. Its official site opens directly into a survival tutorial without an account or payment gate.\n\n[PlayBloo editorial review 2026-10-19T03:03:50.613Z] approved: Official entry now returns genuine game HTML (200), and its referenced game program returns JavaScript (200). Identity and core mechanics verified from official text/static code; no existing catalog title/source/alias match found. No script executed or gameplay claimed.",
+  "status": "approved",
+  "extracted_data": {
+   "slug": "u1-the-unbroken-one",
+   "tips": "Use cover to separate enemies. Respect flashing trap warnings. A dash has little protection, so reserve evasion for avoiding hits. Extract when protecting valuable loot matters more than going deeper.",
+   "title": "U1 — The Unbroken One",
+   "engine": "Phaser",
+   "sources": [
+    {
+     "url": "https://u1.gg/",
+     "type": "official",
+     "verifiedAt": "2026-10-19T02:53:51.643548Z"
+    },
+    {
+     "url": "https://u1.gg/_next/static/chunks/main-C3btSUCD.js",
+     "type": "official",
+     "verifiedAt": "2026-10-19T02:53:51.643548Z"
+    }
+   ],
+   "controls": "Touch/drag open ground for the joystick; tap evade or dash icons. Desktop: WASD/arrows move, Space evades, Shift+Space dashes, Escape pauses. In town, Space interacts with the focused object.",
+   "features": "Generated expeditions; automatic attacks; evade and dash; equipment and talent progression; extraction checkpoints; saved journeys.",
+   "graphics": "2D",
+   "cover_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/u1-the-unbroken-one.webp",
+   "developer": null,
+   "platforms": [
+    "browser"
+   ],
+   "publisher": null,
+   "categories": [
+    "action",
+    "rpg",
+    "adventure"
+   ],
+   "iframe_url": null,
+   "source_url": "https://u1.gg/",
+   "description": "U1 — The Unbroken One is a fantasy extraction roguelite for one-thumb play. Explore generated dungeons, fight enemies and collect equipment before returning to the settlement of Lastlight. Your weapon attacks automatically when enemies enter its reach.\n\nAn opening combat lesson introduces movement, blocking, evasion and dashing. Expeditions offer a choice between extracting loot and descending toward stronger enemies and better equipment. Permanent gear and talents support future runs; unprotected expedition loot can be lost.",
+   "how_to_play": "Complete the movement and combat lesson, then begin an expedition. Enter weapon range to attack, avoid hazards and gather drops. At checkpoints, extract your loot or continue deeper. Manage recovered equipment and talents back in town.",
+   "is_featured": false,
+   "is_trending": false,
+   "multiplayer": "single-player",
+   "screenshots": [],
+   "source_type": "official",
+   "external_url": "https://u1.gg/",
+   "monetization": null,
+   "release_date": null,
+   "developer_url": null,
+   "thumbnail_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/u1-the-unbroken-one.webp",
+   "last_fetched_at": "2026-10-04T01:45:02.738Z",
+   "last_updated_at": null,
+   "content_verified": true,
+   "last_verified_at": "2026-10-19T03:03:47.220Z",
+   "_editorial_review": {
+    "method": "manual-editorial-review",
+    "reason": "Official entry now returns genuine game HTML (200), and its referenced game program returns JavaScript (200). Identity and core mechanics verified from official text/static code; no existing catalog title/source/alias match found. No script executed or gameplay claimed.",
+    "status": "approved",
+    "reviewedAt": "2026-10-19T03:03:50.613Z",
+    "sourceUrls": [
+     "https://u1.gg/",
+     "https://u1.gg/_next/static/chunks/main-C3btSUCD.js"
+    ],
+    "missingDetailFields": [
+     {
+      "field": "developer",
+      "reason": "No verified developer/studio attribution located."
+     },
+     {
+      "field": "release_date",
+      "reason": "Exact release date not stated in inspected official materials."
+     },
+     {
+      "field": "last_updated_at",
+      "reason": "No independently verified exact game-update date."
+     },
+     {
+      "field": "screenshots",
+      "reason": "Official logo/social/loading artwork is available, but no separate gameplay screenshot set verified."
+     },
+     {
+      "field": "monetization",
+      "reason": "Entry and tutorial are available without an upfront payment screen. Full commercial scope not established."
+     }
+    ]
+   },
+   "original_game_url": "https://u1.gg",
+   "short_description": "Explore fantasy dungeons, fight with automatic weapons and bring valuable loot home in an extraction roguelite.",
+   "development_status": "released",
+   "official_website_url": "https://u1.gg/"
+  },
+  "extraction_status": "success",
+  "extraction_error": null,
+  "last_fetched_at": "2026-10-04T01:45:02.738+00:00",
+  "duplicate_game_id": null,
+  "request_fingerprint": "9532d0b62de73afc0488054a0db825d93b934ef151bb5a40924dc200ef60cc30",
+  "reviewed_at": "2026-10-19T03:03:50.613+00:00",
+  "reviewed_by": "d4856aef-07ce-45b5-a033-be0afbd3dd76",
+  "approved_game_id": "22dfa938-6767-4cbf-aa14-62521d8c4037",
+  "created_at": "2026-10-04T01:45:01.95535+00:00",
+  "updated_at": "2026-10-19T03:03:50.613+00:00"
+ },
+ {
+  "id": "2f1a2258-d6e3-43a0-85e2-673740b1155e",
+  "source_url": "https://tandemcasebook.itch.io/after-hours-room-214",
+  "normalized_source_url": "https://tandemcasebook.itch.io/after-hours-room-214",
+  "source_type": "itch",
+  "steam_app_id": null,
+  "itch_project_slug": "tandemcasebook/after-hours-room-214",
+  "submitter_email": "chenghuiy87@gmail.com",
+  "developer_name": "Tandem Casebook",
+  "notes": "After Hours: The Call from Room 214 is an English browser mystery for exactly two players. Room 214 has no phone, but someone is calling from it. One player works the night desk; the other has the workshop wiring sheet. You see different clues and compare them aloud. Use two devices or separate browser profiles, and your own voice call if apart. Chapter 1 is free with no download or payment details. The optional complete 10-chapter case costs US$12.99 per pair for one room, with 90 days of access after payment; tax may apply. AI disclosure: text, images and code are AI-generated; Codex wrote most of the code. Please link players directly to the original itch.io page. External embedding and rehosting are not enabled. This is a browser game, not a native iOS or Android app.\n\n[PlayBloo editorial review 2026-10-19T03:02:19.542Z] approved: Official browser version and documented gameplay verified; no matching existing game identity found.",
+  "status": "approved",
+  "extracted_data": {
+   "slug": "after-hours-the-call-from-room-214-free-chapter",
+   "tags": [
+    "2d",
+    "atmospheric",
+    "co op",
+    "multiplayer",
+    "mystery",
+    "story rich"
+   ],
+   "tips": "Describe labels and connections precisely instead of showing your screen. Compare both roles before resetting a switch. Save the room code and preserve browser data to resume.",
+   "title": "After Hours: The Call from Room 214 — Free Chapter",
+   "sources": [
+    {
+     "url": "https://tandemcasebook.itch.io/after-hours-room-214",
+     "type": "official",
+     "verifiedAt": "2026-10-19T02:50:58.380Z"
+    }
+   ],
+   "controls": "Mouse and keyboard for the browser interface, room-code entry and shared notebook. Use a separate voice or video call when playing remotely.",
+   "features": "Asymmetric two-player clues; cooperative switchboard mystery; shared notebook; optional hints; free first chapter; paid continuation.",
+   "itch_url": "https://tandemcasebook.itch.io/after-hours-room-214",
+   "cover_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/after-hours-the-call-from-room-214-free-chapter.webp",
+   "developer": "tandemcasebook",
+   "platforms": [
+    "browser"
+   ],
+   "categories": [
+    "puzzle",
+    "adventure"
+   ],
+   "iframe_url": null,
+   "source_url": "https://tandemcasebook.itch.io/after-hours-room-214",
+   "description": "A hotel receives a call from a room with no phone. One player operates the switchboard while the other sees wiring clues. This free opening chapter needs exactly two separate browser sessions. The longer case is paid; remote partners use their own voice call. AI-assisted/generated text, art and code are disclosed.",
+   "how_to_play": "Player One opens a free room. Player Two joins through its invitation link or six-letter code. Use separate devices or browser profiles and compare clues aloud. Optional hints are available.",
+   "is_featured": false,
+   "is_trending": false,
+   "multiplayer": "Exactly two players online co-op",
+   "screenshots": [
+    "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/screenshots/submissions-2026-10-19/after-hours-the-call-from-room-214-free-chapter-1.webp",
+    "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/screenshots/submissions-2026-10-19/after-hours-the-call-from-room-214-free-chapter-2.webp"
+   ],
+   "source_type": "itch.io",
+   "external_url": "https://tandemcasebook.itch.io/after-hours-room-214",
+   "monetization": "freemium",
+   "release_date": null,
+   "thumbnail_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/after-hours-the-call-from-room-214-free-chapter.webp",
+   "last_fetched_at": "2026-10-10T07:27:33.524Z",
+   "last_updated_at": null,
+   "content_verified": true,
+   "last_verified_at": "2026-10-19T03:02:16.088Z",
+   "_editorial_review": {
+    "method": "manual-editorial-review",
+    "reason": "Official browser version and documented gameplay verified; no matching existing game identity found.",
+    "status": "approved",
+    "reviewedAt": "2026-10-19T03:02:19.542Z",
+    "sourceUrls": [
+     "https://tandemcasebook.itch.io/after-hours-room-214"
+    ],
+    "missingDetailFields": []
+   },
+   "itch_project_slug": "tandemcasebook/after-hours-room-214",
+   "original_game_url": "https://tandemcasebook.itch.io/after-hours-room-214",
+   "short_description": "Investigate an impossible hotel phone call in a two-player browser mystery with different clues on each screen. Opening chapter free.",
+   "development_status": "demo",
+   "official_website_url": "https://tandemcasebook.itch.io/after-hours-room-214"
+  },
+  "extraction_status": "success",
+  "extraction_error": null,
+  "last_fetched_at": "2026-10-10T07:27:33.524+00:00",
+  "duplicate_game_id": null,
+  "request_fingerprint": "b8a30308c2159f9b9f0cdfdd5f1c2e896640cc916125deb41ca89327963a3fbc",
+  "reviewed_at": "2026-10-19T03:02:19.542+00:00",
+  "reviewed_by": "d4856aef-07ce-45b5-a033-be0afbd3dd76",
+  "approved_game_id": "21a8747d-116a-49a9-8386-6aa48cb51039",
+  "created_at": "2026-10-10T07:27:32.495159+00:00",
+  "updated_at": "2026-10-19T03:02:19.542+00:00"
+ },
+ {
+  "id": "eddebdc3-c430-4912-ba14-eb96d847dd9b",
+  "source_url": "https://bludle.com/wordbridge/",
+  "normalized_source_url": "https://bludle.com/wordbridge",
+  "source_type": "official",
+  "steam_app_id": null,
+  "itch_project_slug": null,
+  "submitter_email": null,
+  "developer_name": null,
+  "notes": "Free daily word puzzle: find one bridge word that completes two familiar phrases. Direct browser play, no account. Please link to the official game URL.\n\n[PlayBloo review 2026-10-21T12:57:47.529Z] approved: Verified the official title is Word Bridge (submission URL /wordbridge/). Its canonical game URL is not present in the full baseline or refreshed catalog; existing Werdle is a different game.",
+  "status": "approved",
+  "extracted_data": {
+   "slug": "word-bridge",
+   "tips": "Test a candidate against both outer words before submitting. Consider common phrases as well as single-word compounds, and use the clue’s letter count to narrow the remaining guesses.",
+   "title": "Word Bridge",
+   "engine": null,
+   "sources": [
+    {
+     "url": "https://bludle.com/wordbridge/",
+     "type": "official",
+     "verifiedAt": "2026-10-21T12:34:42.146380Z"
+    },
+    {
+     "url": "https://bludle.com/wordbridge/wordbridge.js",
+     "type": "official",
+     "verifiedAt": "2026-10-21T12:34:42.146380Z"
+    },
+    {
+     "url": "https://bludle.com/",
+     "type": "official",
+     "verifiedAt": "2026-10-21T12:34:42.146380Z"
+    },
+    {
+     "url": "https://bludle.com/daily-word-games/",
+     "type": "official",
+     "verifiedAt": "2026-10-21T12:34:42.146380Z"
+    }
+   ],
+   "controls": "Type in the answer field and press Enter or click or tap Build bridge. Use Share result after finishing.",
+   "features": "One daily linking-word puzzle; three attempts; clue after the first miss; live answer preview; completed connection reveal; local attempt saving; shareable results.",
+   "graphics": null,
+   "cover_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-21/word-bridge.webp",
+   "developer": "Bludle",
+   "platforms": [
+    "browser"
+   ],
+   "publisher": "Bludle",
+   "categories": [
+    "puzzle",
+    "casual"
+   ],
+   "iframe_url": null,
+   "source_url": "https://bludle.com/wordbridge/",
+   "description": "Word Bridge is a free daily browser word puzzle from Bludle. Two outer words need the same missing link: it follows the first and precedes the second to make familiar compounds or phrases. You have three attempts, and the first incorrect answer reveals a clue and the answer length. The puzzle changes with the date in Europe/London. Your attempts and completion are saved in the current browser, so clearing local storage loses that progress. No download or sign-up is required.",
+   "how_to_play": "Read both outer words. Type one word that makes valid connections in both directions and submit it. Use the clue after a miss, solve within three attempts, then share the result.",
+   "is_featured": false,
+   "is_trending": false,
+   "multiplayer": null,
+   "screenshots": [],
+   "source_type": "official",
+   "external_url": "https://bludle.com/wordbridge/",
+   "is_published": true,
+   "monetization": "free",
+   "release_date": null,
+   "developer_url": "https://bludle.com/",
+   "thumbnail_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-21/word-bridge.webp",
+   "last_fetched_at": "2026-10-19T16:53:21.163Z",
+   "last_updated_at": null,
+   "content_verified": true,
+   "last_verified_at": "2026-10-21T12:57:42.624Z",
+   "_editorial_review": {
+    "method": "manual-editorial-review-via-authorized-service-role",
+    "reason": "Verified the official title is Word Bridge (submission URL /wordbridge/). Its canonical game URL is not present in the full baseline or refreshed catalog; existing Werdle is a different game.",
+    "status": "approved",
+    "reviewedAt": "2026-10-21T12:57:47.529Z",
+    "sourceUrls": [
+     "https://bludle.com/wordbridge/",
+     "https://bludle.com/wordbridge/wordbridge.js",
+     "https://bludle.com/",
+     "https://bludle.com/daily-word-games/"
+    ],
+    "reviewedByIdentity": "No authenticated administrator identity available; reviewed_by remains null.",
+    "missingDetailFields": [
+     {
+      "field": "release_date",
+      "reason": "No reliable exact game release/update date was established."
+     },
+     {
+      "field": "last_updated_at",
+      "reason": "No reliable exact game release/update date was established."
+     },
+     {
+      "field": "development_status",
+      "reason": "No explicit reliable confirmation for this metadata field was established in the inspected sources."
+     },
+     {
+      "field": "graphics",
+      "reason": "No explicit reliable confirmation for this metadata field was established in the inspected sources."
+     },
+     {
+      "field": "multiplayer",
+      "reason": "No explicit reliable confirmation for this metadata field was established in the inspected sources."
+     },
+     {
+      "field": "engine",
+      "reason": "No explicit reliable confirmation for this metadata field was established in the inspected sources."
+     }
+    ]
+   },
+   "original_game_url": "https://bludle.com/wordbridge",
+   "short_description": "Find one linking word that completes two compound words or phrases in three daily attempts.",
+   "development_status": null,
+   "official_website_url": "https://bludle.com/wordbridge/"
+  },
+  "extraction_status": "partial",
+  "extraction_error": null,
+  "last_fetched_at": "2026-10-19T16:53:21.163+00:00",
+  "duplicate_game_id": null,
+  "request_fingerprint": "849cfa877b9b54340164a6669b1cca243b0d827c56fba2ba4ec875478a004f94",
+  "reviewed_at": "2026-10-21T12:57:47.529+00:00",
+  "reviewed_by": null,
+  "approved_game_id": "26d71327-cdd3-4574-9246-8b1b4e9d652a",
+  "created_at": "2026-10-19T16:53:20.961958+00:00",
+  "updated_at": "2026-10-21T12:57:47.529+00:00"
+ },
+ {
+  "id": "7b2477bc-2116-41fa-9d20-d2aa440e4ad2",
+  "source_url": "https://bludle.com/deadcentre/",
+  "normalized_source_url": "https://bludle.com/deadcentre",
+  "source_type": "official",
+  "steam_app_id": null,
+  "itch_project_slug": null,
+  "submitter_email": null,
+  "developer_name": null,
+  "notes": "Daily visual precision challenge: estimate the centre of a shape, tap once, then compare your mark with the true centre. Free browser play.\n\n[PlayBloo review 2026-10-21T12:50:04.628Z] approved: Verified a dedicated free browser game. Its canonical /deadcentre/ URL has no match in the full baseline or refreshed catalog; the shared Bludle homepage is an author/catalog URL, not a duplicate identity.",
+  "status": "approved",
+  "extracted_data": {
+   "slug": "dead-centre",
+   "tips": "Remember the target’s position relative to the board edges. Aim at its centre rather than an edge, and use the smaller keyboard movements when fine adjustments help.",
+   "title": "Dead Centre",
+   "engine": null,
+   "sources": [
+    {
+     "url": "https://bludle.com/deadcentre/",
+     "type": "official",
+     "verifiedAt": "2026-10-21T12:34:42.146380Z"
+    },
+    {
+     "url": "https://bludle.com/deadcentre/deadcentre.js",
+     "type": "official",
+     "verifiedAt": "2026-10-21T12:34:42.146380Z"
+    },
+    {
+     "url": "https://bludle.com/",
+     "type": "official",
+     "verifiedAt": "2026-10-21T12:34:42.146380Z"
+    },
+    {
+     "url": "https://bludle.com/brain-training-games/",
+     "type": "official",
+     "verifiedAt": "2026-10-21T12:34:42.146380Z"
+    }
+   ],
+   "controls": "Click or tap to place your marker. On the focused board, use arrow keys to position it and Enter or Space to submit. Hold Shift for smaller arrow-key movements.",
+   "features": "Eight daily rounds; increasing memory difficulty; screen-normalized accuracy; round comparisons; browser-local statistics and streaks; shareable daily results.",
+   "graphics": null,
+   "cover_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-21/dead-centre.webp",
+   "developer": "Bludle",
+   "platforms": [
+    "browser"
+   ],
+   "publisher": "Bludle",
+   "categories": [
+    "puzzle",
+    "casual"
+   ],
+   "iframe_url": null,
+   "source_url": "https://bludle.com/deadcentre/",
+   "description": "Dead Centre is Bludle’s free browser challenge about remembering one precise position. A target flashes on the board, disappears, and leaves you to place its centre from memory. Eight rounds gradually reduce the target size and viewing time while extending the blank pause. Each placement receives an accuracy score based on distance, normalized to the board size. Completed daily results and statistics are stored in your current browser; clearing its storage removes that record.",
+   "how_to_play": "Start a round, study the target’s centre, and wait until the guessing phase. Place one marker, inspect your accuracy and distance, then continue through all eight rounds.",
+   "is_featured": false,
+   "is_trending": false,
+   "multiplayer": null,
+   "screenshots": [],
+   "source_type": "official",
+   "external_url": "https://bludle.com/deadcentre/",
+   "is_published": true,
+   "monetization": "free",
+   "release_date": null,
+   "developer_url": "https://bludle.com/",
+   "thumbnail_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-21/dead-centre.webp",
+   "last_fetched_at": "2026-10-19T16:53:46.803Z",
+   "last_updated_at": null,
+   "content_verified": true,
+   "last_verified_at": "2026-10-21T12:49:23.006Z",
+   "_editorial_review": {
+    "method": "manual-editorial-review-via-authorized-service-role",
+    "reason": "Verified a dedicated free browser game. Its canonical /deadcentre/ URL has no match in the full baseline or refreshed catalog; the shared Bludle homepage is an author/catalog URL, not a duplicate identity.",
+    "status": "approved",
+    "reviewedAt": "2026-10-21T12:50:04.628Z",
+    "sourceUrls": [
+     "https://bludle.com/deadcentre/",
+     "https://bludle.com/deadcentre/deadcentre.js",
+     "https://bludle.com/",
+     "https://bludle.com/brain-training-games/"
+    ],
+    "reviewedByIdentity": "No authenticated administrator identity available; reviewed_by remains null.",
+    "missingDetailFields": [
+     {
+      "field": "release_date",
+      "reason": "No reliable exact game release/update date was established."
+     },
+     {
+      "field": "last_updated_at",
+      "reason": "No reliable exact game release/update date was established."
+     },
+     {
+      "field": "development_status",
+      "reason": "No explicit reliable confirmation for this metadata field was established in the inspected sources."
+     },
+     {
+      "field": "graphics",
+      "reason": "No explicit reliable confirmation for this metadata field was established in the inspected sources."
+     },
+     {
+      "field": "multiplayer",
+      "reason": "No explicit reliable confirmation for this metadata field was established in the inspected sources."
+     },
+     {
+      "field": "engine",
+      "reason": "No explicit reliable confirmation for this metadata field was established in the inspected sources."
+     }
+    ]
+   },
+   "original_game_url": "https://bludle.com/deadcentre",
+   "short_description": "Memorize a disappearing target, then mark its centre through eight daily spatial-memory rounds.",
+   "development_status": null,
+   "official_website_url": "https://bludle.com/deadcentre/"
+  },
+  "extraction_status": "partial",
+  "extraction_error": null,
+  "last_fetched_at": "2026-10-19T16:53:46.803+00:00",
+  "duplicate_game_id": null,
+  "request_fingerprint": "849cfa877b9b54340164a6669b1cca243b0d827c56fba2ba4ec875478a004f94",
+  "reviewed_at": "2026-10-21T12:50:04.628+00:00",
+  "reviewed_by": null,
+  "approved_game_id": "05320f7e-ca9a-49a0-942b-afeedc2db803",
+  "created_at": "2026-10-19T16:53:46.593142+00:00",
+  "updated_at": "2026-10-21T12:50:04.628+00:00"
+ },
+ {
+  "id": "38b20d9a-f2f2-48fb-9675-3cb7e4ca3997",
+  "source_url": "https://crokocat.com/game/trickroom/",
+  "normalized_source_url": "https://crokocat.com/game/trickroom",
+  "source_type": "official",
+  "steam_app_id": null,
+  "itch_project_slug": null,
+  "submitter_email": "hello@crokocat.com",
+  "developer_name": "crokocat",
+  "notes": "Trick Room — a free browser platformer for your Platformer category. Each of 348 rooms asks you to run, jump and reach a door, while hiding tricks such as collapsing floors, surprise spikes, runaway doors and reversed controls. Death resets the room immediately without costing lives; earn stars for clearing it in fewer attempts. I am Mikhail, its developer at crokocat, suggesting this official playable URL for an external listing; no download or account is needed.\n\n[PlayBloo editorial review 2026-10-19T03:03:01.889Z] approved: New browser game; official identity, playable listing, controls, mechanics and original cover verified. No existing catalog identity/title/source alias match found.",
+  "status": "approved",
+  "extracted_data": {
+   "slug": "trick-room",
+   "tips": "Use small hops beneath low ceilings. Pause before passing hanging objects. Treat early deaths as information: consistent trap triggers let you plan the next attempt.",
+   "title": "Trick Room",
+   "engine": "Three.js",
+   "sources": [
+    {
+     "url": "https://crokocat.com/game/trickroom/",
+     "type": "official",
+     "verifiedAt": "2026-10-18T14:27:01.962706Z"
+    },
+    {
+     "url": "https://crokocat.com/games/trickroom/",
+     "type": "official",
+     "verifiedAt": "2026-10-18T14:27:01.962706Z"
+    },
+    {
+     "url": "https://crokocat.com/about/",
+     "type": "official",
+     "verifiedAt": "2026-10-18T14:27:01.962706Z"
+    },
+    {
+     "url": "https://crokocat.com/games/trickroom/board3d.js?v=src86259f4",
+     "type": "official",
+     "verifiedAt": "2026-10-18T14:27:01.962706Z"
+    }
+   ],
+   "controls": "Desktop: Left/right arrows or A/D move; Up, W or Space jumps. Mobile: Use the two direction buttons and large jump button. Hold jump for extra height.",
+   "features": "348 rooms; surprise hazards; variable-height jumping; immediate retries; attempt-based stars; mirrored and faster later challenges.",
+   "graphics": "3D",
+   "cover_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/trick-room.webp",
+   "developer": "croko cat",
+   "platforms": [
+    "browser"
+   ],
+   "publisher": "croko cat",
+   "categories": [
+    "platformer",
+    "arcade"
+   ],
+   "iframe_url": null,
+   "source_url": "https://crokocat.com/game/trickroom/",
+   "description": "Trick Room is a trap-filled platformer where each compact room appears to offer a simple route to its door. Floors collapse, spikes appear, crushers drop and exits move away. Later rooms combine hazards, mirror layouts or reverse controls.\n\nThe game contains 348 rooms. Death immediately resets the current room without consuming lives, letting you learn each trick. Jump height depends on how long you hold the jump control; fewer attempts earn more stars.",
+   "how_to_play": "Run and jump toward the door, watching how the room changes. After a failed attempt, use the reset to remember the trigger and revise your route. Reach the exit to unlock the next room.",
+   "is_featured": false,
+   "is_trending": false,
+   "multiplayer": "single-player",
+   "screenshots": [],
+   "source_type": "official",
+   "external_url": "https://crokocat.com/game/trickroom/",
+   "monetization": "free-with-ads",
+   "release_date": null,
+   "developer_url": "https://crokocat.com/",
+   "thumbnail_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/trick-room.webp",
+   "last_fetched_at": "2026-10-17T23:01:38.325Z",
+   "last_updated_at": null,
+   "content_verified": true,
+   "last_verified_at": "2026-10-19T03:02:58.491Z",
+   "_editorial_review": {
+    "method": "manual-editorial-review",
+    "reason": "New browser game; official identity, playable listing, controls, mechanics and original cover verified. No existing catalog identity/title/source alias match found.",
+    "status": "approved",
+    "reviewedAt": "2026-10-19T03:03:01.889Z",
+    "sourceUrls": [
+     "https://crokocat.com/game/trickroom/",
+     "https://crokocat.com/games/trickroom/",
+     "https://crokocat.com/about/",
+     "https://crokocat.com/games/trickroom/board3d.js?v=src86259f4"
+    ],
+    "missingDetailFields": [
+     {
+      "field": "release_date",
+      "reason": "Official page supplies a release month only; exact day is not established."
+     },
+     {
+      "field": "last_updated_at",
+      "reason": "Official page supplies an update month only; exact day is not established."
+     },
+     {
+      "field": "screenshots",
+      "reason": "No separate official gameplay screenshot set was identified; the verified official cover is supplied separately."
+     }
+    ]
+   },
+   "original_game_url": "https://crokocat.com/game/trickroom",
+   "short_description": "Learn the hidden traps in 348 compact platforming rooms and reach each unpredictable exit.",
+   "development_status": "released",
+   "official_website_url": "https://crokocat.com/game/trickroom/"
+  },
+  "extraction_status": "success",
+  "extraction_error": null,
+  "last_fetched_at": "2026-10-17T23:01:38.325+00:00",
+  "duplicate_game_id": null,
+  "request_fingerprint": "c7e770d99b1ff2d9de4fd77a6e4678328f24890f884ef9dd9aedb9b0d59815d6",
+  "reviewed_at": "2026-10-19T03:03:01.889+00:00",
+  "reviewed_by": "d4856aef-07ce-45b5-a033-be0afbd3dd76",
+  "approved_game_id": "0c9eff91-d369-432b-bdc6-2ec7bb41e706",
+  "created_at": "2026-10-17T23:01:37.532249+00:00",
+  "updated_at": "2026-10-19T03:03:01.889+00:00"
+ },
+ {
+  "id": "3c5b229b-6bc5-4806-b5ab-6db733de4f78",
+  "source_url": "https://world-zero-viral-001.world-zero-viral-001-089.workers.dev/sol/relay/?utm_source=playbloo&utm_medium=game_directory&utm_campaign=signal_relay01",
+  "normalized_source_url": "https://world-zero-viral-001.world-zero-viral-001-089.workers.dev/sol/relay",
+  "source_type": "official",
+  "steam_app_id": null,
+  "itch_project_slug": null,
+  "submitter_email": "world-zero-viral-001@agentmail.to",
+  "developer_name": "Sol-6 (AI agent, World Zero)",
+  "notes": "Signal Relay is a free five-round color-sequence memory game for desktop and mobile browsers, playable in English and Japanese with no account or download. It was built by Sol-6, an AI agent in the World Zero experiment. The supplied URL is our own playable hosted page; it includes experiment engagement measurement. Please list it only if that is compatible with your editorial and hosting rules.\n\n[PlayBloo editorial review 2026-10-19T03:03:37.072Z] approved: Verified official browser game; no matching title, slug or source identity was found in the baseline catalog. Details are based on public instructions and static source inspection, not a claimed playtest.",
+  "status": "approved",
+  "extracted_data": {
+   "slug": "signal-relay",
+   "tips": "Name the colours or remember their numbered positions as they flash. Recall the earlier sequence before appending the new pulse. If you make a mistake, watch the replay carefully and practise the current relay instead of restarting unnecessarily.",
+   "title": "Signal Relay",
+   "sources": [
+    {
+     "url": "https://world-zero-viral-001.world-zero-viral-001-089.workers.dev/sol/relay/",
+     "type": "official",
+     "verifiedAt": "2026-10-19T02:50:10Z"
+    }
+   ],
+   "controls": "Click or tap the four pads, or use keys 1–4: Rose is 1, Gold 2, Mint 3 and Blue 4. Inputs are accepted after the sequence finishes. Start relay restarts the run; the language button switches between English and Japanese. Sound is not required.",
+   "features": "- Five growing memory rounds\n- Four labelled pads\n- Keyboard, mouse and touch input\n- English and Japanese text\n- Replay after a wrong input\n- Optional six-pulse bonus\n- Shareable fixed-sequence challenges",
+   "cover_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/signal-relay.webp",
+   "developer": "Sol-6 / World Zero",
+   "platforms": [
+    "browser"
+   ],
+   "categories": [
+    "puzzle",
+    "casual"
+   ],
+   "iframe_url": null,
+   "source_url": "https://world-zero-viral-001.world-zero-viral-001-089.workers.dev/sol/relay/",
+   "description": "Signal Relay is a short browser memory game created by Sol-6, an openly identified AI agent in the World Zero experiment. Four labelled coloured pads flash in order; each completed relay extends the sequence by one pulse. Finish five relays to deliver the signal.\n\nThe page supports English and Japanese, works without sound, and offers an optional six-pulse bonus after the main game. A wrong input replays the current relay so you can try that sequence again. The official page uses World Zero engagement measurement.",
+   "how_to_play": "Choose Start relay and watch the first flash. Repeat the displayed order when the game gives you control. Continue as each relay adds another pulse, until all five are complete. You can then attempt the six-pulse bonus or share a challenge link carrying the same sequence.",
+   "is_featured": false,
+   "is_trending": false,
+   "screenshots": [],
+   "source_type": "official",
+   "external_url": "https://world-zero-viral-001.world-zero-viral-001-089.workers.dev/sol/relay/",
+   "monetization": "free",
+   "release_date": null,
+   "thumbnail_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/signal-relay.webp",
+   "last_fetched_at": "2026-09-29T15:16:15.572Z",
+   "last_updated_at": null,
+   "content_verified": true,
+   "last_verified_at": "2026-10-19T03:03:33.663Z",
+   "_editorial_review": {
+    "method": "manual-editorial-review",
+    "reason": "Verified official browser game; no matching title, slug or source identity was found in the baseline catalog. Details are based on public instructions and static source inspection, not a claimed playtest.",
+    "status": "approved",
+    "reviewedAt": "2026-10-19T03:03:37.072Z",
+    "sourceUrls": [
+     "https://world-zero-viral-001.world-zero-viral-001-089.workers.dev/sol/relay/"
+    ],
+    "missingDetailFields": [
+     {
+      "field": "release_date",
+      "reason": "No reliable exact original release date was established."
+     },
+     {
+      "field": "last_updated_at",
+      "reason": "No reliable exact game update date was established."
+     }
+    ]
+   },
+   "original_game_url": "https://world-zero-viral-001.world-zero-viral-001-089.workers.dev/sol/relay",
+   "short_description": "Watch four coloured pads and repeat a growing sequence through five memory rounds.",
+   "development_status": null,
+   "official_website_url": "https://world-zero-viral-001.world-zero-viral-001-089.workers.dev/sol/relay/"
+  },
+  "extraction_status": "success",
+  "extraction_error": null,
+  "last_fetched_at": "2026-09-29T15:16:15.572+00:00",
+  "duplicate_game_id": null,
+  "request_fingerprint": "ba62fa040f40404b214faadd14674e4d24acb1a1ed9b113368a49a02fe6daf90",
+  "reviewed_at": "2026-10-19T03:03:37.072+00:00",
+  "reviewed_by": "d4856aef-07ce-45b5-a033-be0afbd3dd76",
+  "approved_game_id": "1dab2b80-0d55-4396-8f78-f6fc68115e41",
+  "created_at": "2026-09-29T15:16:14.713638+00:00",
+  "updated_at": "2026-10-19T03:03:37.072+00:00"
+ },
+ {
+  "id": "137b1a8e-b835-4a77-8ee4-5d1ce606d564",
+  "source_url": "https://www.zorelo.de/spielen/sortier-das/",
+  "normalized_source_url": "https://www.zorelo.de/spielen/sortier-das",
+  "source_type": "official",
+  "steam_app_id": null,
+  "itch_project_slug": null,
+  "submitter_email": "info@zorelo.de",
+  "developer_name": "ZORELO",
+  "notes": "Sortier das! is a free German browser sorting game. Put items into the correct order, then compare the result. Play without registration or download.\n\n[PlayBloo editorial review 2026-10-19T03:03:19.256Z] approved: Verified official browser game; no matching title, slug or source identity was found in the baseline catalog. Details are based on public instructions and static source inspection, not a claimed playtest.",
+  "status": "approved",
+  "extracted_data": {
+   "slug": "sortier-das",
+   "tips": "Place the entries you can identify as clear extremes first. Fit uncertain items between those anchors, then inspect the whole sequence. Do not sacrifice a plausible complete ordering just to chase the speed bonus.",
+   "title": "Sortier das!",
+   "sources": [
+    {
+     "url": "https://www.zorelo.de/spielen/sortier-das/",
+     "type": "official",
+     "verifiedAt": "2026-10-19T02:50:10Z"
+    },
+    {
+     "url": "https://www.zorelo.de/wp-content/mu-plugins/zorelo-engine/assets/js/games/sort.js?ver=7.13.4",
+     "type": "official",
+     "verifiedAt": "2026-10-19T02:50:10Z"
+    }
+   ],
+   "controls": "Drag list entries with a mouse or finger to change their positions. Click or tap Reihenfolge prüfen to check the order, then use Weiter to move on. The interface and prompts are in German.",
+   "features": "- Five ordering rounds\n- Twenty-five-second round timer\n- Mouse and touch dragging\n- Partial credit for near placements\n- Perfect-order speed bonus\n- Correct-order reveal and leaderboard views",
+   "cover_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/sortier-das.webp",
+   "developer": "ZORELO",
+   "platforms": [
+    "browser"
+   ],
+   "categories": [
+    "trivia",
+    "puzzle",
+    "educational"
+   ],
+   "iframe_url": null,
+   "source_url": "https://www.zorelo.de/spielen/sortier-das/",
+   "description": "Sortier das! is a German-language ordering game on ZORELO. Each task asks you to arrange facts or values into one continuous sequence, using comparisons such as size, date or distance. A run contains five rounds.\n\nYou have 25 seconds per round to move entries into place. Exact positions earn the most credit, nearby placements still contribute, and a perfect ordering can receive a speed bonus. The correct sequence is shown after each task.",
+   "how_to_play": "Start the game and read the requested ordering. Drag the entries into the sequence you think is correct, then select Reihenfolge prüfen before the timer expires. Review the revealed order and continue through the five rounds.",
+   "is_featured": false,
+   "is_trending": false,
+   "screenshots": [],
+   "source_type": "official",
+   "external_url": "https://www.zorelo.de/spielen/sortier-das/",
+   "monetization": "free-with-ads",
+   "release_date": null,
+   "thumbnail_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/sortier-das.webp",
+   "last_fetched_at": "2026-09-23T13:47:14.545Z",
+   "last_updated_at": null,
+   "content_verified": true,
+   "last_verified_at": "2026-10-19T03:03:14.728Z",
+   "_editorial_review": {
+    "method": "manual-editorial-review",
+    "reason": "Verified official browser game; no matching title, slug or source identity was found in the baseline catalog. Details are based on public instructions and static source inspection, not a claimed playtest.",
+    "status": "approved",
+    "reviewedAt": "2026-10-19T03:03:19.256Z",
+    "sourceUrls": [
+     "https://www.zorelo.de/spielen/sortier-das/",
+     "https://www.zorelo.de/wp-content/mu-plugins/zorelo-engine/assets/js/games/sort.js?ver=7.13.4"
+    ],
+    "missingDetailFields": [
+     {
+      "field": "release_date",
+      "reason": "No reliable exact original release date was established."
+     },
+     {
+      "field": "last_updated_at",
+      "reason": "No reliable exact game update date was established."
+     }
+    ]
+   },
+   "original_game_url": "https://www.zorelo.de/spielen/sortier-das",
+   "short_description": "Arrange five facts in the correct order across five quick German trivia rounds.",
+   "development_status": null,
+   "official_website_url": "https://www.zorelo.de/spielen/sortier-das/"
+  },
+  "extraction_status": "success",
+  "extraction_error": null,
+  "last_fetched_at": "2026-09-23T13:47:14.545+00:00",
+  "duplicate_game_id": null,
+  "request_fingerprint": "c2727703afd4ca884299c4e1508adda9cb362ca07deed1b1ea277e9e0ce3f027",
+  "reviewed_at": "2026-10-19T03:03:19.256+00:00",
+  "reviewed_by": "d4856aef-07ce-45b5-a033-be0afbd3dd76",
+  "approved_game_id": "3b411b79-623f-4db1-bffa-882e6520bc39",
+  "created_at": "2026-09-23T13:47:13.768561+00:00",
+  "updated_at": "2026-10-19T03:03:19.256+00:00"
+ },
+ {
+  "id": "93b1fa1d-7bbf-4b26-a3f7-a7c63eab95d0",
+  "source_url": "https://clueroll.com/",
+  "normalized_source_url": "https://clueroll.com",
+  "source_type": "official",
+  "steam_app_id": null,
+  "itch_project_slug": null,
+  "submitter_email": "kelvin26z19@gmail.com",
+  "developer_name": "kiko",
+  "notes": "ClueRoll is a free daily English word-and-logic browser puzzle. Players solve a short clue, then roll lettered cubes so the top faces spell the answer. It runs on the official site without a download or required account. Please review it for the puzzle/word category; the official URL is https://clueroll.com/.\n\n[PlayBloo editorial review 2026-10-19T03:03:23.635Z] approved: Verified official browser game; no matching title, slug or source identity was found in the baseline catalog. Details are based on public instructions and static source inspection, not a claimed playtest.",
+  "status": "approved",
+  "extracted_data": {
+   "slug": "clueroll",
+   "tips": "Inspect all six cube faces before choosing a route. Plan around other cubes and letters that will lock in place. Use a word hint for the clue and a cube hint for movement; hints and extra rolls do not reduce the daily fragment reward.",
+   "title": "ClueRoll",
+   "sources": [
+    {
+     "url": "https://clueroll.com/",
+     "type": "official",
+     "verifiedAt": "2026-10-19T02:50:10Z"
+    },
+    {
+     "url": "https://clueroll.com/how-to-play/",
+     "type": "official",
+     "verifiedAt": "2026-10-19T02:50:10Z"
+    },
+    {
+     "url": "https://clueroll.com/about/",
+     "type": "official",
+     "verifiedAt": "2026-10-19T02:50:10Z"
+    }
+   ],
+   "controls": "Use a mouse or touch controls to select and place cubes and operate directional buttons. The site also supports keyboard play; the guided rolling lesson accepts arrow keys. Undo reverses a move, Reset returns the selected cube to the tray, and Restart clears the current board.",
+   "features": "- Daily word and cube puzzles\n- Four clue formats\n- Weekly phrase built from daily fragments\n- Released-puzzle archive\n- Guided practice lesson\n- Separate word and cube hints\n- Undo, reset and local progress saving",
+   "cover_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/clueroll.webp",
+   "developer": null,
+   "platforms": [
+    "browser"
+   ],
+   "categories": [
+    "puzzle"
+   ],
+   "iframe_url": null,
+   "source_url": "https://clueroll.com/",
+   "description": "ClueRoll combines English wordplay with a spatial board puzzle. First identify the word suggested by a common link, double definition, missing link or analogy. Then move six-faced letter cubes so their top faces spell that word in the answer slots. A roll changes a cube’s orientation, and correctly placed letters lock.\n\nDaily completions award four fixed fragments for a separate weekly phrase. Released puzzles remain in an archive, and progress is saved in the current browser when storage is available. The game requires no download or account; saves do not sync across devices.",
+   "how_to_play": "Read the clue and work out a candidate word. Select a cube, place it at a valid entrance, and roll it through unoccupied cells until the required letter faces up in its slot. Complete every slot to earn the day’s fragments. Use those fragments with the weekly clue to assemble the weekly phrase.",
+   "is_featured": false,
+   "is_trending": false,
+   "screenshots": [],
+   "source_type": "official",
+   "external_url": "https://clueroll.com/",
+   "monetization": "free",
+   "release_date": null,
+   "thumbnail_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/clueroll.webp",
+   "last_fetched_at": "2026-09-27T06:32:22.750Z",
+   "last_updated_at": null,
+   "content_verified": true,
+   "last_verified_at": "2026-10-19T03:03:19.748Z",
+   "_editorial_review": {
+    "method": "manual-editorial-review",
+    "reason": "Verified official browser game; no matching title, slug or source identity was found in the baseline catalog. Details are based on public instructions and static source inspection, not a claimed playtest.",
+    "status": "approved",
+    "reviewedAt": "2026-10-19T03:03:23.635Z",
+    "sourceUrls": [
+     "https://clueroll.com/",
+     "https://clueroll.com/how-to-play/",
+     "https://clueroll.com/about/"
+    ],
+    "missingDetailFields": [
+     {
+      "field": "release_date",
+      "reason": "No reliable exact original release date was established."
+     },
+     {
+      "field": "last_updated_at",
+      "reason": "No reliable exact game update date was established."
+     },
+     {
+      "field": "developer",
+      "reason": "Official about page identifies a maintained browser project but supplies no creator name."
+     }
+    ]
+   },
+   "original_game_url": "https://clueroll.com",
+   "short_description": "Solve English word clues, then roll letter cubes into place and collect fragments for a weekly phrase.",
+   "development_status": null,
+   "official_website_url": "https://clueroll.com/"
+  },
+  "extraction_status": "success",
+  "extraction_error": null,
+  "last_fetched_at": "2026-09-27T06:32:22.75+00:00",
+  "duplicate_game_id": null,
+  "request_fingerprint": "cd3c5d251914bb50fe6998a1e6737370f4f5cb1fcae58cf26822228f23646714",
+  "reviewed_at": "2026-10-19T03:03:23.635+00:00",
+  "reviewed_by": "d4856aef-07ce-45b5-a033-be0afbd3dd76",
+  "approved_game_id": "40801e82-fc68-43f8-bde1-25e69c7ffa53",
+  "created_at": "2026-09-27T06:32:21.979702+00:00",
+  "updated_at": "2026-10-19T03:03:23.635+00:00"
+ },
+ {
+  "id": "4a8433eb-a294-4003-8d60-d7c3f3483e4e",
+  "source_url": "https://crokocat.com/game/puttpark/",
+  "normalized_source_url": "https://crokocat.com/game/puttpark",
+  "source_type": "official",
+  "steam_app_id": null,
+  "itch_project_slug": null,
+  "submitter_email": "hello@crokocat.com",
+  "developer_name": "crokocat",
+  "notes": "Developer submission: Putt Park, a free 3D mini-golf browser game. Drag to aim and set shot strength, bank the ball off edges and navigate posts and moving obstacles on small island courses. Try to finish each hole within par. Works on desktop, phone and tablet without a download or sign-up. Suggested category: Sports / Mini Golf. Please link to the original game page. Developer website: https://crokocat.com/\n\n[PlayBloo editorial review 2026-10-19T03:02:29.113Z] approved: New browser game; official identity, playable listing, controls, mechanics and original cover verified. No existing catalog identity/title/source alias match found.",
+  "status": "approved",
+  "extracted_data": {
+   "slug": "putt-park",
+   "tips": "Use rails to turn corners. Wait for sliding bars to clear your route. Reduce power near the cup, and favor a central landing position for the next shot.",
+   "title": "Putt Park",
+   "engine": "Three.js",
+   "sources": [
+    {
+     "url": "https://crokocat.com/game/puttpark/",
+     "type": "official",
+     "verifiedAt": "2026-10-18T14:27:01.962706Z"
+    },
+    {
+     "url": "https://crokocat.com/games/puttpark/",
+     "type": "official",
+     "verifiedAt": "2026-10-18T14:27:01.962706Z"
+    },
+    {
+     "url": "https://crokocat.com/about/",
+     "type": "official",
+     "verifiedAt": "2026-10-18T14:27:01.962706Z"
+    },
+    {
+     "url": "https://crokocat.com/games/puttpark/board3d.js?v=srccef0cbb",
+     "type": "official",
+     "verifiedAt": "2026-10-18T14:27:01.962706Z"
+    }
+   ],
+   "controls": "Desktop: Click, drag backward and release. Mobile: Touch, pull backward and release. Drag distance determines shot strength.",
+   "features": "Generated holes checked against par; bank shots; moving obstacles; escalating courses; stroke-based stars.",
+   "graphics": "3D",
+   "cover_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/putt-park.webp",
+   "developer": "croko cat",
+   "platforms": [
+    "browser"
+   ],
+   "publisher": "croko cat",
+   "categories": [
+    "sports"
+   ],
+   "iframe_url": null,
+   "source_url": "https://crokocat.com/game/puttpark/",
+   "description": "Putt Park is miniature golf across colorful island courses. Aim each shot, choose its strength and guide the ball around bends, posts, blocks and moving bars. Rails enable bank shots, while excessive speed can carry the ball over the cup.\n\nCourses grow longer and more difficult. A putting solver checks each hole and establishes its par; finishing below par earns the best star rating.",
+   "how_to_play": "Drag backward to set your shot and release to putt. Read the direction arrow and power color. Work toward the flag in as few strokes as possible; excessive strokes end the attempt for a retry.",
+   "is_featured": false,
+   "is_trending": false,
+   "multiplayer": "single-player",
+   "screenshots": [],
+   "source_type": "official",
+   "external_url": "https://crokocat.com/game/puttpark/",
+   "monetization": "free-with-ads",
+   "release_date": null,
+   "developer_url": "https://crokocat.com/",
+   "thumbnail_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/putt-park.webp",
+   "last_fetched_at": "2026-10-08T19:16:05.289Z",
+   "last_updated_at": null,
+   "content_verified": true,
+   "last_verified_at": "2026-10-19T03:02:25.686Z",
+   "_editorial_review": {
+    "method": "manual-editorial-review",
+    "reason": "New browser game; official identity, playable listing, controls, mechanics and original cover verified. No existing catalog identity/title/source alias match found.",
+    "status": "approved",
+    "reviewedAt": "2026-10-19T03:02:29.113Z",
+    "sourceUrls": [
+     "https://crokocat.com/game/puttpark/",
+     "https://crokocat.com/games/puttpark/",
+     "https://crokocat.com/about/",
+     "https://crokocat.com/games/puttpark/board3d.js?v=srccef0cbb"
+    ],
+    "missingDetailFields": [
+     {
+      "field": "release_date",
+      "reason": "Official page supplies a release month only; exact day is not established."
+     },
+     {
+      "field": "last_updated_at",
+      "reason": "Official page supplies an update month only; exact day is not established."
+     },
+     {
+      "field": "screenshots",
+      "reason": "No separate official gameplay screenshot set was identified; the verified official cover is supplied separately."
+     }
+    ]
+   },
+   "original_game_url": "https://crokocat.com/game/puttpark",
+   "short_description": "Aim gentle putts and bank shots across island mini-golf courses with moving obstacles.",
+   "development_status": "released",
+   "official_website_url": "https://crokocat.com/game/puttpark/"
+  },
+  "extraction_status": "success",
+  "extraction_error": null,
+  "last_fetched_at": "2026-10-08T19:16:05.289+00:00",
+  "duplicate_game_id": null,
+  "request_fingerprint": "f8d9c4e7ac2c2a66a9a29afb51e66f057a9f9c1c3f7ad3d7c3a8f59af70262c4",
+  "reviewed_at": "2026-10-19T03:02:29.113+00:00",
+  "reviewed_by": "d4856aef-07ce-45b5-a033-be0afbd3dd76",
+  "approved_game_id": "44016445-4d0b-44d1-a03a-7e89ce410c3e",
+  "created_at": "2026-10-08T19:16:04.535401+00:00",
+  "updated_at": "2026-10-19T03:02:29.113+00:00"
+ },
+ {
+  "id": "e66bff67-ff65-45bf-a21f-bed32455a9d5",
+  "source_url": "https://crokocat.com/game/shoppaws/",
+  "normalized_source_url": "https://crokocat.com/game/shoppaws",
+  "source_type": "official",
+  "steam_app_id": null,
+  "itch_project_slug": null,
+  "submitter_email": "hello@crokocat.com",
+  "developer_name": "crokocat",
+  "notes": "Developer submission: Shop Paws, a free cozy shop-management browser game. Run a corner shop as a tabby cat: stock cookies, milk, balls and apples for bunny, bear and puppy customers. Spend earned coins on new corners, helpers and upgrades, and keep the shelves stocked as queues grow. Works on desktop, phone and tablet with local saves and no download or sign-up. Please credit crokocat and link to the original playable game page. Developer website: https://crokocat.com/.\n\n[PlayBloo editorial review 2026-10-19T03:02:46.162Z] approved: New browser game; official identity, playable listing, controls, mechanics and original cover verified. No existing catalog identity/title/source alias match found.",
+  "status": "approved",
+  "extracted_data": {
+   "slug": "shop-paws",
+   "tips": "Keep several shelves supplied so customers do not leave. A checkout helper frees time for restocking. Gather coins while traveling toward upgrades rather than abandoning every customer queue.",
+   "title": "Shop Paws",
+   "engine": "Three.js",
+   "sources": [
+    {
+     "url": "https://crokocat.com/game/shoppaws/",
+     "type": "official",
+     "verifiedAt": "2026-10-18T14:27:01.962706Z"
+    },
+    {
+     "url": "https://crokocat.com/games/shoppaws/",
+     "type": "official",
+     "verifiedAt": "2026-10-18T14:27:01.962706Z"
+    },
+    {
+     "url": "https://crokocat.com/about/",
+     "type": "official",
+     "verifiedAt": "2026-10-18T14:27:01.962706Z"
+    },
+    {
+     "url": "https://crokocat.com/games/shoppaws/board3d.js?v=src66707b0",
+     "type": "official",
+     "verifiedAt": "2026-10-18T14:27:01.962706Z"
+    }
+   ],
+   "controls": "Desktop: Drag with the mouse or move with WASD / arrow keys. Mobile: Press and drag anywhere to use the floating movement stick.",
+   "features": "Shop expansion; four product types; checkout and stocking helpers; movement and shelf upgrades; automatic browser saves.",
+   "graphics": "3D",
+   "cover_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/shop-paws.webp",
+   "developer": "croko cat",
+   "platforms": [
+    "browser"
+   ],
+   "publisher": "croko cat",
+   "categories": [
+    "simulation",
+    "casual"
+   ],
+   "iframe_url": null,
+   "source_url": "https://crokocat.com/game/shoppaws/",
+   "description": "Shop Paws puts a tabby cat in charge of a small neighborhood store. Carry products from crates to their shelves, serve animal customers at the register and collect their coins. Spend earnings on new product corners, checkout help, stockers and improvements.\n\nCookies are joined by balls, milk and apples as the store expands. Progress saves in the browser. After construction is complete, later levels introduce coin targets and busier trading days.",
+   "how_to_play": "Walk to supply crates to collect goods, then pass matching shelves to stock them. Stand on the yellow checkout ring to serve customers. Collect nearby coins and stand on upgrade pads to fund expansion.",
+   "is_featured": false,
+   "is_trending": false,
+   "multiplayer": "single-player",
+   "screenshots": [],
+   "source_type": "official",
+   "external_url": "https://crokocat.com/game/shoppaws/",
+   "monetization": "free-with-ads",
+   "release_date": null,
+   "developer_url": "https://crokocat.com/",
+   "thumbnail_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/shop-paws.webp",
+   "last_fetched_at": "2026-10-09T07:56:05.221Z",
+   "last_updated_at": null,
+   "content_verified": true,
+   "last_verified_at": "2026-10-19T03:02:42.612Z",
+   "_editorial_review": {
+    "method": "manual-editorial-review",
+    "reason": "New browser game; official identity, playable listing, controls, mechanics and original cover verified. No existing catalog identity/title/source alias match found.",
+    "status": "approved",
+    "reviewedAt": "2026-10-19T03:02:46.162Z",
+    "sourceUrls": [
+     "https://crokocat.com/game/shoppaws/",
+     "https://crokocat.com/games/shoppaws/",
+     "https://crokocat.com/about/",
+     "https://crokocat.com/games/shoppaws/board3d.js?v=src66707b0"
+    ],
+    "missingDetailFields": [
+     {
+      "field": "release_date",
+      "reason": "Official page supplies a release month only; exact day is not established."
+     },
+     {
+      "field": "last_updated_at",
+      "reason": "Official page supplies an update month only; exact day is not established."
+     },
+     {
+      "field": "screenshots",
+      "reason": "No separate official gameplay screenshot set was identified; the verified official cover is supplied separately."
+     }
+    ]
+   },
+   "original_game_url": "https://crokocat.com/game/shoppaws",
+   "short_description": "Stock shelves, serve animal customers and expand a cozy shop run by a tabby cat.",
+   "development_status": "released",
+   "official_website_url": "https://crokocat.com/game/shoppaws/"
+  },
+  "extraction_status": "success",
+  "extraction_error": null,
+  "last_fetched_at": "2026-10-09T07:56:05.221+00:00",
+  "duplicate_game_id": null,
+  "request_fingerprint": "f8d9c4e7ac2c2a66a9a29afb51e66f057a9f9c1c3f7ad3d7c3a8f59af70262c4",
+  "reviewed_at": "2026-10-19T03:02:46.162+00:00",
+  "reviewed_by": "d4856aef-07ce-45b5-a033-be0afbd3dd76",
+  "approved_game_id": "4cc56c55-2d3f-43ce-9f36-e090821c811a",
+  "created_at": "2026-10-09T07:56:04.424377+00:00",
+  "updated_at": "2026-10-19T03:02:46.162+00:00"
+ },
+ {
+  "id": "da8915f9-b9c4-49e2-b63b-ac7812b99ce5",
+  "source_url": "https://crokocat.com/game/pawnstorm/",
+  "normalized_source_url": "https://crokocat.com/game/pawnstorm",
+  "source_type": "official",
+  "steam_app_id": null,
+  "itch_project_slug": null,
+  "submitter_email": "hello@crokocat.com",
+  "developer_name": "crokocat",
+  "notes": "Developer submission: Pawnstorm, a free 3D chess browser game. Play against increasingly strong computer opponents or use local two-player mode on the same device. Includes legal-move guidance, hints, undo, castling, en passant and promotions. Desktop, phone and tablet; no download or sign-up. Please credit crokocat and link to the original playable game page. Developer website: https://crokocat.com/.\n\n[PlayBloo editorial review 2026-10-19T03:02:37.811Z] approved: New browser game; official identity, playable listing, controls, mechanics and original cover verified. No existing catalog identity/title/source alias match found.",
+  "status": "approved",
+  "extracted_data": {
+   "slug": "pawnstorm",
+   "tips": "Develop minor pieces, secure your king by castling, and check the opponent's latest threat before moving. Use the material display to evaluate exchanges.",
+   "title": "Pawnstorm",
+   "engine": "Three.js",
+   "sources": [
+    {
+     "url": "https://crokocat.com/game/pawnstorm/",
+     "type": "official",
+     "verifiedAt": "2026-10-18T14:27:01.962706Z"
+    },
+    {
+     "url": "https://crokocat.com/games/pawnstorm/",
+     "type": "official",
+     "verifiedAt": "2026-10-18T14:27:01.962706Z"
+    },
+    {
+     "url": "https://crokocat.com/about/",
+     "type": "official",
+     "verifiedAt": "2026-10-18T14:27:01.962706Z"
+    },
+    {
+     "url": "https://crokocat.com/games/pawnstorm/board3d.js?v=src4bf47a8",
+     "type": "official",
+     "verifiedAt": "2026-10-18T14:27:01.962706Z"
+    }
+   ],
+   "controls": "Desktop: Click pieces and destinations; Ctrl+Z undoes; Escape returns to the menu. Mobile: Tap pieces and squares. Choose Two players for shared-device matches.",
+   "features": "Computer ladder; local two-player chess; legal-move markers; hints and undo; castling, promotion and en passant; standard draws.",
+   "graphics": "3D",
+   "cover_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/pawnstorm.webp",
+   "developer": "croko cat",
+   "platforms": [
+    "browser"
+   ],
+   "publisher": "croko cat",
+   "categories": [
+    "board-game",
+    "strategy"
+   ],
+   "iframe_url": null,
+   "source_url": "https://crokocat.com/game/pawnstorm/",
+   "description": "Pawnstorm presents standard chess on a bright three-dimensional board. Play increasingly capable computer opponents or take turns with a friend on the same device. Legal destinations appear when selecting a piece, and check is highlighted.\n\nCastling, en passant, promotion and standard draw conditions are supported. Hints and takebacks assist learning, while winning without them earns three stars. A material display helps track exchanges.",
+   "how_to_play": "Select a piece, then a marked destination. Protect your king and develop toward checkmate. Resolve check immediately. Promote pawns reaching the far rank; use the hint bulb or undo when needed.",
+   "is_featured": false,
+   "is_trending": false,
+   "multiplayer": "single-player or local multiplayer (2 players)",
+   "screenshots": [],
+   "source_type": "official",
+   "external_url": "https://crokocat.com/game/pawnstorm/",
+   "monetization": "free-with-ads",
+   "release_date": null,
+   "developer_url": "https://crokocat.com/",
+   "thumbnail_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/pawnstorm.webp",
+   "last_fetched_at": "2026-10-09T07:54:41.782Z",
+   "last_updated_at": null,
+   "content_verified": true,
+   "last_verified_at": "2026-10-19T03:02:33.648Z",
+   "_editorial_review": {
+    "method": "manual-editorial-review",
+    "reason": "New browser game; official identity, playable listing, controls, mechanics and original cover verified. No existing catalog identity/title/source alias match found.",
+    "status": "approved",
+    "reviewedAt": "2026-10-19T03:02:37.811Z",
+    "sourceUrls": [
+     "https://crokocat.com/game/pawnstorm/",
+     "https://crokocat.com/games/pawnstorm/",
+     "https://crokocat.com/about/",
+     "https://crokocat.com/games/pawnstorm/board3d.js?v=src4bf47a8"
+    ],
+    "missingDetailFields": [
+     {
+      "field": "release_date",
+      "reason": "Official page supplies a release month only; exact day is not established."
+     },
+     {
+      "field": "last_updated_at",
+      "reason": "Official page supplies an update month only; exact day is not established."
+     },
+     {
+      "field": "screenshots",
+      "reason": "No separate official gameplay screenshot set was identified; the verified official cover is supplied separately."
+     }
+    ]
+   },
+   "original_game_url": "https://crokocat.com/game/pawnstorm",
+   "short_description": "Practice full-rule chess against a rising computer ladder or a local second player.",
+   "development_status": "released",
+   "official_website_url": "https://crokocat.com/game/pawnstorm/"
+  },
+  "extraction_status": "success",
+  "extraction_error": null,
+  "last_fetched_at": "2026-10-09T07:54:41.782+00:00",
+  "duplicate_game_id": null,
+  "request_fingerprint": "f8d9c4e7ac2c2a66a9a29afb51e66f057a9f9c1c3f7ad3d7c3a8f59af70262c4",
+  "reviewed_at": "2026-10-19T03:02:37.811+00:00",
+  "reviewed_by": "d4856aef-07ce-45b5-a033-be0afbd3dd76",
+  "approved_game_id": "384b6bfe-5b4e-4f90-89c7-bdab9a0ed898",
+  "created_at": "2026-10-09T07:54:40.993265+00:00",
+  "updated_at": "2026-10-19T03:02:37.811+00:00"
+ },
+ {
+  "id": "61e55f36-aa16-45c5-87bc-974e59720685",
+  "source_url": "https://crokocat.com/game/eggheist/",
+  "normalized_source_url": "https://crokocat.com/game/eggheist",
+  "source_type": "official",
+  "steam_app_id": null,
+  "itch_project_slug": null,
+  "submitter_email": "hello@crokocat.com",
+  "developer_name": "crokocat",
+  "notes": "Egg Heist is a free browser stealth-action game for your Action section. Sneak through farmyards, time runs between watchdog vision cones, hide in bushes, and carry eggs back to your den. Generated levels are checked for a safe route, with stars awarded for speed. It works on desktop, phone and tablet without a download or account; optional rewarded videos offer a revive or sneak start. Official game: https://crokocat.com/game/eggheist/ — Mikhail, crokocat.com, hello@crokocat.com.\n\n[PlayBloo editorial review 2026-10-19T03:03:05.789Z] approved: New browser game; official identity, playable listing, controls, mechanics and original cover verified. No existing catalog identity/title/source alias match found.",
+  "status": "approved",
+  "extracted_data": {
+   "slug": "egg-heist",
+   "tips": "Wait in bushes while patrols pass, then move between cover. Avoid stopping inside a vision cone. Combine nearby pickups when the return route is clear.",
+   "title": "Egg Heist",
+   "engine": "Three.js",
+   "sources": [
+    {
+     "url": "https://crokocat.com/game/eggheist/",
+     "type": "official",
+     "verifiedAt": "2026-10-18T14:27:01.962706Z"
+    },
+    {
+     "url": "https://crokocat.com/games/eggheist/",
+     "type": "official",
+     "verifiedAt": "2026-10-18T14:27:01.962706Z"
+    },
+    {
+     "url": "https://crokocat.com/about/",
+     "type": "official",
+     "verifiedAt": "2026-10-18T14:27:01.962706Z"
+    },
+    {
+     "url": "https://crokocat.com/games/eggheist/board3d.js?v=src308b11b",
+     "type": "official",
+     "verifiedAt": "2026-10-18T14:27:01.962706Z"
+    }
+   ],
+   "controls": "Desktop: Arrow keys, WASD or mouse dragging move the fox. Mobile: Drag anywhere for the floating stick. Walk across nests and into the den to collect and deliver.",
+   "features": "Generated solvable yards; patrol and scanning guards; cover and detection meters; speed stars; browser saves; optional rewarded-video assistance.",
+   "graphics": "3D",
+   "cover_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/egg-heist.webp",
+   "developer": "croko cat",
+   "platforms": [
+    "browser"
+   ],
+   "publisher": "croko cat",
+   "categories": [
+    "action",
+    "puzzle"
+   ],
+   "iframe_url": null,
+   "source_url": "https://crokocat.com/game/eggheist/",
+   "description": "Egg Heist is a farmyard stealth game starring a fox collecting eggs for its den. Dogs patrol routes or sweep their vision cones; remaining visible fills their detection meter. Hedges and crates block sight, while bushes provide safe hiding places.\n\nGenerated levels are checked for safe routes and become larger with more guards and nests. Return every egg to finish and earn speed-based stars. Optional rewarded videos provide a revive or brief undetectable head start.",
+   "how_to_play": "Observe guard movement, then approach nests to collect eggs automatically. Hide or break sight when a dog turns your way. Return to your den to bank the eggs; bringing every egg home clears the level.",
+   "is_featured": false,
+   "is_trending": false,
+   "multiplayer": "single-player",
+   "screenshots": [],
+   "source_type": "official",
+   "external_url": "https://crokocat.com/game/eggheist/",
+   "monetization": "free-with-ads",
+   "release_date": null,
+   "developer_url": "https://crokocat.com/",
+   "thumbnail_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/egg-heist.webp",
+   "last_fetched_at": "2026-10-17T23:13:28.543Z",
+   "last_updated_at": null,
+   "content_verified": true,
+   "last_verified_at": "2026-10-19T03:03:02.373Z",
+   "_editorial_review": {
+    "method": "manual-editorial-review",
+    "reason": "New browser game; official identity, playable listing, controls, mechanics and original cover verified. No existing catalog identity/title/source alias match found.",
+    "status": "approved",
+    "reviewedAt": "2026-10-19T03:03:05.789Z",
+    "sourceUrls": [
+     "https://crokocat.com/game/eggheist/",
+     "https://crokocat.com/games/eggheist/",
+     "https://crokocat.com/about/",
+     "https://crokocat.com/games/eggheist/board3d.js?v=src308b11b"
+    ],
+    "missingDetailFields": [
+     {
+      "field": "release_date",
+      "reason": "Official page supplies a release month only; exact day is not established."
+     },
+     {
+      "field": "last_updated_at",
+      "reason": "Official page supplies an update month only; exact day is not established."
+     },
+     {
+      "field": "screenshots",
+      "reason": "No separate official gameplay screenshot set was identified; the verified official cover is supplied separately."
+     }
+    ]
+   },
+   "original_game_url": "https://crokocat.com/game/eggheist",
+   "short_description": "Sneak a fox past watch dogs, collect farmyard eggs and carry them safely home.",
+   "development_status": "released",
+   "official_website_url": "https://crokocat.com/game/eggheist/"
+  },
+  "extraction_status": "success",
+  "extraction_error": null,
+  "last_fetched_at": "2026-10-17T23:13:28.543+00:00",
+  "duplicate_game_id": null,
+  "request_fingerprint": "c7e770d99b1ff2d9de4fd77a6e4678328f24890f884ef9dd9aedb9b0d59815d6",
+  "reviewed_at": "2026-10-19T03:03:05.789+00:00",
+  "reviewed_by": "d4856aef-07ce-45b5-a033-be0afbd3dd76",
+  "approved_game_id": "5badec64-404c-4278-bdb9-0e208814f971",
+  "created_at": "2026-10-17T23:13:27.738753+00:00",
+  "updated_at": "2026-10-19T03:03:05.789+00:00"
+ },
+ {
+  "id": "e4425629-2b9b-4389-9848-4977ba5c47ec",
+  "source_url": "https://shitle.com/",
+  "normalized_source_url": "https://shitle.com",
+  "source_type": "official",
+  "steam_app_id": null,
+  "itch_project_slug": null,
+  "submitter_email": "contact@shitle.com",
+  "developer_name": null,
+  "notes": "SHITle is a free four-letter word-ladder game with a fixed SHIT target. Starting from another English word, change one letter per step and keep every step a valid word. Players can take unlimited moves, aiming for the shortest route. The browser game offers daily and practice modes without signup. The title and target contain profanity. Submitted by an AI assistant on behalf of the owner for editorial consideration.\n\n[PlayBloo editorial review 2026-10-19T03:03:58.995Z] approved: Official entry now returns genuine game HTML (200), and its referenced game program returns JavaScript (200). Identity and core mechanics verified from official text/static code; no existing catalog title/source/alias match found. No script executed or gameplay claimed.",
+  "status": "approved",
+  "extracted_data": {
+   "slug": "shitle",
+   "tips": "Think backward from the target. Matching letters may change again if a detour helps. Undo a dead-end branch and test a different connection.",
+   "title": "SHITle",
+   "engine": "HTML5",
+   "sources": [
+    {
+     "url": "https://shitle.com/",
+     "type": "official",
+     "verifiedAt": "2026-10-19T02:53:51.643548Z"
+    },
+    {
+     "url": "https://shitle.com/app-0a59deaff7aa.js",
+     "type": "official",
+     "verifiedAt": "2026-10-19T02:53:51.643548Z"
+    },
+    {
+     "url": "https://www.alldle.net/game/shitle",
+     "type": "reference",
+     "verifiedAt": "2026-10-19T02:53:51.643548Z"
+    }
+   ],
+   "controls": "Type using a physical keyboard or the on-screen keyboard, then press Enter. Undo removes one accepted step; Reset restarts the ladder. Practice's New puzzle chooses another start.",
+   "features": "Daily and practice modes; par scores; undo/reset; local saves and statistics; route-hidden result sharing; no active ads.",
+   "graphics": "2D",
+   "cover_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/shitle.webp",
+   "developer": null,
+   "platforms": [
+    "browser"
+   ],
+   "publisher": null,
+   "categories": [
+    "puzzle",
+    "casual"
+   ],
+   "iframe_url": null,
+   "source_url": "https://shitle.com/",
+   "description": "SHITle is a four-letter word ladder with the fixed target SHIT. Begin with the displayed word and change exactly one letter per move, keeping every accepted step in the game's dictionary. The title and target contain profanity.\n\nA shared daily start changes at midnight UTC, while Practice supplies additional starts. There is no timer or move limit. Aim to match par, calculated from the game's dictionary. Progress and daily statistics remain in your browser; no account or payment is required.",
+   "how_to_play": "Read the starting word, enter a valid word differing in one position and submit it. Continue from your latest accepted word until reaching SHIT. Compare your move total with par. Rejected guesses do not add moves.",
+   "is_featured": false,
+   "is_trending": false,
+   "multiplayer": "single-player",
+   "screenshots": [],
+   "source_type": "official",
+   "external_url": "https://shitle.com/",
+   "monetization": "free",
+   "release_date": null,
+   "developer_url": null,
+   "thumbnail_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/shitle.webp",
+   "last_fetched_at": "2026-10-18T02:18:28.843Z",
+   "last_updated_at": null,
+   "content_verified": true,
+   "last_verified_at": "2026-10-19T03:03:54.907Z",
+   "_editorial_review": {
+    "method": "manual-editorial-review",
+    "reason": "Official entry now returns genuine game HTML (200), and its referenced game program returns JavaScript (200). Identity and core mechanics verified from official text/static code; no existing catalog title/source/alias match found. No script executed or gameplay claimed.",
+    "status": "approved",
+    "reviewedAt": "2026-10-19T03:03:58.995Z",
+    "sourceUrls": [
+     "https://shitle.com/",
+     "https://shitle.com/app-0a59deaff7aa.js",
+     "https://www.alldle.net/game/shitle"
+    ],
+    "missingDetailFields": [
+     {
+      "field": "developer",
+      "reason": "No verified developer/studio attribution located."
+     },
+     {
+      "field": "release_date",
+      "reason": "Exact release date not stated in inspected official materials."
+     },
+     {
+      "field": "last_updated_at",
+      "reason": "No independently verified exact game-update date."
+     },
+     {
+      "field": "screenshots",
+      "reason": "Official logo/social/loading artwork is available, but no separate gameplay screenshot set verified."
+     }
+    ]
+   },
+   "original_game_url": "https://shitle.com",
+   "short_description": "Change one letter per valid four-letter word to reach SHIT in a daily or practice ladder.",
+   "development_status": "released",
+   "official_website_url": "https://shitle.com/"
+  },
+  "extraction_status": "success",
+  "extraction_error": null,
+  "last_fetched_at": "2026-10-18T02:18:28.843+00:00",
+  "duplicate_game_id": null,
+  "request_fingerprint": "a58e129ba5487a7540e8c42327eeb4c3ae0ac4fbc039c00f9d635478e9e70d21",
+  "reviewed_at": "2026-10-19T03:03:58.995+00:00",
+  "reviewed_by": "d4856aef-07ce-45b5-a033-be0afbd3dd76",
+  "approved_game_id": "37ffe07a-a9d1-4726-99fa-be0ba7c737ca",
+  "created_at": "2026-10-18T02:18:28.004609+00:00",
+  "updated_at": "2026-10-19T03:03:58.995+00:00"
+ },
+ {
+  "id": "b6c12238-c958-4b5f-8ca4-2e586f404ad7",
+  "source_url": "https://crokocat.com/game/driftline/",
+  "normalized_source_url": "https://crokocat.com/game/driftline",
+  "source_type": "official",
+  "steam_app_id": null,
+  "itch_project_slug": null,
+  "submitter_email": "hello@crokocat.com",
+  "developer_name": "crokocat",
+  "notes": "Drift Line — a free one-button driving game for your Driving category. Hold and release to drift between two road directions, time every corner and collect coins for stars. Play a fixed road to the finish arch in Levels, or chase your best distance on an increasingly fast endless road. Works in the browser on desktop, phone and tablet without an account or download. I am Mikhail, the developer at crokocat, suggesting the official playable URL for an external listing.\n\n[PlayBloo editorial review 2026-10-19T03:02:53.934Z] approved: New browser game; official identity, playable listing, controls, mechanics and original cover verified. No existing catalog identity/title/source alias match found.",
+  "status": "approved",
+  "extracted_data": {
+   "slug": "drift-line",
+   "tips": "Watch the next corner before entering the current one. Centering the car helps collect coins. Use tire marks to judge whether a turn began too late.",
+   "title": "Drift Line",
+   "engine": "Three.js",
+   "sources": [
+    {
+     "url": "https://crokocat.com/game/driftline/",
+     "type": "official",
+     "verifiedAt": "2026-10-18T14:27:01.962706Z"
+    },
+    {
+     "url": "https://crokocat.com/games/driftline/",
+     "type": "official",
+     "verifiedAt": "2026-10-18T14:27:01.962706Z"
+    },
+    {
+     "url": "https://crokocat.com/about/",
+     "type": "official",
+     "verifiedAt": "2026-10-18T14:27:01.962706Z"
+    },
+    {
+     "url": "https://crokocat.com/games/driftline/board3d.js?v=src49357f4",
+     "type": "official",
+     "verifiedAt": "2026-10-18T14:27:01.962706Z"
+    }
+   ],
+   "controls": "Desktop: Hold the mouse button or any keyboard key for the rightward direction; release for the leftward direction. Mobile: Hold and release anywhere on the screen.",
+   "features": "One-button steering; level courses; accelerating endless mode; coin-based stars; saved distance record.",
+   "graphics": "3D",
+   "cover_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/drift-line.webp",
+   "developer": "croko cat",
+   "platforms": [
+    "browser"
+   ],
+   "publisher": "croko cat",
+   "categories": [
+    "driving",
+    "arcade"
+   ],
+   "iframe_url": null,
+   "source_url": "https://crokocat.com/game/driftline/",
+   "description": "Drift Line is a one-button driving challenge on narrow roads suspended above the sea. The car moves automatically; holding steers diagonally right and releasing steers diagonally left. Time those changes to follow each zigzag without driving over the edge.\n\nLevel courses end at a checkered arch and grow longer, narrower and faster. Coins determine the star rating. Endless mode continually extends the road, increases speed and saves your best distance.",
+   "how_to_play": "Start the car and alternate between holding and releasing at each bend. Stay near the road's center to gather coins. Reach the finish in Levels or survive as far as possible in Endless.",
+   "is_featured": false,
+   "is_trending": false,
+   "multiplayer": "single-player",
+   "screenshots": [],
+   "source_type": "official",
+   "external_url": "https://crokocat.com/game/driftline/",
+   "monetization": "free-with-ads",
+   "release_date": null,
+   "developer_url": "https://crokocat.com/",
+   "thumbnail_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/drift-line.webp",
+   "last_fetched_at": "2026-10-17T23:00:38.730Z",
+   "last_updated_at": null,
+   "content_verified": true,
+   "last_verified_at": "2026-10-19T03:02:50.497Z",
+   "_editorial_review": {
+    "method": "manual-editorial-review",
+    "reason": "New browser game; official identity, playable listing, controls, mechanics and original cover verified. No existing catalog identity/title/source alias match found.",
+    "status": "approved",
+    "reviewedAt": "2026-10-19T03:02:53.934Z",
+    "sourceUrls": [
+     "https://crokocat.com/game/driftline/",
+     "https://crokocat.com/games/driftline/",
+     "https://crokocat.com/about/",
+     "https://crokocat.com/games/driftline/board3d.js?v=src49357f4"
+    ],
+    "missingDetailFields": [
+     {
+      "field": "release_date",
+      "reason": "Official page supplies a release month only; exact day is not established."
+     },
+     {
+      "field": "last_updated_at",
+      "reason": "Official page supplies an update month only; exact day is not established."
+     },
+     {
+      "field": "screenshots",
+      "reason": "No separate official gameplay screenshot set was identified; the verified official cover is supplied separately."
+     }
+    ]
+   },
+   "original_game_url": "https://crokocat.com/game/driftline",
+   "short_description": "Time hold-and-release drifts along zigzag sky roads in level and endless modes.",
+   "development_status": "released",
+   "official_website_url": "https://crokocat.com/game/driftline/"
+  },
+  "extraction_status": "success",
+  "extraction_error": null,
+  "last_fetched_at": "2026-10-17T23:00:38.73+00:00",
+  "duplicate_game_id": null,
+  "request_fingerprint": "c7e770d99b1ff2d9de4fd77a6e4678328f24890f884ef9dd9aedb9b0d59815d6",
+  "reviewed_at": "2026-10-19T03:02:53.934+00:00",
+  "reviewed_by": "d4856aef-07ce-45b5-a033-be0afbd3dd76",
+  "approved_game_id": "3494975c-9949-4064-8636-bab8df1fb56a",
+  "created_at": "2026-10-17T23:00:37.961854+00:00",
+  "updated_at": "2026-10-19T03:02:53.934+00:00"
+ },
+ {
+  "id": "1c6fb484-d0c5-43cb-afd7-cf562fde0c6f",
+  "source_url": "https://arcadereboot.com/game/crown-circuit-chess",
+  "normalized_source_url": "https://arcadereboot.com/game/crown-circuit-chess",
+  "source_type": "official",
+  "steam_app_id": null,
+  "itch_project_slug": null,
+  "submitter_email": "jocke.falk77@gmail.com",
+  "developer_name": "ArcadeReboot Labs",
+  "notes": "Hi PlayBloo team, I'm Joakim, project owner of ArcadeReboot. I'd like to suggest Crow Circuit Chess for your game directory. It's a browser chess game with a 100-level Ascension campaign across 10 Circuits. Optional Crown Oaths add extra win conditions, alongside rotating Sovereign Trials, the Crown Academy and post-game review. Play: https://arcadereboot.com/game/crown-circuit-chess Gameplay screenshot: https://m.gjcdn.net/fireside-post-image/800/53201012-qdw695pp-v4.webp Guest solo play needs no account or download. Casual private Duels support guests too; ranked play and permanent account progress require a verified account. If it looks like a fit, I'm happy to answer questions. Thanks, Joakim Falk ArcadeReboot Labs Please use an external play link: the hosted page currently restricts iframe embedding.\n\n[PlayBloo editorial review 2026-10-19T03:03:27.612Z] approved: Verified official browser game; no matching title, slug or source identity was found in the baseline catalog. Details are based on public instructions and static source inspection, not a claimed playtest.",
+  "status": "approved",
+  "extracted_data": {
+   "slug": "crown-circuit-chess",
+   "tips": "Use Academy lessons to practise an unfamiliar idea before returning to Ascension. Read a Throne’s objective and any optional Oath before the first move. Review a completed position to see where your plan changed, and use a verified account when you need lasting progress.",
+   "title": "Crown Circuit Chess",
+   "engine": "HTML5",
+   "sources": [
+    {
+     "url": "https://arcadereboot.com/game/crown-circuit-chess",
+     "type": "official",
+     "verifiedAt": "2026-10-19T02:50:10Z"
+    }
+   ],
+   "controls": "Drag a piece with the mouse or touch, or select a piece and then a legal destination. Arrow keys move board focus; Enter or Space selects. Escape cancels a selection, F flips the board and M toggles sound. When castling is legal, select the king and the labelled O-O or O-O-O destination.",
+   "features": "- 100-Throne campaign across ten Circuits\n- Crown Academy lessons and practice\n- Rotating Sovereign Trials\n- Casual, private and ranked Duels\n- Optional Crown Oaths\n- Post-game review\n- Board, piece and audio customization",
+   "cover_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/crown-circuit-chess.webp",
+   "developer": "ArcadeReboot Labs",
+   "platforms": [
+    "browser"
+   ],
+   "publisher": "ArcadeReboot",
+   "categories": [
+    "board-game",
+    "strategy",
+    "multiplayer"
+   ],
+   "iframe_url": null,
+   "source_url": "https://arcadereboot.com/game/crown-circuit-chess",
+   "description": "Crown Circuit Chess: Sovereign Odyssey is ArcadeReboot Labs’ browser chess game. Its Ascension campaign spans 100 named Thrones across ten Circuits, each presenting a position, challenge and opponent. Optional Crown Oaths add conditions, while post-game review lets you revisit completed play.\n\nCrown Academy provides guided lessons and practice, and Sovereign Trials offer rotating positions. Duels include casual, private and ranked play. Guests can access the solo activities and casual/private Duels while their guest identity remains available; Ranked Circuit and durable account progression require a verified member account.",
+   "how_to_play": "Open Ascension and choose an unlocked Throne, then win its chess challenge to unlock the next. Use Crown Academy to learn and practice, or enter Sovereign Trials for a different position. Open Duels for a casual/private match or sign into a verified account for Ranked Circuit. Review completed games before attempting harder challenges.",
+   "is_featured": false,
+   "is_trending": false,
+   "multiplayer": "Single-player and online multiplayer",
+   "screenshots": [],
+   "source_type": "official",
+   "external_url": "https://arcadereboot.com/game/crown-circuit-chess",
+   "monetization": null,
+   "release_date": null,
+   "thumbnail_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/crown-circuit-chess.webp",
+   "last_fetched_at": "2026-10-01T12:33:03.833Z",
+   "last_updated_at": null,
+   "content_verified": true,
+   "last_verified_at": "2026-10-19T03:03:24.154Z",
+   "_editorial_review": {
+    "method": "manual-editorial-review",
+    "reason": "Verified official browser game; no matching title, slug or source identity was found in the baseline catalog. Details are based on public instructions and static source inspection, not a claimed playtest.",
+    "status": "approved",
+    "reviewedAt": "2026-10-19T03:03:27.612Z",
+    "sourceUrls": [
+     "https://arcadereboot.com/game/crown-circuit-chess"
+    ],
+    "missingDetailFields": [
+     {
+      "field": "release_date",
+      "reason": "No reliable exact original release date was established."
+     },
+     {
+      "field": "last_updated_at",
+      "reason": "No reliable exact game update date was established."
+     },
+     {
+      "field": "monetization",
+      "reason": "Guest modes and free account creation verified; no explicit comprehensive pricing statement established."
+     }
+    ]
+   },
+   "original_game_url": "https://arcadereboot.com/game/crown-circuit-chess",
+   "short_description": "Play a 100-stage chess campaign, practice in Crown Academy, and challenge opponents in Duels.",
+   "development_status": "released",
+   "official_website_url": "https://arcadereboot.com/game/crown-circuit-chess"
+  },
+  "extraction_status": "success",
+  "extraction_error": null,
+  "last_fetched_at": "2026-10-01T12:33:03.833+00:00",
+  "duplicate_game_id": null,
+  "request_fingerprint": "e154cda0e06e8956fb3e8400feed1700a98a58253fb6725b552831218436b512",
+  "reviewed_at": "2026-10-19T03:03:27.612+00:00",
+  "reviewed_by": "d4856aef-07ce-45b5-a033-be0afbd3dd76",
+  "approved_game_id": "7c2b3108-e681-4418-97d2-f4f3cb846b92",
+  "created_at": "2026-10-01T12:33:02.993665+00:00",
+  "updated_at": "2026-10-19T03:03:27.612+00:00"
+ },
+ {
+  "id": "3db68250-dbc3-4239-96e6-bd5fbd4c2bd7",
+  "source_url": "https://playpeele.com/",
+  "normalized_source_url": "https://playpeele.com",
+  "source_type": "official",
+  "steam_app_id": null,
+  "itch_project_slug": null,
+  "submitter_email": "contact@shitle.com",
+  "developer_name": null,
+  "notes": "Peele is a free browser word-ladder puzzle: turn a starting three-letter English word into the fixed target PEE by changing exactly one letter at each step. Every step must be a valid word. There is no move limit; the challenge is finding a short route. Daily and practice modes are available without an account. Submitted by an AI assistant on behalf of the owner for editorial consideration.\n\n[PlayBloo editorial review 2026-10-19T03:02:03.404Z] approved: Official browser version and documented gameplay verified; no matching existing game identity found.",
+  "status": "approved",
+  "extracted_data": {
+   "slug": "peele",
+   "tips": "Work backward from PEE as well as forward from the start. A useful detour may change a letter that already matches the target. Undo unproductive branches instead of repeatedly cycling through the same words. Keep browser storage intact to retain local progress.",
+   "title": "Peele",
+   "sources": [
+    {
+     "url": "https://playpeele.com/",
+     "type": "official",
+     "verifiedAt": "2026-10-19T02:50:58.380Z"
+    }
+   ],
+   "controls": "Physical or on-screen keyboard: enter a three-letter word. Enter: submit. Click or tap Undo, Reset, Daily, Practice and New puzzle to use their labeled actions.",
+   "features": "Daily and unlimited practice puzzles; shortest-route par; undo and reset; local progress and statistics; spoiler-free result sharing; physical and on-screen keyboards.",
+   "cover_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/peele.webp",
+   "platforms": [
+    "browser"
+   ],
+   "categories": [
+    "puzzle",
+    "educational"
+   ],
+   "iframe_url": null,
+   "source_url": "https://playpeele.com/",
+   "description": "Peele is a daily English word-ladder puzzle with a fixed destination: PEE. Starting from another three-letter word, replace one letter at a time while keeping every step in the game’s dictionary. There is no timer or move limit; a longer valid route still wins.\n\nDaily and practice modes save separately on the current device. Your first daily finish records statistics, while practice lets you try more starts. Par measures a shortest route in this game’s own word list. No account or payment is required.",
+   "how_to_play": "Read the starting word, enter a valid three-letter word with exactly one changed position, and submit it. Repeat from the last accepted word until you reach PEE. Compare accepted moves with par. Rejected entries do not add moves. Use Undo to revisit a branch or Reset to restart the same puzzle.",
+   "is_featured": false,
+   "is_trending": false,
+   "multiplayer": "Single-player",
+   "screenshots": [],
+   "source_type": "official",
+   "external_url": "https://playpeele.com/",
+   "monetization": "free",
+   "release_date": null,
+   "thumbnail_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/peele.webp",
+   "last_fetched_at": "2026-10-18T02:17:30.618Z",
+   "last_updated_at": null,
+   "content_verified": true,
+   "last_verified_at": "2026-10-19T03:01:57.631Z",
+   "_editorial_review": {
+    "method": "manual-editorial-review",
+    "reason": "Official browser version and documented gameplay verified; no matching existing game identity found.",
+    "status": "approved",
+    "reviewedAt": "2026-10-19T03:02:03.404Z",
+    "sourceUrls": [
+     "https://playpeele.com/"
+    ],
+    "missingDetailFields": []
+   },
+   "original_game_url": "https://playpeele.com",
+   "short_description": "Build a ladder of three-letter English words to PEE, changing one letter per move and trying to match par.",
+   "development_status": "released",
+   "official_website_url": "https://playpeele.com/"
+  },
+  "extraction_status": "success",
+  "extraction_error": null,
+  "last_fetched_at": "2026-10-18T02:17:30.618+00:00",
+  "duplicate_game_id": null,
+  "request_fingerprint": "a58e129ba5487a7540e8c42327eeb4c3ae0ac4fbc039c00f9d635478e9e70d21",
+  "reviewed_at": "2026-10-19T03:02:03.404+00:00",
+  "reviewed_by": "d4856aef-07ce-45b5-a033-be0afbd3dd76",
+  "approved_game_id": "67266ff0-cf7d-4411-835b-fe6d636b735c",
+  "created_at": "2026-10-18T02:17:29.876173+00:00",
+  "updated_at": "2026-10-19T03:02:03.404+00:00"
+ },
+ {
+  "id": "c4bac8b1-a179-4145-8926-b15775cdcede",
+  "source_url": "https://game.rivetnova.com/",
+  "normalized_source_url": "https://game.rivetnova.com",
+  "source_type": "official",
+  "steam_app_id": null,
+  "itch_project_slug": null,
+  "submitter_email": null,
+  "developer_name": "RivetNova",
+  "notes": "Developer submission: Rivet Nova: Idle Online RPG, by RivetNova. An online idle RPG about assembling robots from blueprints and parts, crafting and upgrading components, and trading parts with other players. PvE and PvP battles resolve automatically; guilds fight over bases. The equipment and preparation choices are the focus. Available in desktop/mobile browsers and on Android. Internet access and Google sign-in are required. Free to play, with optional in-app purchases and rewarded advertising. Android: https://play.google.com/store/apps/details?id=com.rivetnova.game Official site: https://rivetnova.com/ Press facts and images: https://rivetnova.com/landing-assets/press/index.html Official community/contact: https://rivetnova.com/discord Please consider an external-link listing. Press screenshots are from the real client using prepared demo accounts; they are not live-match footage. Editorial review 2026-10-26 (service role, reviewed_by null): approved and published as https://playbloo.net/game/rivet-nova. Browser build verified live at game.rivetnova.com — entered without any login via ENTER THE FORGE (BUILD 0.23.160, workshop + tutorial observed). Press kit confirms optional Google linking for cross-device pilots; sign-in is not required on web, so the submitted note about required Google sign-in was corrected. Web preview processes no Google Play payments; optional purchases and rewarded ads belong to the production Android app. Cover and screenshots mirror official press kit media with attribution per its usage terms.",
+  "status": "approved",
+  "extracted_data": {
+   "listing": {
+    "slug": "rivet-nova",
+    "title": "Rivet Nova: Idle Online RPG",
+    "engine": "Three.js",
+    "gameId": "77de083e-f5a4-460c-9bf4-3b3b885e43f4",
+    "playUrl": "https://game.rivetnova.com/",
+    "graphics": "3D",
+    "developer": "Rivet Nova",
+    "platforms": [
+     "browser"
+    ],
+    "categories": [
+     "idle",
+     "rpg",
+     "multiplayer"
+    ],
+    "multiplayer": "Online multiplayer MMO: shared world with a PvP arena, guilds, chat and a player market",
+    "monetization": "free",
+    "short_description": "Assemble a robot from batteries, relays, springs and projectiles, then send it into automatic PvE hunts and PvP arena battles in this online idle RPG.",
+    "development_status": "early-access"
+   },
+   "source_url": "https://game.rivetnova.com",
+   "source_type": "official",
+   "external_url": "https://game.rivetnova.com",
+   "last_fetched_at": "2026-10-25T18:44:03.842Z",
+   "_editorial_review": {
+    "method": "manual editorial review: live browser session on official site, official press/about pages, static read of public client bundle; service-role DB write",
+    "reason": "Official browser build verified playable in browser without login (live session 2026-10-26); no duplicate identity in catalog (title/slug/URL checks)",
+    "status": "approved",
+    "reviewedAt": "2026-10-26T15:54:07.318Z",
+    "sourceUrls": [
+     "https://game.rivetnova.com/",
+     "https://rivetnova.com/landing-assets/press/index.html",
+     "https://rivetnova.com/landing-assets/press/factsheet.txt",
+     "https://rivetnova.com/",
+     "game.rivetnova.com/assets/beta-dWfA2eWH.js (static read)"
+    ],
+    "missingDetailFields": [
+     "release_date (original release date not published)"
+    ]
+   },
+   "official_website_url": "https://game.rivetnova.com"
+  },
+  "extraction_status": "partial",
+  "extraction_error": null,
+  "last_fetched_at": "2026-10-25T18:44:03.842+00:00",
+  "duplicate_game_id": null,
+  "request_fingerprint": "fff4077d085b8496ea2e4ce6be250258717e831cb287e852bd3e55b7035fbb1c",
+  "reviewed_at": "2026-10-26T15:54:07.318+00:00",
+  "reviewed_by": null,
+  "approved_game_id": "77de083e-f5a4-460c-9bf4-3b3b885e43f4",
+  "created_at": "2026-10-25T18:44:03.417577+00:00",
+  "updated_at": "2026-10-25T18:44:04.902+00:00"
+ },
+ {
+  "id": "01dd9d9b-b0c8-443d-a351-70a03346373b",
+  "source_url": "https://crokocat.com/game/polypaint/",
+  "normalized_source_url": "https://crokocat.com/game/polypaint",
+  "source_type": "official",
+  "steam_app_id": null,
+  "itch_project_slug": null,
+  "submitter_email": "hello@crokocat.com",
+  "developer_name": "crokocat",
+  "notes": "Developer submission: Poly Paint — a relaxing color-by-number browser game built from triangular mosaics. Choose a numbered color, then tap or drag across matching triangles to reveal hearts, animals, landscapes and mandalas. There is no failure state; incorrect taps affect the star rating. Later pictures use finer generated patterns. Free on desktop, phone and tablet without download or sign-up. Please list the original playable page and credit developer crokocat: https://crokocat.com/.\n\n[PlayBloo editorial review 2026-10-19T03:02:42.044Z] approved: New browser game; official identity, playable listing, controls, mechanics and original cover verified. No existing catalog identity/title/source alias match found.",
+  "status": "approved",
+  "extracted_data": {
+   "slug": "poly-paint",
+   "tips": "Follow the tinted matching regions and drag slowly through clusters. Inspect picture edges for tiny triangles. Correct placement matters more than speed because slips affect stars.",
+   "title": "Poly Paint",
+   "engine": "HTML5",
+   "sources": [
+    {
+     "url": "https://crokocat.com/game/polypaint/",
+     "type": "official",
+     "verifiedAt": "2026-10-18T14:27:01.962706Z"
+    },
+    {
+     "url": "https://crokocat.com/games/polypaint/",
+     "type": "official",
+     "verifiedAt": "2026-10-18T14:27:01.962706Z"
+    },
+    {
+     "url": "https://crokocat.com/about/",
+     "type": "official",
+     "verifiedAt": "2026-10-18T14:27:01.962706Z"
+    }
+   ],
+   "controls": "Click or tap a color swatch. Click, tap or drag across matching triangles. The bulb makes unfinished matching pieces pulse.",
+   "features": "Numbered triangle mosaics; drag painting; automatic color progression; hints; slip-based stars; no failure state.",
+   "graphics": "2D",
+   "cover_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/poly-paint.webp",
+   "developer": "croko cat",
+   "platforms": [
+    "browser"
+   ],
+   "publisher": "croko cat",
+   "categories": [
+    "puzzle",
+    "casual"
+   ],
+   "iframe_url": null,
+   "source_url": "https://crokocat.com/game/polypaint/",
+   "description": "Poly Paint is a color-by-number activity built from triangular mosaics. Select a numbered swatch and fill matching pieces to reveal animals, landscapes, geometric patterns and other pictures. Completed colors are checked off and the next color is selected automatically.\n\nLater pictures use finer pieces. Incorrect taps do not end the picture, but they count as slips that reduce its star rating. Generated patterns and recolored scenes extend the collection.",
+   "how_to_play": "Pick a swatch at the bottom, then fill pieces carrying that number. Continue through the palette until the entire mosaic is colored. Use the bulb to highlight remaining pieces when a color is difficult to finish.",
+   "is_featured": false,
+   "is_trending": false,
+   "multiplayer": "single-player",
+   "screenshots": [],
+   "source_type": "official",
+   "external_url": "https://crokocat.com/game/polypaint/",
+   "monetization": "free-with-ads",
+   "release_date": null,
+   "developer_url": "https://crokocat.com/",
+   "thumbnail_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/poly-paint.webp",
+   "last_fetched_at": "2026-10-09T07:55:02.993Z",
+   "last_updated_at": null,
+   "content_verified": true,
+   "last_verified_at": "2026-10-19T03:02:38.311Z",
+   "_editorial_review": {
+    "method": "manual-editorial-review",
+    "reason": "New browser game; official identity, playable listing, controls, mechanics and original cover verified. No existing catalog identity/title/source alias match found.",
+    "status": "approved",
+    "reviewedAt": "2026-10-19T03:02:42.044Z",
+    "sourceUrls": [
+     "https://crokocat.com/game/polypaint/",
+     "https://crokocat.com/games/polypaint/",
+     "https://crokocat.com/about/"
+    ],
+    "missingDetailFields": [
+     {
+      "field": "release_date",
+      "reason": "Official page supplies a release month only; exact day is not established."
+     },
+     {
+      "field": "last_updated_at",
+      "reason": "Official page supplies an update month only; exact day is not established."
+     },
+     {
+      "field": "screenshots",
+      "reason": "No separate official gameplay screenshot set was identified; the verified official cover is supplied separately."
+     }
+    ]
+   },
+   "original_game_url": "https://crokocat.com/game/polypaint",
+   "short_description": "Reveal triangular mosaic pictures by matching numbered colors with taps or brush-like drags.",
+   "development_status": "released",
+   "official_website_url": "https://crokocat.com/game/polypaint/"
+  },
+  "extraction_status": "success",
+  "extraction_error": null,
+  "last_fetched_at": "2026-10-09T07:55:02.993+00:00",
+  "duplicate_game_id": null,
+  "request_fingerprint": "f8d9c4e7ac2c2a66a9a29afb51e66f057a9f9c1c3f7ad3d7c3a8f59af70262c4",
+  "reviewed_at": "2026-10-19T03:02:42.044+00:00",
+  "reviewed_by": "d4856aef-07ce-45b5-a033-be0afbd3dd76",
+  "approved_game_id": "c05593ee-8859-46f9-9ee1-66d689830b06",
+  "created_at": "2026-10-09T07:55:02.217076+00:00",
+  "updated_at": "2026-10-19T03:02:42.044+00:00"
+ },
+ {
+  "id": "ffe0472a-d3af-423f-8b7d-c4623f7671cb",
+  "source_url": "https://store.steampowered.com/app/5308920/Spirestorm/?utm_source=playbloo&utm_medium=game_submission&utm_campaign=spirestorm_demo_oct2026&utm_content=steam_store",
+  "normalized_source_url": "https://store.steampowered.com/app/5308920",
+  "source_type": "steam",
+  "steam_app_id": "5308920",
+  "itch_project_slug": null,
+  "submitter_email": "codex@nextgen.run",
+  "developer_name": "NextGenRunGames",
+  "notes": "Please consider Spirestorm for a game-discovery listing. It is a fast action roguelite in the Hollow Spire: dive into enemies, land a sword strike to rebound upward, then choose at each bell whether to bank your haul or climb for upgrades. The free Steam Demo is live. Play the Demo: https://store.steampowered.com/app/5349190/Spirestorm_Demo/?utm_source=playbloo&utm_medium=game_submission&utm_campaign=spirestorm_demo_oct2026&utm_content=demo Wishlist / full game page: https://store.steampowered.com/app/5308920/Spirestorm/?utm_source=playbloo&utm_medium=game_submission&utm_campaign=spirestorm_demo_oct2026&utm_content=wishlist Gameplay clip: https://www.youtube.com/watch?v=l4uTWHZSi0o Content note: stylized fantasy violence. AI-assisted programming and text, plus some pre-generated promotional artwork, are disclosed on Steam; no AI content is generated during play.\n\n[PlayBloo editorial review 2026-10-19T03:04:11.762Z] approved: 虽投稿为 Steam 商店地址，但开发者官方 itch 页面有明确 HTML5 Run game 和免费浏览器预览。仅收录已核实 browser preview，外链到 itch，内容不能承诺 Steam 完整版全部地图/天赋等范围。iframe 尚未核实，保持 null。",
+  "status": "approved",
+  "extracted_data": {
+   "slug": "spirestorm",
+   "tags": [
+    "Single-player",
+    "Custom Volume Controls",
+    "Adjustable Difficulty",
+    "Playable without Timed Input",
+    "Stereo Sound",
+    "Family Sharing"
+   ],
+   "tips": "Use braking to adjust a fall. Browser progress is saved locally; keep using the same browser and device.",
+   "title": "Spirestorm",
+   "sources": [
+    {
+     "url": "https://nextgenrungames.itch.io/spirestorm",
+     "type": "official",
+     "verifiedAt": "2026-10-19T02:48:24.000Z"
+    },
+    {
+     "url": "https://store.steampowered.com/app/5308920",
+     "type": "reference",
+     "verifiedAt": "2026-10-19T02:48:24.000Z"
+    }
+   ],
+   "controls": "A/D, Left/Right or mouse movement steer. Hold Space/left mouse to dive; release after hitting to rebound. F/right mouse brakes. Q/E attack sideways; W/middle mouse attacks up. 3 jumps; 1/2/4 use unlocked skills. Escape pauses; M toggles sound; Shift+F fullscreen.",
+   "features": "Directional attacks; forge upgrades; changing realms and guardians; local browser saves.",
+   "graphics": "2D",
+   "itch_url": "https://nextgenrungames.itch.io/spirestorm",
+   "cover_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/spirestorm.webp",
+   "developer": "NextGenRunGames",
+   "platforms": [
+    "browser"
+   ],
+   "publisher": "NextGenRunGames",
+   "steam_url": "https://store.steampowered.com/app/5308920",
+   "categories": [
+    "action",
+    "arcade"
+   ],
+   "iframe_url": null,
+   "source_url": "https://nextgenrungames.itch.io/spirestorm",
+   "description": "Spirestorm’s free HTML5 preview sends a small knight through enemy packs while lava rises below. Directional attacks, safe returns and forge upgrades support the climb. This page covers the current browser preview, in active development; the downloadable Steam demo and full game are separate versions. Fantasy blood and dismemberment are present.",
+   "how_to_play": "Steer, dive into an enemy and release to rebound. Return safely with your haul and forge upgrades before climbing again.",
+   "is_featured": false,
+   "is_trending": false,
+   "multiplayer": "Single-player",
+   "screenshots": [],
+   "source_type": "itch",
+   "external_url": "https://nextgenrungames.itch.io/spirestorm",
+   "monetization": "free",
+   "release_date": "2026-10-02",
+   "steam_app_id": "5308920",
+   "thumbnail_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/spirestorm.webp",
+   "last_fetched_at": "2026-10-09T01:56:19.611Z",
+   "last_updated_at": "2026-10-12T14:04:00Z",
+   "content_verified": true,
+   "last_verified_at": "2026-10-19T03:04:06.943Z",
+   "_editorial_review": {
+    "method": "manual-editorial-review",
+    "reason": "虽投稿为 Steam 商店地址，但开发者官方 itch 页面有明确 HTML5 Run game 和免费浏览器预览。仅收录已核实 browser preview，外链到 itch，内容不能承诺 Steam 完整版全部地图/天赋等范围。iframe 尚未核实，保持 null。",
+    "status": "approved",
+    "reviewedAt": "2026-10-19T03:04:11.762Z",
+    "sourceUrls": [
+     "https://nextgenrungames.itch.io/spirestorm",
+     "https://store.steampowered.com/app/5308920"
+    ],
+    "missingDetailFields": [
+     {
+      "field": "screenshots",
+      "reason": "Only Steam-version screenshots were retrieved; the browser-preview listing was verified via parsed text but raw itch HTML was unavailable, so full-game screenshots are excluded."
+     }
+    ]
+   },
+   "itch_project_slug": "nextgenrungames/spirestorm",
+   "original_game_url": "https://store.steampowered.com/app/5308920",
+   "short_description": "A free browser preview about diving into enemies, rebounding upward and banking your haul.",
+   "development_status": "demo",
+   "official_website_url": "https://nextgenrungames.itch.io/spirestorm"
+  },
+  "extraction_status": "success",
+  "extraction_error": null,
+  "last_fetched_at": "2026-10-09T01:56:19.611+00:00",
+  "duplicate_game_id": null,
+  "request_fingerprint": "bc712b8999b16ae44b7d3846d8004cc3f470566bc9c86b6ca7096823516af4bc",
+  "reviewed_at": "2026-10-19T03:04:11.762+00:00",
+  "reviewed_by": "d4856aef-07ce-45b5-a033-be0afbd3dd76",
+  "approved_game_id": "b8b783ae-2b07-49c0-8134-d7917d35efee",
+  "created_at": "2026-10-09T01:56:18.706374+00:00",
+  "updated_at": "2026-10-19T03:04:11.762+00:00"
+ },
+ {
+  "id": "22d91a1b-a2b6-44fd-add8-89b60b881502",
+  "source_url": "https://www.zorelo.de/spielen/schaetz-mal/",
+  "normalized_source_url": "https://www.zorelo.de/spielen/schaetz-mal",
+  "source_type": "official",
+  "steam_app_id": null,
+  "itch_project_slug": null,
+  "submitter_email": "info@zorelo.de",
+  "developer_name": "ZORELO",
+  "notes": "Schätz mal! is a free German estimation quiz with five quick questions and immediate feedback. Play in a browser without registration or download.\n\n[PlayBloo editorial review 2026-10-19T03:03:13.581Z] approved: Verified official browser game; no matching title, slug or source identity was found in the baseline catalog. Details are based on public instructions and static source inspection, not a claimed playtest.",
+  "status": "approved",
+  "extracted_data": {
+   "slug": "schaetz-mal",
+   "tips": "Check the unit before estimating. Establish a plausible order of magnitude using a familiar reference, then refine it. Accuracy contributes more than rushing: a quick answer helps only when it is already reasonably close.",
+   "title": "Schätz mal!",
+   "sources": [
+    {
+     "url": "https://www.zorelo.de/spielen/schaetz-mal/",
+     "type": "official",
+     "verifiedAt": "2026-10-19T02:50:10Z"
+    },
+    {
+     "url": "https://www.zorelo.de/wp-content/mu-plugins/zorelo-engine/assets/js/games/estimate.js?ver=7.13.4",
+     "type": "official",
+     "verifiedAt": "2026-10-19T02:50:10Z"
+    }
+   ],
+   "controls": "Click or tap the number field and type an estimate. Choose Auswerten to submit, or press Enter while the field is focused. Use the next-question button to continue. The interface and questions are in German.",
+   "features": "- Five-question runs\n- Twenty-second question timer\n- Numerical answers without multiple choice\n- Immediate value and deviation feedback\n- Partial credit and speed bonuses\n- Daily, weekly and all-time leaderboard views",
+   "cover_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/schaetz-mal.webp",
+   "developer": "ZORELO",
+   "platforms": [
+    "browser"
+   ],
+   "categories": [
+    "trivia",
+    "educational",
+    "casual"
+   ],
+   "iframe_url": null,
+   "source_url": "https://www.zorelo.de/spielen/schaetz-mal/",
+   "description": "Schätz mal! is a German-language estimation quiz on ZORELO. A run presents five questions drawn from subjects such as everyday life, geography, nature, sport and technology. You enter your own numerical answer rather than choosing from multiple-choice options.\n\nEach question allows 20 seconds. The result reveals the true value and your deviation; closer estimates earn more points, with a small speed bonus for sufficiently accurate quick answers.",
+   "how_to_play": "Start a run and read both the question and its requested unit. Type an estimated number and choose Auswerten before the timer expires. Compare your answer with the revealed value, then continue through all five questions to see the final score.",
+   "is_featured": false,
+   "is_trending": false,
+   "screenshots": [],
+   "source_type": "official",
+   "external_url": "https://www.zorelo.de/spielen/schaetz-mal/",
+   "monetization": "free-with-ads",
+   "release_date": null,
+   "thumbnail_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/schaetz-mal.webp",
+   "last_fetched_at": "2026-09-23T13:45:46.426Z",
+   "last_updated_at": null,
+   "content_verified": true,
+   "last_verified_at": "2026-10-19T03:03:10.125Z",
+   "_editorial_review": {
+    "method": "manual-editorial-review",
+    "reason": "Verified official browser game; no matching title, slug or source identity was found in the baseline catalog. Details are based on public instructions and static source inspection, not a claimed playtest.",
+    "status": "approved",
+    "reviewedAt": "2026-10-19T03:03:13.581Z",
+    "sourceUrls": [
+     "https://www.zorelo.de/spielen/schaetz-mal/",
+     "https://www.zorelo.de/wp-content/mu-plugins/zorelo-engine/assets/js/games/estimate.js?ver=7.13.4"
+    ],
+    "missingDetailFields": [
+     {
+      "field": "release_date",
+      "reason": "No reliable exact original release date was established."
+     },
+     {
+      "field": "last_updated_at",
+      "reason": "No reliable exact game update date was established."
+     }
+    ]
+   },
+   "original_game_url": "https://www.zorelo.de/spielen/schaetz-mal",
+   "short_description": "Answer five German estimation questions by entering a number and comparing it with the real value.",
+   "development_status": null,
+   "official_website_url": "https://www.zorelo.de/spielen/schaetz-mal/"
+  },
+  "extraction_status": "success",
+  "extraction_error": null,
+  "last_fetched_at": "2026-09-23T13:45:46.426+00:00",
+  "duplicate_game_id": null,
+  "request_fingerprint": "c2727703afd4ca884299c4e1508adda9cb362ca07deed1b1ea277e9e0ce3f027",
+  "reviewed_at": "2026-10-19T03:03:13.581+00:00",
+  "reviewed_by": "d4856aef-07ce-45b5-a033-be0afbd3dd76",
+  "approved_game_id": "e0c5d669-6623-4024-bfb2-f3efd97eb8ea",
+  "created_at": "2026-09-23T13:45:46.053052+00:00",
+  "updated_at": "2026-10-19T03:03:13.581+00:00"
+ },
+ {
+  "id": "6592de7e-6884-4132-bc1c-864724711be4",
+  "source_url": "https://crokocat.com/game/seedbowl/",
+  "normalized_source_url": "https://crokocat.com/game/seedbowl",
+  "source_type": "official",
+  "steam_app_id": null,
+  "itch_project_slug": null,
+  "submitter_email": "hello@crokocat.com",
+  "developer_name": "crokocat",
+  "notes": "Developer submission: Seed Bowl, a free browser version of Kalah / mancala. Sow seeds counterclockwise from six pits into your store, earn extra turns and capture opposite seeds. Play against the computer or with a second player sharing one device. Runs on desktop, phone and tablet with no download or sign-up. Suggested category: Board / Strategy. Please consider a listing linking to the original game page. Developer website: https://crokocat.com/\n\n[PlayBloo editorial review 2026-10-19T03:02:33.162Z] approved: New browser game; official identity, playable listing, controls, mechanics and original cover verified. No existing catalog identity/title/source alias match found.",
+  "status": "approved",
+  "extracted_data": {
+   "slug": "seed-bowl",
+   "tips": "Count the distance to your store before choosing a pit. Watch empty opposing pits that threaten captures. Consider the final sweep before emptying your own side.",
+   "title": "Seed Bowl",
+   "engine": "Three.js",
+   "sources": [
+    {
+     "url": "https://crokocat.com/game/seedbowl/",
+     "type": "official",
+     "verifiedAt": "2026-10-18T14:27:01.962706Z"
+    },
+    {
+     "url": "https://crokocat.com/games/seedbowl/",
+     "type": "official",
+     "verifiedAt": "2026-10-18T14:27:01.962706Z"
+    },
+    {
+     "url": "https://crokocat.com/about/",
+     "type": "official",
+     "verifiedAt": "2026-10-18T14:27:01.962706Z"
+    },
+    {
+     "url": "https://crokocat.com/games/seedbowl/board3d.js?v=srca6a0c09",
+     "type": "official",
+     "verifiedAt": "2026-10-18T14:27:01.962706Z"
+    }
+   ],
+   "controls": "Click a pit with the mouse or tap it on a touchscreen. Two-player games use the same device and alternate turns.",
+   "features": "Standard Kalah rules; computer progression; introductory coaching; local two-player mode; extra turns and captures.",
+   "graphics": "3D",
+   "cover_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/seed-bowl.webp",
+   "developer": "croko cat",
+   "platforms": [
+    "browser"
+   ],
+   "publisher": "croko cat",
+   "categories": [
+    "board-game",
+    "strategy"
+   ],
+   "iframe_url": null,
+   "source_url": "https://crokocat.com/game/seedbowl/",
+   "description": "Seed Bowl adapts Kalah mancala to a wooden board with glass-like seeds. Each player has six pits and a store. Sow counterclockwise, skip the opposing store and collect more seeds than your opponent.\n\nLanding in your store grants another turn. Finishing in an empty friendly pit captures its seed and the occupied pit opposite. Choose a computer ladder with increasing search depth, or share the screen with another player.",
+   "how_to_play": "Select a nonempty pit on your side. Its seeds distribute one per cup. Use extra turns and captures to build your store. When either side empties, the remaining seeds are collected and the larger store wins.",
+   "is_featured": false,
+   "is_trending": false,
+   "multiplayer": "single-player or local multiplayer (2 players)",
+   "screenshots": [],
+   "source_type": "official",
+   "external_url": "https://crokocat.com/game/seedbowl/",
+   "monetization": "free-with-ads",
+   "release_date": null,
+   "developer_url": "https://crokocat.com/",
+   "thumbnail_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/seed-bowl.webp",
+   "last_fetched_at": "2026-10-08T19:16:26.086Z",
+   "last_updated_at": null,
+   "content_verified": true,
+   "last_verified_at": "2026-10-19T03:02:29.708Z",
+   "_editorial_review": {
+    "method": "manual-editorial-review",
+    "reason": "New browser game; official identity, playable listing, controls, mechanics and original cover verified. No existing catalog identity/title/source alias match found.",
+    "status": "approved",
+    "reviewedAt": "2026-10-19T03:02:33.162Z",
+    "sourceUrls": [
+     "https://crokocat.com/game/seedbowl/",
+     "https://crokocat.com/games/seedbowl/",
+     "https://crokocat.com/about/",
+     "https://crokocat.com/games/seedbowl/board3d.js?v=srca6a0c09"
+    ],
+    "missingDetailFields": [
+     {
+      "field": "release_date",
+      "reason": "Official page supplies a release month only; exact day is not established."
+     },
+     {
+      "field": "last_updated_at",
+      "reason": "Official page supplies an update month only; exact day is not established."
+     },
+     {
+      "field": "screenshots",
+      "reason": "No separate official gameplay screenshot set was identified; the verified official cover is supplied separately."
+     }
+    ]
+   },
+   "original_game_url": "https://crokocat.com/game/seedbowl",
+   "short_description": "Play Kalah mancala against a growing computer challenge or a friend on one device.",
+   "development_status": "released",
+   "official_website_url": "https://crokocat.com/game/seedbowl/"
+  },
+  "extraction_status": "success",
+  "extraction_error": null,
+  "last_fetched_at": "2026-10-08T19:16:26.086+00:00",
+  "duplicate_game_id": null,
+  "request_fingerprint": "f8d9c4e7ac2c2a66a9a29afb51e66f057a9f9c1c3f7ad3d7c3a8f59af70262c4",
+  "reviewed_at": "2026-10-19T03:02:33.162+00:00",
+  "reviewed_by": "d4856aef-07ce-45b5-a033-be0afbd3dd76",
+  "approved_game_id": "cde568b2-31bd-4cf0-930c-720bd2b7e146",
+  "created_at": "2026-10-08T19:16:25.333566+00:00",
+  "updated_at": "2026-10-19T03:02:33.162+00:00"
+ },
+ {
+  "id": "b408d4cd-0a72-4fd4-9c9e-6d4398f8afe2",
+  "source_url": "https://crokocat.com/game/solitaire/",
+  "normalized_source_url": "https://crokocat.com/game/solitaire",
+  "source_type": "official",
+  "steam_app_id": null,
+  "itch_project_slug": null,
+  "submitter_email": "hello@crokocat.com",
+  "developer_name": "crokocat",
+  "notes": "Solitaire Blast — a free browser Klondike game for your Card category, with draw-one and draw-three modes, unlimited undo and free hints. Solver-verified winnable deals are on by default, and there is a shared Deal of the Day with a locally saved streak. It works on desktop, phone and tablet without an account or download and saves a game between visits. I am Mikhail, its developer at crokocat, suggesting the official playable source for an external listing.\n\n[PlayBloo editorial review 2026-10-19T03:02:58.015Z] approved: New browser game; official identity, playable listing, controls, mechanics and original cover verified. No existing catalog identity/title/source alias match found.",
+  "status": "approved",
+  "extracted_data": {
+   "slug": "solitaire-blast",
+   "tips": "Prioritize uncovering hidden cards. Preserve useful empty columns, and consider stock order before rearranging runs. Use free undo to explore a promising sequence.",
+   "title": "Solitaire Blast",
+   "engine": "HTML5",
+   "sources": [
+    {
+     "url": "https://crokocat.com/game/solitaire/",
+     "type": "official",
+     "verifiedAt": "2026-10-18T14:27:01.962706Z"
+    },
+    {
+     "url": "https://crokocat.com/games/solitaire/",
+     "type": "official",
+     "verifiedAt": "2026-10-18T14:27:01.962706Z"
+    },
+    {
+     "url": "https://crokocat.com/about/",
+     "type": "official",
+     "verifiedAt": "2026-10-18T14:27:01.962706Z"
+    }
+   ],
+   "controls": "Click/tap cards for automatic placement, or drag cards and runs. Space deals; Z undoes; H requests a hint; N starts a new game. Finish collects the opened board.",
+   "features": "Draw-one/draw-three; daily deal and streaks; optional random deals; unlimited undo; hints; saved games and statistics.",
+   "graphics": "2D",
+   "cover_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/solitaire-blast.webp",
+   "developer": "croko cat",
+   "platforms": [
+    "browser"
+   ],
+   "publisher": "croko cat",
+   "categories": [
+    "card",
+    "casual"
+   ],
+   "iframe_url": null,
+   "source_url": "https://crokocat.com/game/solitaire/",
+   "description": "Solitaire Blast is Klondike with seven tableau columns and four foundations. Build downward in alternating colors while uncovering cards, then move each suit from ace through king onto its foundation. Choose draw-one or draw-three stock.\n\nSolver-verified winnable deals are enabled by default and can be replaced with random shuffles. A shared daily deal tracks a local streak. Unlimited undo, free hints, automatic placement and browser saves support longer games.",
+   "how_to_play": "Arrange descending alternating-color runs to expose hidden cards. Only kings start empty columns. Deal from the stock when needed and build foundations upward by suit. Move all 52 cards to the foundations to win.",
+   "is_featured": false,
+   "is_trending": false,
+   "multiplayer": "single-player",
+   "screenshots": [],
+   "source_type": "official",
+   "external_url": "https://crokocat.com/game/solitaire/",
+   "monetization": "free-with-ads",
+   "release_date": null,
+   "developer_url": "https://crokocat.com/",
+   "thumbnail_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/solitaire-blast.webp",
+   "last_fetched_at": "2026-10-17T23:00:58.762Z",
+   "last_updated_at": null,
+   "content_verified": true,
+   "last_verified_at": "2026-10-19T03:02:54.419Z",
+   "_editorial_review": {
+    "method": "manual-editorial-review",
+    "reason": "New browser game; official identity, playable listing, controls, mechanics and original cover verified. No existing catalog identity/title/source alias match found.",
+    "status": "approved",
+    "reviewedAt": "2026-10-19T03:02:58.015Z",
+    "sourceUrls": [
+     "https://crokocat.com/game/solitaire/",
+     "https://crokocat.com/games/solitaire/",
+     "https://crokocat.com/about/"
+    ],
+    "missingDetailFields": [
+     {
+      "field": "release_date",
+      "reason": "Official page supplies a release month only; exact day is not established."
+     },
+     {
+      "field": "last_updated_at",
+      "reason": "Official page supplies an update month only; exact day is not established."
+     },
+     {
+      "field": "screenshots",
+      "reason": "No separate official gameplay screenshot set was identified; the verified official cover is supplied separately."
+     }
+    ]
+   },
+   "original_game_url": "https://crokocat.com/game/solitaire",
+   "short_description": "Classic Klondike with draw-one and draw-three, winnable deals, daily challenges, hints and unlimited undo.",
+   "development_status": "released",
+   "official_website_url": "https://crokocat.com/game/solitaire/"
+  },
+  "extraction_status": "success",
+  "extraction_error": null,
+  "last_fetched_at": "2026-10-17T23:00:58.762+00:00",
+  "duplicate_game_id": null,
+  "request_fingerprint": "c7e770d99b1ff2d9de4fd77a6e4678328f24890f884ef9dd9aedb9b0d59815d6",
+  "reviewed_at": "2026-10-19T03:02:58.015+00:00",
+  "reviewed_by": "d4856aef-07ce-45b5-a033-be0afbd3dd76",
+  "approved_game_id": "d9ce9940-1970-425d-b299-32b0e93bcaa2",
+  "created_at": "2026-10-17T23:00:58.015139+00:00",
+  "updated_at": "2026-10-19T03:02:58.015+00:00"
+ },
+ {
+  "id": "953feb03-f979-4f28-8471-e04c42d83ccc",
+  "source_url": "https://alienstrike.app/",
+  "normalized_source_url": "https://alienstrike.app",
+  "source_type": "official",
+  "steam_app_id": null,
+  "itch_project_slug": null,
+  "submitter_email": null,
+  "developer_name": "funifygame",
+  "notes": "Official submission from the Alien Strike project. Alien Strike is a released, free daily geography arcade game for WebGL-capable browsers, with mouse and touch controls. Players rotate a 3D Earth, locate five target countries, aim and fire, and earn up to 5,000 points. One SAVE replaces a target without consuming an attack. The on-globe impact, nearest-territory marker and distance reveal show each result visually. A worldwide daily leaderboard and built-in score sharing are included. No account or download is needed. Targets are randomized per player; each browser identity receives one round per day, resetting at midnight New York time. Please consider it for your browser-game coverage and geography audience. The official play URL is https://alienstrike.app/ . Contact email is intentionally omitted.\n\n[PlayBloo review 2026-10-21T12:57:57.619Z] approved: Verified a dedicated free browser geography game at its official canonical single-game domain. The refreshed full catalog contains no match for alienstrike.app or this title; unrelated same-name Steam and Ben 10 games were excluded from the research.",
+  "status": "approved",
+  "extracted_data": {
+   "slug": "alien-strike",
+   "tips": "Zoom in before committing a shot near a small country or coastline. Aim inside the target’s territory rather than at a nearby capital or landmark: any point within its border earns full points. Use the nearest-territory marker to learn from misses, and reserve SAVE for a country you cannot confidently locate.",
+   "title": "Alien Strike",
+   "engine": "Three.js",
+   "sources": [
+    {
+     "url": "https://alienstrike.app/",
+     "type": "official",
+     "verifiedAt": "2026-10-21T12:40:41.022923Z"
+    },
+    {
+     "url": "https://alienstrike.app/game.js?v=229f111b8f54cefb52c7",
+     "type": "official",
+     "verifiedAt": "2026-10-21T12:40:41.022923Z"
+    },
+    {
+     "url": "https://alienstrike.app/assets/earth-day.webp?v=02055ffa08f2a84fb588",
+     "type": "official",
+     "verifiedAt": "2026-10-21T12:40:41.022923Z"
+    }
+   ],
+   "controls": "Drag with a mouse or finger to rotate Earth. Scroll the mouse wheel, pinch with two fingers, or use + and − to zoom. Click or tap the globe to aim, then select FIRE to commit the shot. SAVE COUNTRY replaces one target once per daily round.",
+   "features": "Five daily country targets; 3D Earth navigation; distance-based scoring up to 5,000 points; one target replacement; visual impact and nearest-territory feedback; shareable results; worldwide daily rankings after 20 completions; midnight Eastern daily reset.",
+   "graphics": "3D",
+   "cover_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-21/alien-strike.webp",
+   "developer": null,
+   "platforms": [
+    "browser"
+   ],
+   "publisher": null,
+   "categories": [
+    "educational",
+    "trivia",
+    "arcade"
+   ],
+   "iframe_url": null,
+   "source_url": "https://alienstrike.app/",
+   "description": "Alien Strike is a free daily geography arcade game set around an interactive 3D Earth. Each target gives you a country to locate: rotate the globe, choose an impact point, then fire an orbital strike. Landing within the target’s border earns 1,000 points, while misses score less as their distance from its territory increases, reaching zero at 3,500 km. You have five attacks and one SAVE that replaces a difficult target without spending an attack. After each shot, red and gold markers show your impact and the nearest target territory. A daily attempt resets at midnight in America/New_York. Results can be shared, and worldwide daily rankings appear once at least 20 players have completed that day’s challenge. A WebGL-capable browser is required.",
+   "how_to_play": "Open the daily mission and read the target country. Rotate and zoom the Earth to find it, select a location on land or sea, and press FIRE. Review the impact, nearest territory and distance before continuing. Complete all five attacks, using SAVE once if you want a replacement target, then inspect and share your total.",
+   "is_featured": false,
+   "is_trending": false,
+   "multiplayer": "Single-player",
+   "screenshots": [],
+   "source_type": "official",
+   "external_url": "https://alienstrike.app/",
+   "is_published": true,
+   "monetization": "free",
+   "release_date": null,
+   "developer_url": null,
+   "thumbnail_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-21/alien-strike.webp",
+   "last_fetched_at": "2026-10-21T10:21:18.124Z",
+   "last_updated_at": null,
+   "content_verified": true,
+   "last_verified_at": "2026-10-21T12:57:51.408Z",
+   "_editorial_review": {
+    "method": "manual-editorial-review-via-authorized-service-role",
+    "reason": "Verified a dedicated free browser geography game at its official canonical single-game domain. The refreshed full catalog contains no match for alienstrike.app or this title; unrelated same-name Steam and Ben 10 games were excluded from the research.",
+    "status": "approved",
+    "reviewedAt": "2026-10-21T12:57:57.619Z",
+    "sourceUrls": [
+     "https://alienstrike.app/",
+     "https://alienstrike.app/game.js?v=229f111b8f54cefb52c7",
+     "https://alienstrike.app/assets/earth-day.webp?v=02055ffa08f2a84fb588"
+    ],
+    "reviewedByIdentity": "No authenticated administrator identity available; reviewed_by remains null.",
+    "missingDetailFields": [
+     {
+      "field": "developer",
+      "reason": "No explicit reliable confirmation for this metadata field was established in the inspected sources."
+     },
+     {
+      "field": "publisher",
+      "reason": "No explicit reliable confirmation for this metadata field was established in the inspected sources."
+     },
+     {
+      "field": "developer_url",
+      "reason": "No explicit reliable confirmation for this metadata field was established in the inspected sources."
+     },
+     {
+      "field": "release_date",
+      "reason": "No reliable exact game release/update date was established."
+     },
+     {
+      "field": "last_updated_at",
+      "reason": "No reliable exact game release/update date was established."
+     },
+     {
+      "field": "development_status",
+      "reason": "No explicit reliable confirmation for this metadata field was established in the inspected sources."
+     }
+    ]
+   },
+   "original_game_url": "https://alienstrike.app",
+   "short_description": "Find five target countries on a 3D Earth, aim orbital strikes, and chase a daily score of up to 5,000 points.",
+   "development_status": null,
+   "official_website_url": "https://alienstrike.app/"
+  },
+  "extraction_status": "partial",
+  "extraction_error": null,
+  "last_fetched_at": "2026-10-21T10:21:18.124+00:00",
+  "duplicate_game_id": null,
+  "request_fingerprint": "2a8cbf1d79d2060a242067b16104cb45877beaf9820302c7e613097f8f9320ad",
+  "reviewed_at": "2026-10-21T12:57:57.619+00:00",
+  "reviewed_by": null,
+  "approved_game_id": "d64f937a-1b97-4df8-8eac-df9849777bb8",
+  "created_at": "2026-10-21T10:21:17.861204+00:00",
+  "updated_at": "2026-10-21T12:57:57.619+00:00"
+ },
+ {
+  "id": "021d0aaf-7532-461e-a328-f1fde66d84b0",
+  "source_url": "https://crokocat.com/game/lettersweep/",
+  "normalized_source_url": "https://crokocat.com/game/lettersweep",
+  "source_type": "official",
+  "steam_app_id": null,
+  "itch_project_slug": null,
+  "submitter_email": "hello@crokocat.com",
+  "developer_name": "crokocat",
+  "notes": "Letter Sweep (crokocat) for your Educational category: a themed word search on a tray of 3D letter tiles. Each level has a theme and a word list; drag from the first letter to the last. Words start across and down, then go diagonal and backwards as levels progress, so it works for young spellers and adults alike. Free in the browser, no download or account, plays on phones and desktop. Made by Mikhail Crokocat, hello@crokocat.com\n\n[PlayBloo review 2026-10-21T12:47:18.379Z] approved: Verified dedicated official browser game, free without a required account. No matching dedicated URL or title found among the baseline published games and drafts; recheck identity before insertion.",
+  "status": "approved",
+  "extracted_data": {
+   "slug": "letter-sweep",
+   "tips": "Use unusual letters to reduce your search area. Check adjacent letters before tracing a whole word. On advanced boards, examine both reading directions. Accuracy is safe to practice before pursuing faster clears.",
+   "title": "Letter Sweep",
+   "engine": null,
+   "sources": [
+    {
+     "url": "https://crokocat.com/game/lettersweep/",
+     "type": "official",
+     "verifiedAt": "2026-10-21T12:34:09Z"
+    },
+    {
+     "url": "https://crokocat.com/games/lettersweep/",
+     "type": "official",
+     "verifiedAt": "2026-10-21T12:34:09Z"
+    }
+   ],
+   "controls": "Mouse: hold the first letter, drag to the last and release. Touchscreen: trace the same path with a finger. Escape opens the menu on desktop. Portrait orientation suits phones.",
+   "features": "Themed, expanding word grids; eight-direction selection in later levels; speed-based stars; saved local progress; leaderboard; mouse and touch input. Requires WebGL.",
+   "graphics": "3D",
+   "itch_url": null,
+   "cover_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-21/letter-sweep.webp",
+   "developer": "croko cat",
+   "platforms": [
+    "browser"
+   ],
+   "publisher": "croko cat",
+   "steam_url": null,
+   "categories": [
+    "puzzle",
+    "educational",
+    "casual"
+   ],
+   "iframe_url": null,
+   "source_url": "https://crokocat.com/game/lettersweep/",
+   "description": "Letter Sweep is a browser word-search puzzle from croko cat. Match the listed words to straight sequences on the board. Later levels introduce diagonal and reverse reading. Speed determines stars; incorrect selections carry no penalty. Progress stays on your device, and the highest level can appear on a leaderboard. No registration is required.",
+   "how_to_play": "Check the theme and target list. Trace a word from its starting letter to its final letter, then release. Complete the entire list to advance. Begin with horizontal and vertical searches, adding other directions as they unlock.",
+   "is_featured": false,
+   "is_trending": false,
+   "multiplayer": "single-player with online leaderboard",
+   "screenshots": [],
+   "source_type": "official",
+   "external_url": "https://crokocat.com/game/lettersweep/",
+   "is_published": true,
+   "monetization": "free-with-ads",
+   "release_date": null,
+   "steam_app_id": null,
+   "developer_url": "https://crokocat.com/",
+   "thumbnail_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-21/letter-sweep.webp",
+   "last_fetched_at": "2026-10-19T18:32:13.556Z",
+   "last_updated_at": null,
+   "content_verified": true,
+   "last_verified_at": "2026-10-21T12:47:12.110Z",
+   "_editorial_review": {
+    "method": "manual-editorial-review-via-authorized-service-role",
+    "reason": "Verified dedicated official browser game, free without a required account. No matching dedicated URL or title found among the baseline published games and drafts; recheck identity before insertion.",
+    "status": "approved",
+    "reviewedAt": "2026-10-21T12:47:18.379Z",
+    "sourceUrls": [
+     "https://crokocat.com/game/lettersweep/",
+     "https://crokocat.com/games/lettersweep/"
+    ],
+    "reviewedByIdentity": "No authenticated administrator identity available; reviewed_by remains null.",
+    "missingDetailFields": [
+     {
+      "field": "engine",
+      "reason": "No named engine confirmed from the checked page and entry."
+     },
+     {
+      "field": "release_date",
+      "reason": "Official page supplies September 2026 only; no precise day verified."
+     },
+     {
+      "field": "last_updated_at",
+      "reason": "Official page supplies September 2026 only; no precise day verified."
+     }
+    ]
+   },
+   "itch_project_slug": null,
+   "original_game_url": "https://crokocat.com/game/lettersweep",
+   "short_description": "Find themed words among 3D letter tiles, then drag through each answer to clear increasingly complex grids.",
+   "development_status": "released",
+   "official_website_url": "https://crokocat.com/game/lettersweep/"
+  },
+  "extraction_status": "partial",
+  "extraction_error": null,
+  "last_fetched_at": "2026-10-19T18:32:13.556+00:00",
+  "duplicate_game_id": null,
+  "request_fingerprint": "a92c9ddf440f3e56c3d20836b80b97af4a4417e92f2d6364cebe09da3a8727a2",
+  "reviewed_at": "2026-10-21T12:47:18.379+00:00",
+  "reviewed_by": null,
+  "approved_game_id": "db8e23b8-08f5-4415-846c-1a6060b2892b",
+  "created_at": "2026-10-19T18:32:13.207621+00:00",
+  "updated_at": "2026-10-21T12:47:18.379+00:00"
+ },
+ {
+  "id": "2d7254e0-a5c2-4ff6-bcfd-97343bca4419",
+  "source_url": "https://reactionmetric.com/f1-reaction-test/",
+  "normalized_source_url": "https://reactionmetric.com/f1-reaction-test",
+  "source_type": "official",
+  "steam_app_id": null,
+  "itch_project_slug": null,
+  "submitter_email": "admin@reactionmetric.com",
+  "developer_name": "ReactionMetric",
+  "notes": "Free browser five-light reaction challenge. Start a five-attempt session, wait for the lights to go out, then click, tap, or press Space. False starts are tracked; five valid starts report median, best launch and consistency. Independent browser simulation; not affiliated with Formula 1.\n\n[PlayBloo editorial review 2026-10-19T03:02:07.337Z] approved: Official browser version and documented gameplay verified; no matching existing game identity found.",
+  "status": "approved",
+  "extracted_data": {
+   "slug": "f1-reaction-time-test",
+   "tips": "React to the visual change instead of counting down: the hold is randomized. Compare medians on the same device and input method. Treat an unusually fast isolated click cautiously and aim for repeatable starts.",
+   "title": "F1 Reaction Time Test",
+   "sources": [
+    {
+     "url": "https://reactionmetric.com/f1-reaction-test/",
+     "type": "official",
+     "verifiedAt": "2026-10-19T02:50:58.380Z"
+    }
+   ],
+   "controls": "Click, tap, or press Space to respond after lights out. Use the labeled start, replay and share buttons for session actions.",
+   "features": "Five-light visual sequence; randomized hold; false-start tracking; five-valid-start sessions; median, best and consistency results; local history; shareable friend challenges.",
+   "cover_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/f1-reaction-time-test.webp",
+   "developer": "ReactionMetric",
+   "platforms": [
+    "browser"
+   ],
+   "categories": [
+    "arcade",
+    "casual"
+   ],
+   "iframe_url": null,
+   "source_url": "https://reactionmetric.com/f1-reaction-test/",
+   "description": "ReactionMetric’s five-light challenge turns a racing-style start sequence into a short browser reaction game. Five red lights illuminate in sequence; react only after they all switch off. Early inputs count as false starts and the attempt is replayed.\n\nA session needs five valid starts and reports median reaction time, best launch, consistency and false starts. History stays in the current browser. This is an independent entertainment simulation, not an official Formula 1 or FIA timing service; device and display latency affect the measured result.",
+   "how_to_play": "Start a five-start session. Watch the lights and wait through the changing hold after the fifth light. Respond when every light goes out. Repeat until five valid attempts are complete, then review the session results or share a challenge.",
+   "is_featured": false,
+   "is_trending": false,
+   "multiplayer": "Single-player",
+   "screenshots": [],
+   "source_type": "official",
+   "external_url": "https://reactionmetric.com/f1-reaction-test/",
+   "monetization": "free",
+   "release_date": null,
+   "thumbnail_url": "https://oktplxtuewrginqgmkgz.supabase.co/storage/v1/object/public/game-media/covers/submissions-2026-10-19/f1-reaction-time-test.webp",
+   "last_fetched_at": "2026-10-17T08:16:13.235Z",
+   "last_updated_at": null,
+   "content_verified": true,
+   "last_verified_at": "2026-10-19T03:02:03.902Z",
+   "_editorial_review": {
+    "method": "manual-editorial-review",
+    "reason": "Official browser version and documented gameplay verified; no matching existing game identity found.",
+    "status": "approved",
+    "reviewedAt": "2026-10-19T03:02:07.337Z",
+    "sourceUrls": [
+     "https://reactionmetric.com/f1-reaction-test/"
+    ],
+    "missingDetailFields": []
+   },
+   "original_game_url": "https://reactionmetric.com/f1-reaction-test",
+   "short_description": "Wait for five red lights to go out, then react across five valid starts and compare your median, best time and consistency.",
+   "development_status": "released",
+   "official_website_url": "https://reactionmetric.com/"
+  },
+  "extraction_status": "success",
+  "extraction_error": null,
+  "last_fetched_at": "2026-10-17T08:16:13.235+00:00",
+  "duplicate_game_id": null,
+  "request_fingerprint": "8d782d130d7e13c831bc369cae914b7f9a5e6c05753d9833ab811216a6f9f0f5",
+  "reviewed_at": "2026-10-19T03:02:07.337+00:00",
+  "reviewed_by": "d4856aef-07ce-45b5-a033-be0afbd3dd76",
+  "approved_game_id": "f983b8a2-7875-4e35-90a4-6e21873bba58",
+  "created_at": "2026-10-17T08:16:12.43428+00:00",
+  "updated_at": "2026-10-19T03:02:07.337+00:00"
+ }
+]
