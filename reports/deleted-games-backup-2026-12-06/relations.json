@@ -1,0 +1,4133 @@
+{
+ "game_categories": [
+  {
+   "game_id": "022b2a22-8088-48b5-a772-8300414b7ed6",
+   "category_id": "171fab17-3d13-45c8-9c45-fb0d2a66b8ce"
+  },
+  {
+   "game_id": "022b2a22-8088-48b5-a772-8300414b7ed6",
+   "category_id": "e9bf3140-1ca6-407a-896d-eb841f1f38ab"
+  },
+  {
+   "game_id": "022b2a22-8088-48b5-a772-8300414b7ed6",
+   "category_id": "ee7630e6-b63b-4ad8-855e-d6a5d50d598d"
+  },
+  {
+   "game_id": "045fddf7-598d-4534-ac65-881050f3007a",
+   "category_id": "944d8668-09ab-414d-9d82-7a9e481bb937"
+  },
+  {
+   "game_id": "045fddf7-598d-4534-ac65-881050f3007a",
+   "category_id": "a7f206ef-1ade-45e9-9d93-b7082ead269d"
+  },
+  {
+   "game_id": "0510c520-c635-4c44-8d89-ea17d357afda",
+   "category_id": "10070b7c-f773-4b9d-90c8-4f885da58a54"
+  },
+  {
+   "game_id": "0510c520-c635-4c44-8d89-ea17d357afda",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "0510c520-c635-4c44-8d89-ea17d357afda",
+   "category_id": "e9bf3140-1ca6-407a-896d-eb841f1f38ab"
+  },
+  {
+   "game_id": "0842155b-f558-4f78-a672-26cdf9b2ae43",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "0842155b-f558-4f78-a672-26cdf9b2ae43",
+   "category_id": "95a84517-8f9e-479a-ac3c-0e5a8c8d5d79"
+  },
+  {
+   "game_id": "08c51647-298c-41e0-9112-e01a4b78062e",
+   "category_id": "95a84517-8f9e-479a-ac3c-0e5a8c8d5d79"
+  },
+  {
+   "game_id": "08c51647-298c-41e0-9112-e01a4b78062e",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "08c51647-298c-41e0-9112-e01a4b78062e",
+   "category_id": "ee7630e6-b63b-4ad8-855e-d6a5d50d598d"
+  },
+  {
+   "game_id": "09815c49-b1c7-44f6-8453-0a712812ba4b",
+   "category_id": "85a33812-cbd9-4007-b07c-b271d29d9d4e"
+  },
+  {
+   "game_id": "09815c49-b1c7-44f6-8453-0a712812ba4b",
+   "category_id": "c831520e-1105-4417-802c-899986bc5fec"
+  },
+  {
+   "game_id": "09815c49-b1c7-44f6-8453-0a712812ba4b",
+   "category_id": "e9bf3140-1ca6-407a-896d-eb841f1f38ab"
+  },
+  {
+   "game_id": "09fd5416-03ba-42e4-bcd9-c203b4d45d91",
+   "category_id": "23ade369-e46f-4496-884b-ae5c9eb02c16"
+  },
+  {
+   "game_id": "09fd5416-03ba-42e4-bcd9-c203b4d45d91",
+   "category_id": "896a2877-250a-483c-a190-5409bda27a4b"
+  },
+  {
+   "game_id": "0b4eb4a1-ab82-4109-b373-e1b59a97d373",
+   "category_id": "23ade369-e46f-4496-884b-ae5c9eb02c16"
+  },
+  {
+   "game_id": "0b4eb4a1-ab82-4109-b373-e1b59a97d373",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "0ce14be0-8581-492e-8a26-bfe4ab393f41",
+   "category_id": "59beae4b-568f-4143-9c3a-7d407aa26949"
+  },
+  {
+   "game_id": "0fcc00a6-d3fe-40fa-bd7d-589106e219fc",
+   "category_id": "1b13d8dc-2a4c-4883-8a45-382359ddd9fd"
+  },
+  {
+   "game_id": "0fcc00a6-d3fe-40fa-bd7d-589106e219fc",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "0fcc00a6-d3fe-40fa-bd7d-589106e219fc",
+   "category_id": "e0271bd5-bec4-4e85-8552-0f67ca0d4ab8"
+  },
+  {
+   "game_id": "11bf1753-1aac-4c8a-86b7-2b13c312aad2",
+   "category_id": "896a2877-250a-483c-a190-5409bda27a4b"
+  },
+  {
+   "game_id": "11bf1753-1aac-4c8a-86b7-2b13c312aad2",
+   "category_id": "95a84517-8f9e-479a-ac3c-0e5a8c8d5d79"
+  },
+  {
+   "game_id": "13235036-dac7-4fcd-8f49-caf4999ccd03",
+   "category_id": "171fab17-3d13-45c8-9c45-fb0d2a66b8ce"
+  },
+  {
+   "game_id": "13235036-dac7-4fcd-8f49-caf4999ccd03",
+   "category_id": "23ade369-e46f-4496-884b-ae5c9eb02c16"
+  },
+  {
+   "game_id": "13235036-dac7-4fcd-8f49-caf4999ccd03",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "133ce0ae-5a2b-4295-add5-c20af326d873",
+   "category_id": "a7f206ef-1ade-45e9-9d93-b7082ead269d"
+  },
+  {
+   "game_id": "133ce0ae-5a2b-4295-add5-c20af326d873",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "13a2186e-c1f5-488b-a497-a6ef91d643c7",
+   "category_id": "23ade369-e46f-4496-884b-ae5c9eb02c16"
+  },
+  {
+   "game_id": "13a2186e-c1f5-488b-a497-a6ef91d643c7",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "13a6395c-e241-4ab9-a33a-a9c7575fd2dc",
+   "category_id": "23ade369-e46f-4496-884b-ae5c9eb02c16"
+  },
+  {
+   "game_id": "1418558a-b98f-4c9a-ba6a-a28fa4527f36",
+   "category_id": "896a2877-250a-483c-a190-5409bda27a4b"
+  },
+  {
+   "game_id": "1418558a-b98f-4c9a-ba6a-a28fa4527f36",
+   "category_id": "95a84517-8f9e-479a-ac3c-0e5a8c8d5d79"
+  },
+  {
+   "game_id": "16b08b83-d08b-414d-9241-5cc2ffd334c5",
+   "category_id": "10070b7c-f773-4b9d-90c8-4f885da58a54"
+  },
+  {
+   "game_id": "16b08b83-d08b-414d-9241-5cc2ffd334c5",
+   "category_id": "85a33812-cbd9-4007-b07c-b271d29d9d4e"
+  },
+  {
+   "game_id": "16b08b83-d08b-414d-9241-5cc2ffd334c5",
+   "category_id": "e9bf3140-1ca6-407a-896d-eb841f1f38ab"
+  },
+  {
+   "game_id": "173330cc-dfdf-4caf-af0c-27f968dc3453",
+   "category_id": "a7f206ef-1ade-45e9-9d93-b7082ead269d"
+  },
+  {
+   "game_id": "173330cc-dfdf-4caf-af0c-27f968dc3453",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "179bb7d5-c25e-4521-b93d-2025abc01fec",
+   "category_id": "23ade369-e46f-4496-884b-ae5c9eb02c16"
+  },
+  {
+   "game_id": "179bb7d5-c25e-4521-b93d-2025abc01fec",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "18f21060-6a23-4a0f-bbd4-650d35f31165",
+   "category_id": "95a84517-8f9e-479a-ac3c-0e5a8c8d5d79"
+  },
+  {
+   "game_id": "18f21060-6a23-4a0f-bbd4-650d35f31165",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "1a6987ce-f536-4d04-b56b-67e2ca8a67f1",
+   "category_id": "31de4bb2-8f1e-45e9-9b33-3a792592a722"
+  },
+  {
+   "game_id": "1a6987ce-f536-4d04-b56b-67e2ca8a67f1",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "1c261ec6-5dde-4acc-b473-a31eaf074bab",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "1c261ec6-5dde-4acc-b473-a31eaf074bab",
+   "category_id": "e9bf3140-1ca6-407a-896d-eb841f1f38ab"
+  },
+  {
+   "game_id": "1ec1d5c9-0dec-4ee0-93b4-2cdb8be97077",
+   "category_id": "ee7630e6-b63b-4ad8-855e-d6a5d50d598d"
+  },
+  {
+   "game_id": "1faef4c5-e689-49a3-9783-13bb7dc8cef4",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "1faef4c5-e689-49a3-9783-13bb7dc8cef4",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "224aa87c-8c37-461b-8050-4f4e851b7bda",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "224aa87c-8c37-461b-8050-4f4e851b7bda",
+   "category_id": "95a84517-8f9e-479a-ac3c-0e5a8c8d5d79"
+  },
+  {
+   "game_id": "224aa87c-8c37-461b-8050-4f4e851b7bda",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "251b0c11-4eec-4af4-bc8b-2908d2a7045b",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "251b0c11-4eec-4af4-bc8b-2908d2a7045b",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "251b0c11-4eec-4af4-bc8b-2908d2a7045b",
+   "category_id": "e9bf3140-1ca6-407a-896d-eb841f1f38ab"
+  },
+  {
+   "game_id": "27626f38-9997-4fad-8612-1e4ad745ec8f",
+   "category_id": "59beae4b-568f-4143-9c3a-7d407aa26949"
+  },
+  {
+   "game_id": "27626f38-9997-4fad-8612-1e4ad745ec8f",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "2b05ae54-7015-469f-b0be-cf20610cf636",
+   "category_id": "23ade369-e46f-4496-884b-ae5c9eb02c16"
+  },
+  {
+   "game_id": "2f0133a1-ffd3-4935-aa65-868889e1d948",
+   "category_id": "23ade369-e46f-4496-884b-ae5c9eb02c16"
+  },
+  {
+   "game_id": "2f0133a1-ffd3-4935-aa65-868889e1d948",
+   "category_id": "85a33812-cbd9-4007-b07c-b271d29d9d4e"
+  },
+  {
+   "game_id": "2f0133a1-ffd3-4935-aa65-868889e1d948",
+   "category_id": "ed8ee67f-0110-48fb-a70a-b8f98669dfca"
+  },
+  {
+   "game_id": "2f767248-18c4-4730-99ea-d4b868602741",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "31b06d9b-6353-4f7c-8263-f34d103fcb76",
+   "category_id": "23ade369-e46f-4496-884b-ae5c9eb02c16"
+  },
+  {
+   "game_id": "31b06d9b-6353-4f7c-8263-f34d103fcb76",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "31ed2b59-76a5-4fdf-9f69-6a965113fc5c",
+   "category_id": "95a84517-8f9e-479a-ac3c-0e5a8c8d5d79"
+  },
+  {
+   "game_id": "31ed2b59-76a5-4fdf-9f69-6a965113fc5c",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "33043635-b03e-4b1e-b739-7040b1b7ca6e",
+   "category_id": "23ade369-e46f-4496-884b-ae5c9eb02c16"
+  },
+  {
+   "game_id": "33043635-b03e-4b1e-b739-7040b1b7ca6e",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "3a8042f5-c8c5-4485-a12c-8f38725a1854",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "3a8042f5-c8c5-4485-a12c-8f38725a1854",
+   "category_id": "95a84517-8f9e-479a-ac3c-0e5a8c8d5d79"
+  },
+  {
+   "game_id": "3a8042f5-c8c5-4485-a12c-8f38725a1854",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "3b3988a9-0c44-4a61-aff5-6211cb63d3ff",
+   "category_id": "7f5c5b45-fd52-4efe-b75a-54d3a48f0f3c"
+  },
+  {
+   "game_id": "3b3988a9-0c44-4a61-aff5-6211cb63d3ff",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "3d6b788a-7796-4135-ac69-285fa23f49e8",
+   "category_id": "a7f206ef-1ade-45e9-9d93-b7082ead269d"
+  },
+  {
+   "game_id": "3d6b788a-7796-4135-ac69-285fa23f49e8",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "3e8a63a0-1cb1-4f7b-b34b-83985c309c67",
+   "category_id": "23ade369-e46f-4496-884b-ae5c9eb02c16"
+  },
+  {
+   "game_id": "3e8a63a0-1cb1-4f7b-b34b-83985c309c67",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "3eaa2a09-fe6d-44d6-9189-fb99d4a80ba2",
+   "category_id": "a7f206ef-1ade-45e9-9d93-b7082ead269d"
+  },
+  {
+   "game_id": "3fffae88-bc66-4b1d-93a6-ea02bc91049d",
+   "category_id": "85a33812-cbd9-4007-b07c-b271d29d9d4e"
+  },
+  {
+   "game_id": "3fffae88-bc66-4b1d-93a6-ea02bc91049d",
+   "category_id": "c831520e-1105-4417-802c-899986bc5fec"
+  },
+  {
+   "game_id": "4020d0e2-ee4f-4f48-b4b4-1f553e99c997",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "4020d0e2-ee4f-4f48-b4b4-1f553e99c997",
+   "category_id": "896a2877-250a-483c-a190-5409bda27a4b"
+  },
+  {
+   "game_id": "431b8172-03eb-41cc-8c88-ee3d166eded2",
+   "category_id": "171fab17-3d13-45c8-9c45-fb0d2a66b8ce"
+  },
+  {
+   "game_id": "431b8172-03eb-41cc-8c88-ee3d166eded2",
+   "category_id": "944d8668-09ab-414d-9d82-7a9e481bb937"
+  },
+  {
+   "game_id": "431b8172-03eb-41cc-8c88-ee3d166eded2",
+   "category_id": "a7f206ef-1ade-45e9-9d93-b7082ead269d"
+  },
+  {
+   "game_id": "44603f44-54ef-4bde-9979-715fb0d68abf",
+   "category_id": "1b13d8dc-2a4c-4883-8a45-382359ddd9fd"
+  },
+  {
+   "game_id": "44603f44-54ef-4bde-9979-715fb0d68abf",
+   "category_id": "a7f206ef-1ade-45e9-9d93-b7082ead269d"
+  },
+  {
+   "game_id": "44603f44-54ef-4bde-9979-715fb0d68abf",
+   "category_id": "e9bf3140-1ca6-407a-896d-eb841f1f38ab"
+  },
+  {
+   "game_id": "44bf0d62-a6dc-42d2-a333-da37dcaf71a0",
+   "category_id": "23ade369-e46f-4496-884b-ae5c9eb02c16"
+  },
+  {
+   "game_id": "44bf0d62-a6dc-42d2-a333-da37dcaf71a0",
+   "category_id": "a7f206ef-1ade-45e9-9d93-b7082ead269d"
+  },
+  {
+   "game_id": "457882a7-0ce0-4b47-aaa8-52a548fd9a9c",
+   "category_id": "23ade369-e46f-4496-884b-ae5c9eb02c16"
+  },
+  {
+   "game_id": "457882a7-0ce0-4b47-aaa8-52a548fd9a9c",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "45aa1496-deb6-4ac3-bba2-9bc3dcd41cb8",
+   "category_id": "23ade369-e46f-4496-884b-ae5c9eb02c16"
+  },
+  {
+   "game_id": "45aa1496-deb6-4ac3-bba2-9bc3dcd41cb8",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "45aa1496-deb6-4ac3-bba2-9bc3dcd41cb8",
+   "category_id": "ee7630e6-b63b-4ad8-855e-d6a5d50d598d"
+  },
+  {
+   "game_id": "4964799c-01a9-47ed-b81e-b5427336c59c",
+   "category_id": "a7f206ef-1ade-45e9-9d93-b7082ead269d"
+  },
+  {
+   "game_id": "4964799c-01a9-47ed-b81e-b5427336c59c",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "4972289c-5337-4ab5-af18-c485cf662947",
+   "category_id": "944d8668-09ab-414d-9d82-7a9e481bb937"
+  },
+  {
+   "game_id": "4972289c-5337-4ab5-af18-c485cf662947",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "497b2023-5127-429f-a214-0a1cc86ea8a0",
+   "category_id": "23ade369-e46f-4496-884b-ae5c9eb02c16"
+  },
+  {
+   "game_id": "497b2023-5127-429f-a214-0a1cc86ea8a0",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "4b4c518c-21c8-4b78-8c0f-874f3bf2c754",
+   "category_id": "85a33812-cbd9-4007-b07c-b271d29d9d4e"
+  },
+  {
+   "game_id": "4b4c518c-21c8-4b78-8c0f-874f3bf2c754",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "4b676023-f0b5-442b-92f0-42e794c0c873",
+   "category_id": "a7f206ef-1ade-45e9-9d93-b7082ead269d"
+  },
+  {
+   "game_id": "4b676023-f0b5-442b-92f0-42e794c0c873",
+   "category_id": "ee7630e6-b63b-4ad8-855e-d6a5d50d598d"
+  },
+  {
+   "game_id": "4b90b18b-b496-4678-ba4d-dc9ca3472719",
+   "category_id": "85a33812-cbd9-4007-b07c-b271d29d9d4e"
+  },
+  {
+   "game_id": "4b90b18b-b496-4678-ba4d-dc9ca3472719",
+   "category_id": "a7f206ef-1ade-45e9-9d93-b7082ead269d"
+  },
+  {
+   "game_id": "4b90b18b-b496-4678-ba4d-dc9ca3472719",
+   "category_id": "ee7630e6-b63b-4ad8-855e-d6a5d50d598d"
+  },
+  {
+   "game_id": "4f6e83c7-f4a1-4d76-aef6-58fd3393cd5a",
+   "category_id": "e9bf3140-1ca6-407a-896d-eb841f1f38ab"
+  },
+  {
+   "game_id": "5179a913-e4f3-40ae-b5a4-32afdcd19d48",
+   "category_id": "944d8668-09ab-414d-9d82-7a9e481bb937"
+  },
+  {
+   "game_id": "5179a913-e4f3-40ae-b5a4-32afdcd19d48",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "519599c2-217d-4a5e-a849-3509d28a05bc",
+   "category_id": "10070b7c-f773-4b9d-90c8-4f885da58a54"
+  },
+  {
+   "game_id": "519599c2-217d-4a5e-a849-3509d28a05bc",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "519599c2-217d-4a5e-a849-3509d28a05bc",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "5489890f-f06a-4c73-b59a-6b97bf26e4bf",
+   "category_id": "95a84517-8f9e-479a-ac3c-0e5a8c8d5d79"
+  },
+  {
+   "game_id": "5489890f-f06a-4c73-b59a-6b97bf26e4bf",
+   "category_id": "ee7630e6-b63b-4ad8-855e-d6a5d50d598d"
+  },
+  {
+   "game_id": "55ee8d2e-9847-4139-bf04-30653280a186",
+   "category_id": "95a84517-8f9e-479a-ac3c-0e5a8c8d5d79"
+  },
+  {
+   "game_id": "55ee8d2e-9847-4139-bf04-30653280a186",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "57710ad3-a216-49a1-91c8-58ab662780e8",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "57710ad3-a216-49a1-91c8-58ab662780e8",
+   "category_id": "95a84517-8f9e-479a-ac3c-0e5a8c8d5d79"
+  },
+  {
+   "game_id": "578bcb55-98f3-4f1d-afc1-f51c04febc74",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "578bcb55-98f3-4f1d-afc1-f51c04febc74",
+   "category_id": "85a33812-cbd9-4007-b07c-b271d29d9d4e"
+  },
+  {
+   "game_id": "5a0df016-989f-4eed-9ada-7013ef29fa45",
+   "category_id": "95a84517-8f9e-479a-ac3c-0e5a8c8d5d79"
+  },
+  {
+   "game_id": "5b7868dd-da17-4be4-9d41-e6f6657ac604",
+   "category_id": "e9bf3140-1ca6-407a-896d-eb841f1f38ab"
+  },
+  {
+   "game_id": "5b7868dd-da17-4be4-9d41-e6f6657ac604",
+   "category_id": "ee7630e6-b63b-4ad8-855e-d6a5d50d598d"
+  },
+  {
+   "game_id": "5c08e4af-689c-4b4b-b960-1fa8c8d3b65e",
+   "category_id": "e0271bd5-bec4-4e85-8552-0f67ca0d4ab8"
+  },
+  {
+   "game_id": "5c08e4af-689c-4b4b-b960-1fa8c8d3b65e",
+   "category_id": "ee7630e6-b63b-4ad8-855e-d6a5d50d598d"
+  },
+  {
+   "game_id": "5d64d842-986d-4cde-b3ff-2ee28bdf0751",
+   "category_id": "85a33812-cbd9-4007-b07c-b271d29d9d4e"
+  },
+  {
+   "game_id": "5d64d842-986d-4cde-b3ff-2ee28bdf0751",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "5d94619d-bd07-4c4d-b74d-10e69a8805f5",
+   "category_id": "a7f206ef-1ade-45e9-9d93-b7082ead269d"
+  },
+  {
+   "game_id": "5d94619d-bd07-4c4d-b74d-10e69a8805f5",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "5d94619d-bd07-4c4d-b74d-10e69a8805f5",
+   "category_id": "ee7630e6-b63b-4ad8-855e-d6a5d50d598d"
+  },
+  {
+   "game_id": "5db1d344-e96e-478e-8e9e-55913b77df55",
+   "category_id": "10070b7c-f773-4b9d-90c8-4f885da58a54"
+  },
+  {
+   "game_id": "5db1d344-e96e-478e-8e9e-55913b77df55",
+   "category_id": "95a84517-8f9e-479a-ac3c-0e5a8c8d5d79"
+  },
+  {
+   "game_id": "5e934564-084c-43e2-a9ba-e3e0ee42522e",
+   "category_id": "171fab17-3d13-45c8-9c45-fb0d2a66b8ce"
+  },
+  {
+   "game_id": "5e934564-084c-43e2-a9ba-e3e0ee42522e",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "60e485a3-5818-4515-9bbc-c2dc31ffcfc4",
+   "category_id": "10070b7c-f773-4b9d-90c8-4f885da58a54"
+  },
+  {
+   "game_id": "60e485a3-5818-4515-9bbc-c2dc31ffcfc4",
+   "category_id": "7f5c5b45-fd52-4efe-b75a-54d3a48f0f3c"
+  },
+  {
+   "game_id": "60e7c602-e5ab-4f36-aca2-5a95f8aff4de",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "60e7c602-e5ab-4f36-aca2-5a95f8aff4de",
+   "category_id": "ed8ee67f-0110-48fb-a70a-b8f98669dfca"
+  },
+  {
+   "game_id": "624c8e3c-7716-427c-b87c-da51b3d3ace5",
+   "category_id": "10070b7c-f773-4b9d-90c8-4f885da58a54"
+  },
+  {
+   "game_id": "624c8e3c-7716-427c-b87c-da51b3d3ace5",
+   "category_id": "896a2877-250a-483c-a190-5409bda27a4b"
+  },
+  {
+   "game_id": "624c8e3c-7716-427c-b87c-da51b3d3ace5",
+   "category_id": "ee7630e6-b63b-4ad8-855e-d6a5d50d598d"
+  },
+  {
+   "game_id": "6823701f-e88e-429e-8218-7dea4dfafa09",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "6823701f-e88e-429e-8218-7dea4dfafa09",
+   "category_id": "59beae4b-568f-4143-9c3a-7d407aa26949"
+  },
+  {
+   "game_id": "685f8457-c7cf-425e-9daf-643b2246f1c9",
+   "category_id": "171fab17-3d13-45c8-9c45-fb0d2a66b8ce"
+  },
+  {
+   "game_id": "685f8457-c7cf-425e-9daf-643b2246f1c9",
+   "category_id": "ee7630e6-b63b-4ad8-855e-d6a5d50d598d"
+  },
+  {
+   "game_id": "68629b9e-bf6d-403b-8474-f01ed599e0e8",
+   "category_id": "a7f206ef-1ade-45e9-9d93-b7082ead269d"
+  },
+  {
+   "game_id": "68629b9e-bf6d-403b-8474-f01ed599e0e8",
+   "category_id": "ee7630e6-b63b-4ad8-855e-d6a5d50d598d"
+  },
+  {
+   "game_id": "69dac2ac-1f19-4e1d-88c0-1414151b08de",
+   "category_id": "a7f206ef-1ade-45e9-9d93-b7082ead269d"
+  },
+  {
+   "game_id": "69dac2ac-1f19-4e1d-88c0-1414151b08de",
+   "category_id": "ed8ee67f-0110-48fb-a70a-b8f98669dfca"
+  },
+  {
+   "game_id": "6c095831-4097-455f-815e-a1a4cfe4e010",
+   "category_id": "23ade369-e46f-4496-884b-ae5c9eb02c16"
+  },
+  {
+   "game_id": "6c82abc0-ce81-4071-bad8-193da8768560",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "6c82abc0-ce81-4071-bad8-193da8768560",
+   "category_id": "ed8ee67f-0110-48fb-a70a-b8f98669dfca"
+  },
+  {
+   "game_id": "6dc0359a-1166-446f-948f-7c81a45f1f40",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "6dc0359a-1166-446f-948f-7c81a45f1f40",
+   "category_id": "85a33812-cbd9-4007-b07c-b271d29d9d4e"
+  },
+  {
+   "game_id": "6dc0359a-1166-446f-948f-7c81a45f1f40",
+   "category_id": "e9bf3140-1ca6-407a-896d-eb841f1f38ab"
+  },
+  {
+   "game_id": "6f149a85-ead4-4ceb-9924-a6d88a181e3e",
+   "category_id": "23ade369-e46f-4496-884b-ae5c9eb02c16"
+  },
+  {
+   "game_id": "6f149a85-ead4-4ceb-9924-a6d88a181e3e",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "6faa0633-5f39-4935-bf4d-6df97b45bebc",
+   "category_id": "31de4bb2-8f1e-45e9-9b33-3a792592a722"
+  },
+  {
+   "game_id": "6faa0633-5f39-4935-bf4d-6df97b45bebc",
+   "category_id": "c831520e-1105-4417-802c-899986bc5fec"
+  },
+  {
+   "game_id": "6faa0633-5f39-4935-bf4d-6df97b45bebc",
+   "category_id": "ee7630e6-b63b-4ad8-855e-d6a5d50d598d"
+  },
+  {
+   "game_id": "732b20ac-48ee-46ec-881d-fd576a33915f",
+   "category_id": "a7f206ef-1ade-45e9-9d93-b7082ead269d"
+  },
+  {
+   "game_id": "732b20ac-48ee-46ec-881d-fd576a33915f",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "732b20ac-48ee-46ec-881d-fd576a33915f",
+   "category_id": "ee7630e6-b63b-4ad8-855e-d6a5d50d598d"
+  },
+  {
+   "game_id": "73e91bc8-dd76-462d-8b6c-17c3b1bcd4f3",
+   "category_id": "31de4bb2-8f1e-45e9-9b33-3a792592a722"
+  },
+  {
+   "game_id": "73e91bc8-dd76-462d-8b6c-17c3b1bcd4f3",
+   "category_id": "ee7630e6-b63b-4ad8-855e-d6a5d50d598d"
+  },
+  {
+   "game_id": "73ea416b-86ee-4330-b2e9-642e9a7d7643",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "73ea416b-86ee-4330-b2e9-642e9a7d7643",
+   "category_id": "59beae4b-568f-4143-9c3a-7d407aa26949"
+  },
+  {
+   "game_id": "756340c0-5a4d-493c-916b-8e7cf4476987",
+   "category_id": "95a84517-8f9e-479a-ac3c-0e5a8c8d5d79"
+  },
+  {
+   "game_id": "756340c0-5a4d-493c-916b-8e7cf4476987",
+   "category_id": "eeb16ff9-1aed-4a4a-94b5-ad932f0044b0"
+  },
+  {
+   "game_id": "767228e3-d69a-4408-9b99-5a7eebded98c",
+   "category_id": "85a33812-cbd9-4007-b07c-b271d29d9d4e"
+  },
+  {
+   "game_id": "767228e3-d69a-4408-9b99-5a7eebded98c",
+   "category_id": "e9bf3140-1ca6-407a-896d-eb841f1f38ab"
+  },
+  {
+   "game_id": "7717c3a4-2cde-4125-8bb6-b9674292edbf",
+   "category_id": "a7f206ef-1ade-45e9-9d93-b7082ead269d"
+  },
+  {
+   "game_id": "7717c3a4-2cde-4125-8bb6-b9674292edbf",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "7b617b2a-2fec-4ede-b8d5-13b014e65356",
+   "category_id": "59beae4b-568f-4143-9c3a-7d407aa26949"
+  },
+  {
+   "game_id": "7b617b2a-2fec-4ede-b8d5-13b014e65356",
+   "category_id": "85a33812-cbd9-4007-b07c-b271d29d9d4e"
+  },
+  {
+   "game_id": "7c5dfbf0-2cef-4b34-b16d-af68ea55eccf",
+   "category_id": "c831520e-1105-4417-802c-899986bc5fec"
+  },
+  {
+   "game_id": "7c5dfbf0-2cef-4b34-b16d-af68ea55eccf",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "7eeb440b-d40d-4ebe-9987-b5a2fa7e0aa1",
+   "category_id": "1b13d8dc-2a4c-4883-8a45-382359ddd9fd"
+  },
+  {
+   "game_id": "7eeb440b-d40d-4ebe-9987-b5a2fa7e0aa1",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "7f1f1745-c3ec-4ec4-9b6d-6aa9b1a471fa",
+   "category_id": "23ade369-e46f-4496-884b-ae5c9eb02c16"
+  },
+  {
+   "game_id": "7f1f1745-c3ec-4ec4-9b6d-6aa9b1a471fa",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "80c56233-5b75-4cd0-9b8e-197173ff2f90",
+   "category_id": "10070b7c-f773-4b9d-90c8-4f885da58a54"
+  },
+  {
+   "game_id": "80c56233-5b75-4cd0-9b8e-197173ff2f90",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "8104b508-053d-421a-83e2-79b3016ad33a",
+   "category_id": "944d8668-09ab-414d-9d82-7a9e481bb937"
+  },
+  {
+   "game_id": "8104b508-053d-421a-83e2-79b3016ad33a",
+   "category_id": "a7f206ef-1ade-45e9-9d93-b7082ead269d"
+  },
+  {
+   "game_id": "8104b508-053d-421a-83e2-79b3016ad33a",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "82b09ad8-0692-44d5-a1d0-682a563c5eff",
+   "category_id": "10070b7c-f773-4b9d-90c8-4f885da58a54"
+  },
+  {
+   "game_id": "82b09ad8-0692-44d5-a1d0-682a563c5eff",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "82b09ad8-0692-44d5-a1d0-682a563c5eff",
+   "category_id": "896a2877-250a-483c-a190-5409bda27a4b"
+  },
+  {
+   "game_id": "843196cf-2441-410b-8612-87ca574c97cb",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "843196cf-2441-410b-8612-87ca574c97cb",
+   "category_id": "95a84517-8f9e-479a-ac3c-0e5a8c8d5d79"
+  },
+  {
+   "game_id": "843196cf-2441-410b-8612-87ca574c97cb",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "8468b551-8b62-4c40-8406-dfea2a6cab88",
+   "category_id": "10070b7c-f773-4b9d-90c8-4f885da58a54"
+  },
+  {
+   "game_id": "8468b551-8b62-4c40-8406-dfea2a6cab88",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "8468b551-8b62-4c40-8406-dfea2a6cab88",
+   "category_id": "896a2877-250a-483c-a190-5409bda27a4b"
+  },
+  {
+   "game_id": "84dee1e1-cd11-4ec8-98d5-f90c3eb64290",
+   "category_id": "23ade369-e46f-4496-884b-ae5c9eb02c16"
+  },
+  {
+   "game_id": "84dee1e1-cd11-4ec8-98d5-f90c3eb64290",
+   "category_id": "c831520e-1105-4417-802c-899986bc5fec"
+  },
+  {
+   "game_id": "84dee1e1-cd11-4ec8-98d5-f90c3eb64290",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "86d0e6c8-27f5-40e9-9a88-f11de69e7d85",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "8722a4ff-bd2c-4c79-baf6-7b134f830ed7",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "8722a4ff-bd2c-4c79-baf6-7b134f830ed7",
+   "category_id": "95a84517-8f9e-479a-ac3c-0e5a8c8d5d79"
+  },
+  {
+   "game_id": "8722a4ff-bd2c-4c79-baf6-7b134f830ed7",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "876f0ce9-9a4d-4c97-865d-81931f4f1cae",
+   "category_id": "a7f206ef-1ade-45e9-9d93-b7082ead269d"
+  },
+  {
+   "game_id": "876f0ce9-9a4d-4c97-865d-81931f4f1cae",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "88ae2173-3518-4832-93f0-0b29845968dd",
+   "category_id": "85a33812-cbd9-4007-b07c-b271d29d9d4e"
+  },
+  {
+   "game_id": "88ae2173-3518-4832-93f0-0b29845968dd",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "8a563aff-d7de-49a6-a1a7-fc4ae8f1661a",
+   "category_id": "ee7630e6-b63b-4ad8-855e-d6a5d50d598d"
+  },
+  {
+   "game_id": "8b4a9b30-f68b-4eef-8cdf-8a3482bdd29c",
+   "category_id": "171fab17-3d13-45c8-9c45-fb0d2a66b8ce"
+  },
+  {
+   "game_id": "8b4a9b30-f68b-4eef-8cdf-8a3482bdd29c",
+   "category_id": "ee7630e6-b63b-4ad8-855e-d6a5d50d598d"
+  },
+  {
+   "game_id": "8b71d59d-cec8-4629-8cbb-a02f8c501b22",
+   "category_id": "944d8668-09ab-414d-9d82-7a9e481bb937"
+  },
+  {
+   "game_id": "8b71d59d-cec8-4629-8cbb-a02f8c501b22",
+   "category_id": "ee7630e6-b63b-4ad8-855e-d6a5d50d598d"
+  },
+  {
+   "game_id": "907f235b-7fef-40b5-975e-5befaa0d0f96",
+   "category_id": "944d8668-09ab-414d-9d82-7a9e481bb937"
+  },
+  {
+   "game_id": "907f235b-7fef-40b5-975e-5befaa0d0f96",
+   "category_id": "a7f206ef-1ade-45e9-9d93-b7082ead269d"
+  },
+  {
+   "game_id": "91d38a79-32d1-42b4-a497-b280e3e3167d",
+   "category_id": "944d8668-09ab-414d-9d82-7a9e481bb937"
+  },
+  {
+   "game_id": "91d38a79-32d1-42b4-a497-b280e3e3167d",
+   "category_id": "a7f206ef-1ade-45e9-9d93-b7082ead269d"
+  },
+  {
+   "game_id": "91d38a79-32d1-42b4-a497-b280e3e3167d",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "945fb6ba-db65-47a7-af83-1ae2e0deff74",
+   "category_id": "171fab17-3d13-45c8-9c45-fb0d2a66b8ce"
+  },
+  {
+   "game_id": "945fb6ba-db65-47a7-af83-1ae2e0deff74",
+   "category_id": "c831520e-1105-4417-802c-899986bc5fec"
+  },
+  {
+   "game_id": "945fb6ba-db65-47a7-af83-1ae2e0deff74",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "94f05b14-5f1a-4f52-b9c3-8a79b1ba3c83",
+   "category_id": "59beae4b-568f-4143-9c3a-7d407aa26949"
+  },
+  {
+   "game_id": "94f05b14-5f1a-4f52-b9c3-8a79b1ba3c83",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "959e2143-5037-427b-a7c3-1f73a55c6959",
+   "category_id": "a7f206ef-1ade-45e9-9d93-b7082ead269d"
+  },
+  {
+   "game_id": "959e2143-5037-427b-a7c3-1f73a55c6959",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "96dc3dbb-d4f6-44d9-b366-524e90c73404",
+   "category_id": "23ade369-e46f-4496-884b-ae5c9eb02c16"
+  },
+  {
+   "game_id": "9974dec9-a9b5-47a1-b12c-2dd4dfb75b8b",
+   "category_id": "10070b7c-f773-4b9d-90c8-4f885da58a54"
+  },
+  {
+   "game_id": "9974dec9-a9b5-47a1-b12c-2dd4dfb75b8b",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "9b0dc9d3-09ef-46d8-ba0b-21bd35a72b3e",
+   "category_id": "85a33812-cbd9-4007-b07c-b271d29d9d4e"
+  },
+  {
+   "game_id": "9b0dc9d3-09ef-46d8-ba0b-21bd35a72b3e",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "9b592022-7256-43fd-ad98-278d066fec99",
+   "category_id": "a7f206ef-1ade-45e9-9d93-b7082ead269d"
+  },
+  {
+   "game_id": "9b592022-7256-43fd-ad98-278d066fec99",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "9b592022-7256-43fd-ad98-278d066fec99",
+   "category_id": "dac5c856-2729-4377-ae53-3771aaf2b0a7"
+  },
+  {
+   "game_id": "9b7affa6-62bd-43a3-9574-9c06f02807c2",
+   "category_id": "95a84517-8f9e-479a-ac3c-0e5a8c8d5d79"
+  },
+  {
+   "game_id": "9b7affa6-62bd-43a3-9574-9c06f02807c2",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "9d39b10b-5aad-4653-9ec9-5a25af8a3dcb",
+   "category_id": "944d8668-09ab-414d-9d82-7a9e481bb937"
+  },
+  {
+   "game_id": "9d39b10b-5aad-4653-9ec9-5a25af8a3dcb",
+   "category_id": "ee7630e6-b63b-4ad8-855e-d6a5d50d598d"
+  },
+  {
+   "game_id": "9f0b4fe7-004b-4291-a4a1-e37862e0914d",
+   "category_id": "23ade369-e46f-4496-884b-ae5c9eb02c16"
+  },
+  {
+   "game_id": "9f0b4fe7-004b-4291-a4a1-e37862e0914d",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "9f0b4fe7-004b-4291-a4a1-e37862e0914d",
+   "category_id": "95a84517-8f9e-479a-ac3c-0e5a8c8d5d79"
+  },
+  {
+   "game_id": "9f1b29bc-82ff-4108-85c0-1efdac0ab363",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "9f1b29bc-82ff-4108-85c0-1efdac0ab363",
+   "category_id": "85a33812-cbd9-4007-b07c-b271d29d9d4e"
+  },
+  {
+   "game_id": "a0534d4f-c232-4307-a630-ad2aad103938",
+   "category_id": "c831520e-1105-4417-802c-899986bc5fec"
+  },
+  {
+   "game_id": "a0534d4f-c232-4307-a630-ad2aad103938",
+   "category_id": "ee7630e6-b63b-4ad8-855e-d6a5d50d598d"
+  },
+  {
+   "game_id": "a111b601-cb9b-4c0a-810c-9a1b9e23710c",
+   "category_id": "a7f206ef-1ade-45e9-9d93-b7082ead269d"
+  },
+  {
+   "game_id": "a111b601-cb9b-4c0a-810c-9a1b9e23710c",
+   "category_id": "ee7630e6-b63b-4ad8-855e-d6a5d50d598d"
+  },
+  {
+   "game_id": "a184275a-8659-4266-96f4-adc0db503435",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "a184275a-8659-4266-96f4-adc0db503435",
+   "category_id": "95a84517-8f9e-479a-ac3c-0e5a8c8d5d79"
+  },
+  {
+   "game_id": "a184275a-8659-4266-96f4-adc0db503435",
+   "category_id": "ee7630e6-b63b-4ad8-855e-d6a5d50d598d"
+  },
+  {
+   "game_id": "a305aa0e-1068-452d-9b40-8c5e5f45bb7d",
+   "category_id": "a7f206ef-1ade-45e9-9d93-b7082ead269d"
+  },
+  {
+   "game_id": "a305aa0e-1068-452d-9b40-8c5e5f45bb7d",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "a3519eef-5a22-49ff-ac2b-46842183d4f1",
+   "category_id": "a7f206ef-1ade-45e9-9d93-b7082ead269d"
+  },
+  {
+   "game_id": "a3519eef-5a22-49ff-ac2b-46842183d4f1",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "a3f761f6-3a91-4267-8936-8af86591b221",
+   "category_id": "171fab17-3d13-45c8-9c45-fb0d2a66b8ce"
+  },
+  {
+   "game_id": "a3f761f6-3a91-4267-8936-8af86591b221",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "a3f761f6-3a91-4267-8936-8af86591b221",
+   "category_id": "ee7630e6-b63b-4ad8-855e-d6a5d50d598d"
+  },
+  {
+   "game_id": "a623da09-4bc8-4431-a984-51264ff3ca5c",
+   "category_id": "7f5c5b45-fd52-4efe-b75a-54d3a48f0f3c"
+  },
+  {
+   "game_id": "a623da09-4bc8-4431-a984-51264ff3ca5c",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "a6e75b66-a8af-471c-849a-10a147c64154",
+   "category_id": "59beae4b-568f-4143-9c3a-7d407aa26949"
+  },
+  {
+   "game_id": "a6e75b66-a8af-471c-849a-10a147c64154",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "a9b2ee3c-2412-45ad-914a-d56cc5f65bf9",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "a9b2ee3c-2412-45ad-914a-d56cc5f65bf9",
+   "category_id": "ee7630e6-b63b-4ad8-855e-d6a5d50d598d"
+  },
+  {
+   "game_id": "abeb0c2c-336a-4cfa-a87d-fc4b3cfe1ae2",
+   "category_id": "944d8668-09ab-414d-9d82-7a9e481bb937"
+  },
+  {
+   "game_id": "abeb0c2c-336a-4cfa-a87d-fc4b3cfe1ae2",
+   "category_id": "e9bf3140-1ca6-407a-896d-eb841f1f38ab"
+  },
+  {
+   "game_id": "ac5b8fe4-b414-422b-a489-e0715a3668bc",
+   "category_id": "23ade369-e46f-4496-884b-ae5c9eb02c16"
+  },
+  {
+   "game_id": "ad41a2b1-94e1-4176-8c40-3d0579f279d6",
+   "category_id": "1b13d8dc-2a4c-4883-8a45-382359ddd9fd"
+  },
+  {
+   "game_id": "ad41a2b1-94e1-4176-8c40-3d0579f279d6",
+   "category_id": "e9bf3140-1ca6-407a-896d-eb841f1f38ab"
+  },
+  {
+   "game_id": "aec67ef8-5d40-46f4-b893-e9cfde77fa1c",
+   "category_id": "59beae4b-568f-4143-9c3a-7d407aa26949"
+  },
+  {
+   "game_id": "aec67ef8-5d40-46f4-b893-e9cfde77fa1c",
+   "category_id": "85a33812-cbd9-4007-b07c-b271d29d9d4e"
+  },
+  {
+   "game_id": "aec67ef8-5d40-46f4-b893-e9cfde77fa1c",
+   "category_id": "e9bf3140-1ca6-407a-896d-eb841f1f38ab"
+  },
+  {
+   "game_id": "aee9ab1d-c131-450b-a4dd-2aadf50d1a40",
+   "category_id": "95a84517-8f9e-479a-ac3c-0e5a8c8d5d79"
+  },
+  {
+   "game_id": "aee9ab1d-c131-450b-a4dd-2aadf50d1a40",
+   "category_id": "eeb16ff9-1aed-4a4a-94b5-ad932f0044b0"
+  },
+  {
+   "game_id": "b02c986b-c14a-4a02-883e-71b100e460b2",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "b02c986b-c14a-4a02-883e-71b100e460b2",
+   "category_id": "95a84517-8f9e-479a-ac3c-0e5a8c8d5d79"
+  },
+  {
+   "game_id": "b02c986b-c14a-4a02-883e-71b100e460b2",
+   "category_id": "dac5c856-2729-4377-ae53-3771aaf2b0a7"
+  },
+  {
+   "game_id": "b73e0d42-092f-49e8-a720-85357670eb07",
+   "category_id": "896a2877-250a-483c-a190-5409bda27a4b"
+  },
+  {
+   "game_id": "b73e0d42-092f-49e8-a720-85357670eb07",
+   "category_id": "944d8668-09ab-414d-9d82-7a9e481bb937"
+  },
+  {
+   "game_id": "ba481751-1fb2-46ac-9f06-d923208b6d46",
+   "category_id": "10070b7c-f773-4b9d-90c8-4f885da58a54"
+  },
+  {
+   "game_id": "ba481751-1fb2-46ac-9f06-d923208b6d46",
+   "category_id": "13eab6eb-2b1f-49eb-9795-5adcc8be9e64"
+  },
+  {
+   "game_id": "bb56e1fd-91db-42e2-b00a-bbbb473ddedd",
+   "category_id": "95a84517-8f9e-479a-ac3c-0e5a8c8d5d79"
+  },
+  {
+   "game_id": "bb56e1fd-91db-42e2-b00a-bbbb473ddedd",
+   "category_id": "dac5c856-2729-4377-ae53-3771aaf2b0a7"
+  },
+  {
+   "game_id": "bb56e1fd-91db-42e2-b00a-bbbb473ddedd",
+   "category_id": "e0271bd5-bec4-4e85-8552-0f67ca0d4ab8"
+  },
+  {
+   "game_id": "be916527-1abf-4f80-a964-22d8d69bb444",
+   "category_id": "10070b7c-f773-4b9d-90c8-4f885da58a54"
+  },
+  {
+   "game_id": "be916527-1abf-4f80-a964-22d8d69bb444",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "bf4e4ee9-c003-4e28-bbd9-a187082a2df5",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "bf4e4ee9-c003-4e28-bbd9-a187082a2df5",
+   "category_id": "896a2877-250a-483c-a190-5409bda27a4b"
+  },
+  {
+   "game_id": "bf4e4ee9-c003-4e28-bbd9-a187082a2df5",
+   "category_id": "95a84517-8f9e-479a-ac3c-0e5a8c8d5d79"
+  },
+  {
+   "game_id": "bfb18f05-7d9d-458f-9c89-02c2cdad7d8c",
+   "category_id": "944d8668-09ab-414d-9d82-7a9e481bb937"
+  },
+  {
+   "game_id": "bfb18f05-7d9d-458f-9c89-02c2cdad7d8c",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "bfb32711-e90c-43aa-96a1-8a794c405d1e",
+   "category_id": "a7f206ef-1ade-45e9-9d93-b7082ead269d"
+  },
+  {
+   "game_id": "bfb32711-e90c-43aa-96a1-8a794c405d1e",
+   "category_id": "ee7630e6-b63b-4ad8-855e-d6a5d50d598d"
+  },
+  {
+   "game_id": "bfcce9d6-57e1-4134-9f0c-88ceeddba046",
+   "category_id": "2f75da06-f973-4d76-8ece-cf512560f4e8"
+  },
+  {
+   "game_id": "bfcce9d6-57e1-4134-9f0c-88ceeddba046",
+   "category_id": "ee7630e6-b63b-4ad8-855e-d6a5d50d598d"
+  },
+  {
+   "game_id": "c13ff57c-8e76-45f4-830d-40ba6f4ec4aa",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "c273cda1-f14f-4e60-b1a8-7420cd257f02",
+   "category_id": "171fab17-3d13-45c8-9c45-fb0d2a66b8ce"
+  },
+  {
+   "game_id": "c273cda1-f14f-4e60-b1a8-7420cd257f02",
+   "category_id": "ee7630e6-b63b-4ad8-855e-d6a5d50d598d"
+  },
+  {
+   "game_id": "c51e0b3f-4960-4ffd-9e14-a5348e3b7dfa",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "c51e0b3f-4960-4ffd-9e14-a5348e3b7dfa",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "c6244f4d-d5a6-499d-9ecf-b8650dafa2aa",
+   "category_id": "a7f206ef-1ade-45e9-9d93-b7082ead269d"
+  },
+  {
+   "game_id": "c80fcd21-0db1-4469-ae35-916834d4a8f7",
+   "category_id": "a7f206ef-1ade-45e9-9d93-b7082ead269d"
+  },
+  {
+   "game_id": "c80fcd21-0db1-4469-ae35-916834d4a8f7",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "c8112234-4460-4f65-be2e-e0f85b28d91e",
+   "category_id": "2f75da06-f973-4d76-8ece-cf512560f4e8"
+  },
+  {
+   "game_id": "c8112234-4460-4f65-be2e-e0f85b28d91e",
+   "category_id": "944d8668-09ab-414d-9d82-7a9e481bb937"
+  },
+  {
+   "game_id": "c9596a82-2d1c-4ae5-9e7b-bb9b523b9bb0",
+   "category_id": "a7f206ef-1ade-45e9-9d93-b7082ead269d"
+  },
+  {
+   "game_id": "c9596a82-2d1c-4ae5-9e7b-bb9b523b9bb0",
+   "category_id": "ee7630e6-b63b-4ad8-855e-d6a5d50d598d"
+  },
+  {
+   "game_id": "c963f174-0991-4514-b8e5-356e018629c7",
+   "category_id": "944d8668-09ab-414d-9d82-7a9e481bb937"
+  },
+  {
+   "game_id": "c963f174-0991-4514-b8e5-356e018629c7",
+   "category_id": "ee7630e6-b63b-4ad8-855e-d6a5d50d598d"
+  },
+  {
+   "game_id": "ca4210c1-5d4c-49aa-a88a-c66d875e351b",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "ca4210c1-5d4c-49aa-a88a-c66d875e351b",
+   "category_id": "896a2877-250a-483c-a190-5409bda27a4b"
+  },
+  {
+   "game_id": "ca4210c1-5d4c-49aa-a88a-c66d875e351b",
+   "category_id": "a7f206ef-1ade-45e9-9d93-b7082ead269d"
+  },
+  {
+   "game_id": "ca6c8525-770f-489b-ac48-bb649706b930",
+   "category_id": "944d8668-09ab-414d-9d82-7a9e481bb937"
+  },
+  {
+   "game_id": "ca6c8525-770f-489b-ac48-bb649706b930",
+   "category_id": "ee7630e6-b63b-4ad8-855e-d6a5d50d598d"
+  },
+  {
+   "game_id": "cb06d88d-3f4b-4e50-9770-398951bc36b1",
+   "category_id": "944d8668-09ab-414d-9d82-7a9e481bb937"
+  },
+  {
+   "game_id": "cb06d88d-3f4b-4e50-9770-398951bc36b1",
+   "category_id": "ee7630e6-b63b-4ad8-855e-d6a5d50d598d"
+  },
+  {
+   "game_id": "cdca5561-15a6-4979-8804-69878d6c9196",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "cdca5561-15a6-4979-8804-69878d6c9196",
+   "category_id": "85a33812-cbd9-4007-b07c-b271d29d9d4e"
+  },
+  {
+   "game_id": "cf1c6e36-9c14-47ca-93a1-f319d10d7877",
+   "category_id": "23ade369-e46f-4496-884b-ae5c9eb02c16"
+  },
+  {
+   "game_id": "cf1c6e36-9c14-47ca-93a1-f319d10d7877",
+   "category_id": "31de4bb2-8f1e-45e9-9b33-3a792592a722"
+  },
+  {
+   "game_id": "cf1c6e36-9c14-47ca-93a1-f319d10d7877",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "cfb2e9fb-4c5b-4855-bacf-08265795e207",
+   "category_id": "23ade369-e46f-4496-884b-ae5c9eb02c16"
+  },
+  {
+   "game_id": "cfb2e9fb-4c5b-4855-bacf-08265795e207",
+   "category_id": "85a33812-cbd9-4007-b07c-b271d29d9d4e"
+  },
+  {
+   "game_id": "cfb2e9fb-4c5b-4855-bacf-08265795e207",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "d23da001-c0f9-4e98-a470-bf15a4dd1735",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "d23da001-c0f9-4e98-a470-bf15a4dd1735",
+   "category_id": "95a84517-8f9e-479a-ac3c-0e5a8c8d5d79"
+  },
+  {
+   "game_id": "d23da001-c0f9-4e98-a470-bf15a4dd1735",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "d28d111d-215b-4590-afaf-446b388bfb94",
+   "category_id": "10070b7c-f773-4b9d-90c8-4f885da58a54"
+  },
+  {
+   "game_id": "d28d111d-215b-4590-afaf-446b388bfb94",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "d28d111d-215b-4590-afaf-446b388bfb94",
+   "category_id": "e9bf3140-1ca6-407a-896d-eb841f1f38ab"
+  },
+  {
+   "game_id": "d517b0bb-b520-41d9-9bf9-7c1ef8d52ed7",
+   "category_id": "944d8668-09ab-414d-9d82-7a9e481bb937"
+  },
+  {
+   "game_id": "d517b0bb-b520-41d9-9bf9-7c1ef8d52ed7",
+   "category_id": "a7f206ef-1ade-45e9-9d93-b7082ead269d"
+  },
+  {
+   "game_id": "d62d67c5-2b32-4d9e-ad77-c3d4036913f6",
+   "category_id": "31de4bb2-8f1e-45e9-9b33-3a792592a722"
+  },
+  {
+   "game_id": "d62d67c5-2b32-4d9e-ad77-c3d4036913f6",
+   "category_id": "e0271bd5-bec4-4e85-8552-0f67ca0d4ab8"
+  },
+  {
+   "game_id": "d62d67c5-2b32-4d9e-ad77-c3d4036913f6",
+   "category_id": "ee7630e6-b63b-4ad8-855e-d6a5d50d598d"
+  },
+  {
+   "game_id": "d9283a38-6424-44cc-8bb8-9211b019bed0",
+   "category_id": "ee7630e6-b63b-4ad8-855e-d6a5d50d598d"
+  },
+  {
+   "game_id": "db06de3f-5f1a-45c0-a8c0-e52884c41d5d",
+   "category_id": "23ade369-e46f-4496-884b-ae5c9eb02c16"
+  },
+  {
+   "game_id": "db0e9545-7de8-40ab-9df3-6844d4377b93",
+   "category_id": "944d8668-09ab-414d-9d82-7a9e481bb937"
+  },
+  {
+   "game_id": "db0e9545-7de8-40ab-9df3-6844d4377b93",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "de64221d-7744-4dee-8e84-27dcdb85e1b4",
+   "category_id": "10070b7c-f773-4b9d-90c8-4f885da58a54"
+  },
+  {
+   "game_id": "de64221d-7744-4dee-8e84-27dcdb85e1b4",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "df1f98f4-1133-49de-9f7c-1196f7b88e32",
+   "category_id": "85a33812-cbd9-4007-b07c-b271d29d9d4e"
+  },
+  {
+   "game_id": "dfef41ad-1898-4831-9d0c-a9c0e7ca78f7",
+   "category_id": "23ade369-e46f-4496-884b-ae5c9eb02c16"
+  },
+  {
+   "game_id": "dfef41ad-1898-4831-9d0c-a9c0e7ca78f7",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "e041449b-ba16-4aa5-b9af-8e45c8e32a9b",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "e041449b-ba16-4aa5-b9af-8e45c8e32a9b",
+   "category_id": "896a2877-250a-483c-a190-5409bda27a4b"
+  },
+  {
+   "game_id": "e041449b-ba16-4aa5-b9af-8e45c8e32a9b",
+   "category_id": "95a84517-8f9e-479a-ac3c-0e5a8c8d5d79"
+  },
+  {
+   "game_id": "e10619b6-95d6-4a99-b55c-1313a6e94f39",
+   "category_id": "a7f206ef-1ade-45e9-9d93-b7082ead269d"
+  },
+  {
+   "game_id": "e10619b6-95d6-4a99-b55c-1313a6e94f39",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "e15e5334-d916-4a8f-a551-291db4b62d86",
+   "category_id": "2f75da06-f973-4d76-8ece-cf512560f4e8"
+  },
+  {
+   "game_id": "e15e5334-d916-4a8f-a551-291db4b62d86",
+   "category_id": "e0271bd5-bec4-4e85-8552-0f67ca0d4ab8"
+  },
+  {
+   "game_id": "e2773cfc-cf0b-427b-90d8-304029ff2407",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "e2773cfc-cf0b-427b-90d8-304029ff2407",
+   "category_id": "896a2877-250a-483c-a190-5409bda27a4b"
+  },
+  {
+   "game_id": "e56d5ec3-6c7a-4555-b775-ebb85b4c9506",
+   "category_id": "23ade369-e46f-4496-884b-ae5c9eb02c16"
+  },
+  {
+   "game_id": "e56d5ec3-6c7a-4555-b775-ebb85b4c9506",
+   "category_id": "95a84517-8f9e-479a-ac3c-0e5a8c8d5d79"
+  },
+  {
+   "game_id": "e782aefb-1958-4150-a4be-eeba01ba1508",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "e782aefb-1958-4150-a4be-eeba01ba1508",
+   "category_id": "a7f206ef-1ade-45e9-9d93-b7082ead269d"
+  },
+  {
+   "game_id": "e782aefb-1958-4150-a4be-eeba01ba1508",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "e89fd289-9561-42ae-95a2-ff4a8cfa12f7",
+   "category_id": "a7f206ef-1ade-45e9-9d93-b7082ead269d"
+  },
+  {
+   "game_id": "e89fd289-9561-42ae-95a2-ff4a8cfa12f7",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "e94ee64f-5ef0-4673-b5cc-0727f3526338",
+   "category_id": "23ade369-e46f-4496-884b-ae5c9eb02c16"
+  },
+  {
+   "game_id": "e94ee64f-5ef0-4673-b5cc-0727f3526338",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "edaab2d1-c487-496c-a586-a1d7005f5773",
+   "category_id": "95a84517-8f9e-479a-ac3c-0e5a8c8d5d79"
+  },
+  {
+   "game_id": "edaab2d1-c487-496c-a586-a1d7005f5773",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "edaab2d1-c487-496c-a586-a1d7005f5773",
+   "category_id": "eeb16ff9-1aed-4a4a-94b5-ad932f0044b0"
+  },
+  {
+   "game_id": "edcd671f-80af-4aa7-a1c9-2e3dc5d3c1cf",
+   "category_id": "95a84517-8f9e-479a-ac3c-0e5a8c8d5d79"
+  },
+  {
+   "game_id": "edcd671f-80af-4aa7-a1c9-2e3dc5d3c1cf",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "eea12642-4adb-425a-a163-14c95bbf92d5",
+   "category_id": "95a84517-8f9e-479a-ac3c-0e5a8c8d5d79"
+  },
+  {
+   "game_id": "f1922ba3-8bf2-440e-bb03-0e890ee591ab",
+   "category_id": "10070b7c-f773-4b9d-90c8-4f885da58a54"
+  },
+  {
+   "game_id": "f1922ba3-8bf2-440e-bb03-0e890ee591ab",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "f2d42dba-8dac-47cf-9f4c-24909bdf74f2",
+   "category_id": "944d8668-09ab-414d-9d82-7a9e481bb937"
+  },
+  {
+   "game_id": "f2d42dba-8dac-47cf-9f4c-24909bdf74f2",
+   "category_id": "a7f206ef-1ade-45e9-9d93-b7082ead269d"
+  },
+  {
+   "game_id": "f4462025-e0ba-42f9-ade9-c93584d832d2",
+   "category_id": "a7f206ef-1ade-45e9-9d93-b7082ead269d"
+  },
+  {
+   "game_id": "f4462025-e0ba-42f9-ade9-c93584d832d2",
+   "category_id": "dac5c856-2729-4377-ae53-3771aaf2b0a7"
+  },
+  {
+   "game_id": "f4462025-e0ba-42f9-ade9-c93584d832d2",
+   "category_id": "e0271bd5-bec4-4e85-8552-0f67ca0d4ab8"
+  },
+  {
+   "game_id": "f722fe53-53bf-452d-9c4c-4980e8643bd8",
+   "category_id": "23ade369-e46f-4496-884b-ae5c9eb02c16"
+  },
+  {
+   "game_id": "f722fe53-53bf-452d-9c4c-4980e8643bd8",
+   "category_id": "944d8668-09ab-414d-9d82-7a9e481bb937"
+  },
+  {
+   "game_id": "f958121f-460a-4412-9fde-af86ed5aa7c8",
+   "category_id": "59beae4b-568f-4143-9c3a-7d407aa26949"
+  },
+  {
+   "game_id": "f958121f-460a-4412-9fde-af86ed5aa7c8",
+   "category_id": "95a84517-8f9e-479a-ac3c-0e5a8c8d5d79"
+  },
+  {
+   "game_id": "f958121f-460a-4412-9fde-af86ed5aa7c8",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "f9a9d867-2946-4a46-82d6-d6daa59b9b8a",
+   "category_id": "95a84517-8f9e-479a-ac3c-0e5a8c8d5d79"
+  },
+  {
+   "game_id": "f9a9d867-2946-4a46-82d6-d6daa59b9b8a",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "f9e5864f-db39-4cdc-acad-efbe58d4031e",
+   "category_id": "95a84517-8f9e-479a-ac3c-0e5a8c8d5d79"
+  },
+  {
+   "game_id": "f9e5864f-db39-4cdc-acad-efbe58d4031e",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "fa365432-d142-47b9-ad52-aeb460298da6",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "fa365432-d142-47b9-ad52-aeb460298da6",
+   "category_id": "896a2877-250a-483c-a190-5409bda27a4b"
+  },
+  {
+   "game_id": "fa365432-d142-47b9-ad52-aeb460298da6",
+   "category_id": "95a84517-8f9e-479a-ac3c-0e5a8c8d5d79"
+  },
+  {
+   "game_id": "fb9a2051-1d24-41ea-85d0-3169e0edecd2",
+   "category_id": "85a33812-cbd9-4007-b07c-b271d29d9d4e"
+  },
+  {
+   "game_id": "fb9a2051-1d24-41ea-85d0-3169e0edecd2",
+   "category_id": "cc014dd9-1270-463b-974e-a2ebced27ecb"
+  },
+  {
+   "game_id": "fc06409f-e4a3-4c97-8b9a-5e413fe59145",
+   "category_id": "4f18b646-fb01-49cc-a16c-08ca79771c7f"
+  },
+  {
+   "game_id": "fc06409f-e4a3-4c97-8b9a-5e413fe59145",
+   "category_id": "e9bf3140-1ca6-407a-896d-eb841f1f38ab"
+  },
+  {
+   "game_id": "fc06409f-e4a3-4c97-8b9a-5e413fe59145",
+   "category_id": "ee7630e6-b63b-4ad8-855e-d6a5d50d598d"
+  },
+  {
+   "game_id": "fd5d2677-48e9-4b9a-80b7-8da21181b5d7",
+   "category_id": "13eab6eb-2b1f-49eb-9795-5adcc8be9e64"
+  },
+  {
+   "game_id": "fd5d2677-48e9-4b9a-80b7-8da21181b5d7",
+   "category_id": "95a84517-8f9e-479a-ac3c-0e5a8c8d5d79"
+  },
+  {
+   "game_id": "fd5d2677-48e9-4b9a-80b7-8da21181b5d7",
+   "category_id": "eeb16ff9-1aed-4a4a-94b5-ad932f0044b0"
+  },
+  {
+   "game_id": "fe3dc085-6665-4806-b46c-f1ce0869869d",
+   "category_id": "85a33812-cbd9-4007-b07c-b271d29d9d4e"
+  },
+  {
+   "game_id": "fe3dc085-6665-4806-b46c-f1ce0869869d",
+   "category_id": "e9bf3140-1ca6-407a-896d-eb841f1f38ab"
+  },
+  {
+   "game_id": "fee1a224-79c9-4de7-83f7-0b6721e5f4a2",
+   "category_id": "85a33812-cbd9-4007-b07c-b271d29d9d4e"
+  },
+  {
+   "game_id": "fee1a224-79c9-4de7-83f7-0b6721e5f4a2",
+   "category_id": "e9bf3140-1ca6-407a-896d-eb841f1f38ab"
+  }
+ ],
+ "game_updates": [
+  {
+   "id": "c59460cd-146e-4c09-901b-805a61437e30",
+   "game_id": "fe3dc085-6665-4806-b46c-f1ce0869869d",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Naomi and friends raid a mysterious mansion for a $50,000 prize. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-07T09:17:14+00:00",
+   "source_url": "https://yeongames.itch.io/la-aventura-de-naomi",
+   "created_at": "2026-10-07T09:58:51.597494+00:00",
+   "updated_at": "2026-10-07T09:58:51.597494+00:00"
+  },
+  {
+   "id": "cd5a0e61-c7ed-4f07-b175-a9caf778e41e",
+   "game_id": "18f21060-6a23-4a0f-bbd4-650d35f31165",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "A casual Unity pinball table played with the arrow keys. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-07T09:17:14+00:00",
+   "source_url": "https://nutella602.itch.io/we-ball",
+   "created_at": "2026-10-07T09:58:51.597494+00:00",
+   "updated_at": "2026-10-07T09:58:51.597494+00:00"
+  },
+  {
+   "id": "0453dcfb-848f-42f2-9145-8d90eda1c0e0",
+   "game_id": "6c82abc0-ce81-4071-bad8-193da8768560",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Run. Don't take your eyes off them. And run.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-07T09:17:14+00:00",
+   "source_url": "https://ahansahoo.itch.io/the-staring-contest",
+   "created_at": "2026-10-07T09:58:51.597494+00:00",
+   "updated_at": "2026-10-07T09:58:51.597494+00:00"
+  },
+  {
+   "id": "27f4bada-4731-4ed1-aeaa-58d7b1ba8378",
+   "game_id": "8b4a9b30-f68b-4eef-8cdf-8a3482bdd29c",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "A free browser card battler built in Godot. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-07T09:17:14+00:00",
+   "source_url": "https://comradequick.itch.io/fantasy-card-masters",
+   "created_at": "2026-10-07T09:58:51.597494+00:00",
+   "updated_at": "2026-10-07T09:58:51.597494+00:00"
+  },
+  {
+   "id": "22eb9305-fae3-4558-a1bb-0251c1da09a8",
+   "game_id": "df1f98f4-1133-49de-9f7c-1196f7b88e32",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Experience NASA's mission to the ocean world of Europa. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-07T09:17:14+00:00",
+   "source_url": "https://andywoo.itch.io/europa-clipper",
+   "created_at": "2026-10-07T09:58:51.597494+00:00",
+   "updated_at": "2026-10-07T09:58:51.597494+00:00"
+  },
+  {
+   "id": "30af385e-494a-4e24-9e3a-f421ec72cfbc",
+   "game_id": "a9b2ee3c-2412-45ad-914a-d56cc5f65bf9",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Hatch ridiculous friends, build a crew and battle angry lasagna in an original autobattler. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-07T09:17:14+00:00",
+   "source_url": "https://mapleliongames.itch.io/goobermon-autobattler",
+   "created_at": "2026-10-07T09:58:51.597494+00:00",
+   "updated_at": "2026-10-07T09:58:51.597494+00:00"
+  },
+  {
+   "id": "eb7960a7-2229-4112-bcbe-42b52b1beb70",
+   "game_id": "60e485a3-5818-4515-9bbc-c2dc31ffcfc4",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Keep your light above zero until the song ends. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-07T09:17:14+00:00",
+   "source_url": "https://tm-mort-o.itch.io/el-sol-se-muere",
+   "created_at": "2026-10-07T09:58:51.597494+00:00",
+   "updated_at": "2026-10-07T09:58:51.597494+00:00"
+  },
+  {
+   "id": "bd79daa6-ec26-4bef-adf9-83ec963dc31d",
+   "game_id": "57710ad3-a216-49a1-91c8-58ab662780e8",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "A skyscraper elevator is falling — loot each floor in fourteen seconds. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-07T09:17:14+00:00",
+   "source_url": "https://juslangit.itch.io/last-lift",
+   "created_at": "2026-10-07T09:58:51.597494+00:00",
+   "updated_at": "2026-10-07T09:58:51.597494+00:00"
+  },
+  {
+   "id": "ca834697-e55a-46bb-ad81-39e8cee51702",
+   "game_id": "11bf1753-1aac-4c8a-86b7-2b13c312aad2",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "A homemade space shooter — and one proud capybara sprite. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-07T09:17:14+00:00",
+   "source_url": "https://jraconious.itch.io/space-hazards",
+   "created_at": "2026-10-07T09:58:51.597494+00:00",
+   "updated_at": "2026-10-07T09:58:51.597494+00:00"
+  },
+  {
+   "id": "af2b3d40-c9fb-4b1a-834c-4f8d2c0c9e19",
+   "game_id": "cdca5561-15a6-4979-8804-69878d6c9196",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Wake on a lonely planet with no memory — craft 20+ weapons and find your way home. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-07T09:17:14+00:00",
+   "source_url": "https://finnagin5.itch.io/compass-3-vagabond",
+   "created_at": "2026-10-07T09:58:51.597494+00:00",
+   "updated_at": "2026-10-07T09:58:51.597494+00:00"
+  },
+  {
+   "id": "e227e318-0831-45bf-a5b0-387479455102",
+   "game_id": "f722fe53-53bf-452d-9c4c-4980e8643bd8",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "A word search with 16.7 million letters — and cows to help you search.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://billbkk.itch.io/word-search-incremental-co",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "96493827-c4d7-4657-accc-07aeb15426ca",
+   "game_id": "4b90b18b-b496-4678-ba4d-dc9ca3472719",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "A browser god game inspired by Populous, set in indigenous Brazilian mythology.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://starfightrebellion.itch.io/paj",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "e362794a-b1ec-4c25-a66b-d6595c14a3ec",
+   "game_id": "a6e75b66-a8af-471c-849a-10a147c64154",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "A serene Spanish-language platformer among pears, leaves and forest creatures — demo.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://vectobanana.itch.io/bosque-sereno",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "82ae2e79-d497-4679-8b30-8e1c9ebf6283",
+   "game_id": "0510c520-c635-4c44-8d89-ea17d357afda",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Raid monster nests, harvest their parts and grow — a top-down survival RPG as the invader.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://motawe3.itch.io/underbloom",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "5595bb63-75f4-4f11-8b12-043e307b0410",
+   "game_id": "16b08b83-d08b-414d-9241-5cc2ffd334c5",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Explore a pixel-art forest, gather supplies and uncover its mysteries — in development.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://theonlysebastian007.itch.io/ethery",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "bf4c23b5-f67e-4aca-adc4-b88296c3655b",
+   "game_id": "4972289c-5337-4ab5-af18-c485cf662947",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Click to progress — an idle clicker prototype living on your desktop.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://alros.itch.io/desktop-clicker",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "ef278ddf-992e-4902-b7b1-b7dbab15cdf5",
+   "game_id": "022b2a22-8088-48b5-a772-8300414b7ed6",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Rescue the princess and the great flame — a pop card-battle roguelite.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://tetsugame.itch.io/pocchi-tomoshibi",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "722b706e-92ce-4fcf-91c9-532d25e3f04b",
+   "game_id": "945fb6ba-db65-47a7-af83-1ae2e0deff74",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Vilminauha muistipeli — a Finnish memory card game.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://vilminauha.itch.io/vilminauha-muistipeli",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "d55343a6-b2cf-453f-a639-980a5b082f8a",
+   "game_id": "9b7affa6-62bd-43a3-9574-9c06f02807c2",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Classic Snake with eight temporary exceptions — bend the rules, chase the score.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://aurorali.itch.io/snake-out-of-bounds",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "ac8a768f-a15e-4e59-aa9d-c90fc8e957ec",
+   "game_id": "aec67ef8-5d40-46f4-b893-e9cfde77fa1c",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "DYCENS: THE UPRISING — a platformer-adventure-RPG from SG Studio.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://abdelkader-hazerchi.itch.io/dycens-the-uprising",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "63b45e83-65ce-456e-a3d4-1dc8b345d802",
+   "game_id": "a3519eef-5a22-49ff-ac2b-46842183d4f1",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Glide a frozen lake at night and circle the stars — HYOMON.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://muonwashere.itch.io/hyomon",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "52ce0e56-cdfa-457f-9a51-ffefd94e33fe",
+   "game_id": "fa365432-d142-47b9-ad52-aeb460298da6",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Fly the Force yourself — a retro shmup where you shield an '80s anime pilot girl.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://gattenshochi.itch.io/protect-mieko",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "f11f992e-302b-4a2d-8955-7085f275fbc7",
+   "game_id": "3fffae88-bc66-4b1d-93a6-ea02bc91049d",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Jonas ! Va à Ninive ! — relive Jonah's story around the Mediterranean.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://danielolender04.itch.io/jonas",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "32429e95-8220-4bb0-ad12-4ed1d6ebd818",
+   "game_id": "2f0133a1-ffd3-4935-aa65-868889e1d948",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "A noir shadow-play mystery — read who did it on the wall.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://csaf.itch.io/chronology-of-a-ghost",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "e7e9c688-2c34-4f91-86b4-542c468bbeb7",
+   "game_id": "6f149a85-ead4-4ceb-9924-a6d88a181e3e",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Sort the balls by color, uncover mystery ones and beat the daily challenge.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://marea-alta-games.itch.io/color-clump-sort-puzzle",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "c60827d2-e722-492f-8175-ad88b1da1752",
+   "game_id": "685f8457-c7cf-425e-9daf-643b2246f1c9",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "A hellish roguelike poker game — free web demo, full game on Steam.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://sichugames.itch.io/hell-x-spin-cards",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "216c5660-5b22-413c-a053-80cae8d851ae",
+   "game_id": "457882a7-0ce0-4b47-aaa8-52a548fd9a9c",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Classic clues. An endless board. Infinite Minesweeper.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://ancooper.itch.io/minesweeper",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "307f5cd6-56f8-423d-90f0-82f9efd05420",
+   "game_id": "0842155b-f558-4f78-a672-26cdf9b2ae43",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "KA.IJU — an arcade kaiju game with AI in the name and the mayhem.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://tv-game-corp.itch.io/kaiju",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "d6c9dd90-fdac-48a4-ad03-35a00e6172ad",
+   "game_id": "aee9ab1d-c131-450b-a4dd-2aadf50d1a40",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Sodium Drift — a racing game by Ezlb, chemistry optional.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://ezlb.itch.io/sodium-drift",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "30e7f9c8-1b56-42a3-a068-ac482b850c94",
+   "game_id": "27626f38-9997-4fad-8612-1e4ad745ec8f",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Hit your usage limit? Take a pixel octopus to the beach and hop code blocks.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://vitya-games.itch.io/pixel-octopus-hd",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "8ccf782d-2cf7-4ece-ac3d-58de11abdc15",
+   "game_id": "bf4e4ee9-c003-4e28-bbd9-a187082a2df5",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Asteroids — 'Meteo-rito', a rock-dodging remake by Sabas INC.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://therealsabas.itch.io/asteroids",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "17181b15-c2c2-4308-8b32-3c2bd8eddded",
+   "game_id": "3a8042f5-c8c5-4485-a12c-8f38725a1854",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Aim your butt. Blast the poop. Knock 'em all away.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://octopustako.itch.io/poop-launcher",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "e0347954-a361-4d91-84c0-fecfa6a9713a",
+   "game_id": "7c5dfbf0-2cef-4b34-b16d-af68ea55eccf",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Learn to write Chinese characters stroke by stroke — pinyin, meanings and audio.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://brainboxgames.itch.io/learn-chinese",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "4917ad16-6d81-4fe6-9ce1-bbfb885de82a",
+   "game_id": "251b0c11-4eec-4af4-bc8b-2908d2a7045b",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Play as uncooked cookie dough. Save the world.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://scwambledgames.itch.io/cookie-quest-the-quest-for-cookies",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "58a34b91-88be-4fbb-8e83-357bb27f507c",
+   "game_id": "876f0ce9-9a4d-4c97-865d-81931f4f1cae",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "A mobile-friendly cozy aquarium game by Softcade.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://softcade.itch.io/cozytidepool",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "3fae9b8e-0a54-4998-aebd-8fd133ab1f76",
+   "game_id": "fc06409f-e4a3-4c97-8b9a-5e413fe59145",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Elves VS Goblins — a Godot strategy-adventure on hold, but playable.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://bardwulfgames.itch.io/elves-vs-goblins",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "ccfef068-4bed-45af-9043-43bd1259427a",
+   "game_id": "5b7868dd-da17-4be4-9d41-e6f6657ac604",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "RPG Tático — isometric turn-based tactics where chess pieces become RPG classes.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://wuiz4rd.itch.io/rpg-tatico",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "1f4d86bc-184b-4118-8445-082d1c413b39",
+   "game_id": "09815c49-b1c7-44f6-8453-0a712812ba4b",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "PUPUTAN MARGARANA — the original RPG Maker educational telling of Bali's 1946 last stand.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://fajarputra2022.itch.io/puputan-margarana",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "7e0b7306-6639-464c-b9c1-e0827307096d",
+   "game_id": "82b09ad8-0692-44d5-a1d0-682a563c5eff",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "A noir bullet-time shooter — fight up a burning hotel to save your brother by dawn.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://gamertemple.itch.io/hollow-hours",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "c3a84a89-8846-4c16-b19c-83002e49751e",
+   "game_id": "de64221d-7744-4dee-8e84-27dcdb85e1b4",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "산군을 베다 — a Korean 10-minute survival action; combine martial arts, break the evil-spirit waves.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://newcomsys1gmailcom.itch.io/slay-the-mountain-king",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "b5ae9cab-8b9e-4635-bada-45f049a5ae6d",
+   "game_id": "60e7c602-e5ab-4f36-aca2-5a95f8aff4de",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Occultics — a weirdcore speed-dating visual novel made with Ren'Py.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://funtimefreddie.itch.io/occultics",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "c0b20850-c582-4a86-9a36-f8ca7dbed7f4",
+   "game_id": "a623da09-4bc8-4431-a984-51264ff3ca5c",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Animal Soda Shop — a Godot rhythm game, carbonated.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://xunn371459.itch.io/animal-soda-shop",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "59a569c9-94c7-482b-bc37-4ab45ec9b093",
+   "game_id": "84dee1e1-cd11-4ec8-98d5-f90c3eb64290",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "An unlimited Strands-style word search — the strands never end.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://dalecook.itch.io/unstranded",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "6ef9e718-5111-4827-894c-3bd4de0255d0",
+   "game_id": "33043635-b03e-4b1e-b739-7040b1b7ca6e",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Shape golf for your phone — get every piece in its hole in as few shots as possible.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://nodudguy.itch.io/driftdrop",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "625ebca1-14b9-4ac7-8cd6-97d0fec25b1e",
+   "game_id": "0fcc00a6-d3fe-40fa-bd7d-589106e219fc",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Minecraft 1.8-style PvP brawls on a crumbling autumn arena — online rooms and bots.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://suff-tuff.itch.io/fall-damage",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "f30437d1-ae21-4491-b5a4-0e1a7f4cd928",
+   "game_id": "4020d0e2-ee4f-4f48-b4b4-1f553e99c997",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "An exciting tank shooter — six screenshots of Construct-made warfare.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://poolfish.itch.io/war-zone",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "e2979744-57c6-4947-a342-85ff0b1ddff4",
+   "game_id": "767228e3-d69a-4408-9b99-5a7eebded98c",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "A city is about to forget its people. One passenger still remembers. A three-act cyberpunk narrative RPG.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://arkavo.itch.io/the-last-light",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "84c6fb48-bc6e-4cf5-bd39-b081a8d806dd",
+   "game_id": "e10619b6-95d6-4a99-b55c-1313a6e94f39",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "RetrOS — a retro text-based terminal simulator.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://jimsgamedesign.itch.io/retros",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "0bcf16ec-2349-4422-abcb-e0ba55822ea5",
+   "game_id": "b02c986b-c14a-4a02-883e-71b100e460b2",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "怒髪天！ガンギレ番長蹴り一発! — Kick the can, aim for the trash can, become a legend!. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://jin-e-yamamoto.itch.io/raging-bancho-one-kick-shot",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "5a2d2613-a43c-4839-8468-a4edf62549be",
+   "game_id": "f958121f-460a-4412-9fde-af86ed5aa7c8",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Flappy Universe — the flap goes cosmic, in development.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-10T17:02:49+00:00",
+   "source_url": "https://darkhavengames.itch.io/flappy-universe",
+   "created_at": "2026-10-10T17:03:12.849251+00:00",
+   "updated_at": "2026-10-10T17:03:12.849251+00:00"
+  },
+  {
+   "id": "9acc7469-2aaf-4aab-ab0d-3e94120b18f7",
+   "game_id": "497b2023-5127-429f-a214-0a1cc86ea8a0",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Read the clues and reveal the picture — 20 unique-solution nonograms.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://mangofunplay.itch.io/pocket-nonogram",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "240b21f9-7219-42d6-99d8-9368ae0610b1",
+   "game_id": "d23da001-c0f9-4e98-a470-bf15a4dd1735",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Tap to fly, dodge the pipes, beat your best — free, no ads.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://playskyhop.itch.io/sky-hop",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "8da29f88-6a38-4721-990c-0e15ba3f29d6",
+   "game_id": "88ae2173-3518-4832-93f0-0b29845968dd",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "The Last Stop — a OneNighter Games adventure, terminally mysterious.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://spdio22.itch.io/the-last-stop",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "8c4c49d1-ab1e-4f07-8b19-ca631d181732",
+   "game_id": "6faa0633-5f39-4935-bf4d-6df97b45bebc",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "A chess companion that teaches while you play.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://gamer35000.itch.io/chess-mentor",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "2b38d938-765c-4f31-81e4-94987b756121",
+   "game_id": "31b06d9b-6353-4f7c-8263-f34d103fcb76",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "A modern remake of the classic Symbian-era Sokoban.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://ostapkondur.itch.io/sokoban",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "14d375bf-d250-4084-ad53-188273500b21",
+   "game_id": "ca4210c1-5d4c-49aa-a88a-c66d875e351b",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Build your ship. Hunt the wanted. Get paid.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://canesen7.itch.io/head-money",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "c014bbaf-1fd4-47fa-b9f8-2b0e03265ee6",
+   "game_id": "5d94619d-bd07-4c4d-b74d-10e69a8805f5",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Porque el pogo es gratis... ¡pero organizarlo no! — run the indie festival.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://urielchanquia-gamedev.itch.io/indiofest-tycoon",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "b53fbfdf-f55c-4994-bba5-5777481d38cd",
+   "game_id": "9b0dc9d3-09ef-46d8-ba0b-21bd35a72b3e",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Four doors. Infinite rooms. Don't trust the next threshold.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://s00d88.itch.io/doorward",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "c716f71e-689f-4993-a4d6-ba9a9332d4e1",
+   "game_id": "1c261ec6-5dde-4acc-b473-a31eaf074bab",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "泥臭きモノノフどもよ — muddy warriors challenge the master of the magic realm.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://dorokusaki.itch.io/doro-mononofu",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "df2bb286-57da-4905-a7d9-0bd440f80460",
+   "game_id": "e782aefb-1958-4150-a4be-eeba01ba1508",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "לגעת במותן — a mosh pit simulator, Israeli edition.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://oscarnotcharlie.itch.io/mosh",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "4acc3c3f-cbf1-4cac-b1b5-9525f4beaa80",
+   "game_id": "73ea416b-86ee-4330-b2e9-642e9a7d7643",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "A gothic precision platformer — one knight, fourteen silent bells, a night that won't end.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://ztf666.itch.io/knight-of-the-bell",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "30fa0569-8d19-463b-80f4-d9fb4dd44f46",
+   "game_id": "173330cc-dfdf-4caf-af0c-27f968dc3453",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "A minigame sim where you're a lazy cookie office worker.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://haze-xdriven.itch.io/cookie-buisness",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "8f1a466e-4fca-4e24-a187-36bf1c6a2f76",
+   "game_id": "4964799c-01a9-47ed-b81e-b5427336c59c",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "A person spends their whole life pushing a giant, talking ball of money up a hill.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://shamekhing.itch.io/cachyphus",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "4034d8e7-f127-4b32-86be-4d238028fe6e",
+   "game_id": "9f0b4fe7-004b-4291-a4a1-e37862e0914d",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "A maze-chase arcade with fresh mazes every stage, 10 monsters and a post-clear power-up pick.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://mookit.itch.io/waka-man",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "8d970879-a1b8-4d4a-bf31-e67db5dea2d9",
+   "game_id": "c9596a82-2d1c-4ae5-9e7b-bb9b523b9bb0",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Buy cheap, carry it far, hope the caravan comes home — a 1247 trading game.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://edmodo1.itch.io/silk-road",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "ee1df1b1-be51-4460-b5e3-b474a80a105c",
+   "game_id": "9b592022-7256-43fd-ad98-278d066fec99",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "The greatest sports game you'll never play — you watch instead.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://ophidic.itch.io/spectator-sports",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "3ac9cbeb-2c72-4ca7-a487-6c0e9c529faa",
+   "game_id": "be916527-1abf-4f80-a964-22d8d69bb444",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Lazy to make a game — so they made it anyway, lazily.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://hahabro-123.itch.io/lazy-to-make-a-game",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "3eac04ca-129b-43df-9bf1-8d18d570b311",
+   "game_id": "9974dec9-a9b5-47a1-b12c-2dd4dfb75b8b",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Yes Master! — a Godot action-survival, obedience implied.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://emmynn.itch.io/yes-master",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "fc3280d6-8643-43f1-aa68-14517f83c88c",
+   "game_id": "44603f44-54ef-4bde-9979-715fb0d68abf",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Bravery — a French homage to La Brute's arena brawls.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://okhhen.itch.io/bravery",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "6474a75f-21cb-4503-839c-8bcd8d4a1470",
+   "game_id": "c51e0b3f-4960-4ffd-9e14-a5348e3b7dfa",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Hard Mode Last Breath Sans — the Undertale fan boss fight, unlicensed.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://wold-19.itch.io/hard-mode-last-breath-sans",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "08a27ce6-3feb-4798-9357-528315b4af3d",
+   "game_id": "4b4c518c-21c8-4b78-8c0f-874f3bf2c754",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Un dossier oublié. Une soucoupe mystérieuse. Une vérité qui pourrait changer l'humanité.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://bibengames.itch.io/project-vortex-chronos",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "8235dda2-edf9-4c45-aeb5-2a310599d31a",
+   "game_id": "8468b551-8b62-4c40-8406-dfea2a6cab88",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Twin-stick space survival — three weapons, four abilities, a Hangar of permanent upgrades.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://newworld99.itch.io/wave-shooter",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "99f43347-f9e6-41da-81b9-48fb61e937ff",
+   "game_id": "e89fd289-9561-42ae-95a2-ff4a8cfa12f7",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "drop by drop — a Unity patience sim, per its two-word pitch.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://hzxuxx.itch.io/dbd",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "5ff50240-582b-418b-bd87-e301ea22444b",
+   "game_id": "cf1c6e36-9c14-47ca-93a1-f319d10d7877",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Tic-tac-toe, but every piece disappears — the fading-grid puzzle.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://arxeja.itch.io/vanish",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "57690b45-45e7-43a1-aedf-3103b392b7ac",
+   "game_id": "732b20ac-48ee-46ec-881d-fd576a33915f",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Mini Jam 221 — a jam-game submission by TheChayosCat.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://thechayoscat.itch.io/mini-jam-221",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "60cfbdd6-8b4b-48ab-9dc0-68b15ab0c7a7",
+   "game_id": "519599c2-217d-4a5e-a849-3509d28a05bc",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Tideblade: Island Duel — a survival game with a filename for a URL.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://ben7503.itch.io/tidebladfilecuserscristdownloadstideblade-island-duelhtml",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "dbf245ad-4d92-4c95-902b-c3921edabe4f",
+   "game_id": "bfb18f05-7d9d-458f-9c89-02c2cdad7d8c",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Help an AI kitten mine glowing blocks across five shards — free idle clicker.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://scdolab.itch.io/shard-miner",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "5a2194bb-3959-450d-b4c9-eb041b1c4676",
+   "game_id": "a305aa0e-1068-452d-9b40-8c5e5f45bb7d",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Spend a day cooking and eating together — a picnic for two.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://drtada.itch.io/a-picnic-for-two",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "c167fc66-9573-4a55-8d8b-000e2387d4b8",
+   "game_id": "08c51647-298c-41e0-9112-e01a4b78062e",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Build your bag. Toss your tokens. Trigger chaotic chain reactions.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://entou-rage.itch.io/token-tumble",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "c448135f-0aa9-484b-ad48-ae1bfcd2e7eb",
+   "game_id": "91d38a79-32d1-42b4-a497-b280e3e3167d",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Build a lunar colony — mine ore, power modules, research upgrades.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://foolfishgames.itch.io/moonbaseclicker",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "337c9040-3f23-4a87-b9d8-f72f874f80cb",
+   "game_id": "db0e9545-7de8-40ab-9df3-6844d4377b93",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Cat clicker game — the description is complete.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://gasman-makes-games.itch.io/kitty-clicker",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "181a40cd-fd2a-498b-acda-16997b9a81aa",
+   "game_id": "8722a4ff-bd2c-4c79-baf6-7b134f830ed7",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "NEONBOUNCE — an action release glowing on arrival.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://bstggt.itch.io/neonbounce",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "60cdc0b4-a4c5-4fad-9b36-7e4b38d47d7c",
+   "game_id": "1faef4c5-e689-49a3-9783-13bb7dc8cef4",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Una vaca solitaria busca venganza — November's vengeance has hooves.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://reibanjose.itch.io/venganza-de-noviembre",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "34b5c115-c0c6-4a49-9d03-e700f2a3e995",
+   "game_id": "45aa1496-deb6-4ac3-bba2-9bc3dcd41cb8",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Bounce magic bolts off castle walls — every bounce changes the element.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://monolithrealm.itch.io/ricochet-wizard",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "6a150c83-ded8-4422-a557-487164ec6bb6",
+   "game_id": "843196cf-2441-410b-8612-87ca574c97cb",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "One-tap space slingshot — let go at the right moment, fly star to star.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://monolithrealm.itch.io/echo-orbit",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "7243a27f-ffa6-4e58-b16a-be1bc21667ae",
+   "game_id": "d28d111d-215b-4590-afaf-446b388bfb94",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Kill, Raise, Repeat — the necromancer's three-step business plan.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://adarmawan1977.itch.io/necromancer-raise-the-horde",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "9ad72341-6e07-48e6-9a9e-d3a25e3c1d21",
+   "game_id": "a3f761f6-3a91-4267-8936-8af86591b221",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Pixel-art poker with AI rivals, tournaments and a voiced tutorial.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://aflyingsheep.itch.io/pixel-holdem",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "89237f3c-3205-4ab5-a57f-1b66dd856380",
+   "game_id": "8104b508-053d-421a-83e2-79b3016ad33a",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Stamp. Approve. Climb the ladder — a satirical bureaucrat clicker.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://arondhan.itch.io/approved",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "f67ce50d-9bfc-4d7e-a19b-2a60247e95b7",
+   "game_id": "e041449b-ba16-4aa5-b9af-8e45c8e32a9b",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "A retro 8-bit vertical shooter — when the planet explodes, one lane remains.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://naoki-gf.itch.io/retro-blaster",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "caf63e82-40b9-42f1-bd51-97347b45de91",
+   "game_id": "dfef41ad-1898-4831-9d0c-a9c0e7ca78f7",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "盤面そのものを折る — fold the board itself, across 35 browser puzzles.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://seiitaisyougunwashi.itch.io/fold-grid",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "e14b3afd-ecd5-4fc2-9d2e-7d04c536626f",
+   "game_id": "13235036-dac7-4fcd-8f49-caf4999ccd03",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "SolitaireCard — a prototype patience game by russelltan721.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://russelltan721gmailcom.itch.io/solitaire",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "2ea76bd5-5643-4efc-ab8c-c087092afb76",
+   "game_id": "94f05b14-5f1a-4f52-b9c3-8a79b1ba3c83",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Cookie Needs To Sleep — a Godot platformer with bedtime urgency.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://wotadev.itch.io/cookie-needs-to-sleep",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "49fb38de-03cc-4b27-9fd4-9e0d7443ea87",
+   "game_id": "6dc0359a-1166-446f-948f-7c81a45f1f40",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "A pixel-art fantasy adventure — monsters, bosses, weapons, upgrades.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://sa-rd1.itch.io/pixel-quest",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "a041e2d5-022b-4396-8a66-11679fac7c84",
+   "game_id": "f9e5864f-db39-4cdc-acad-efbe58d4031e",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Race the Clock — a Godot release with a built-in rival.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://usernameabad.itch.io/race-the-clock",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "901eca36-e4ba-4fa0-a057-158a362985d9",
+   "game_id": "624c8e3c-7716-427c-b87c-da51b3d3ace5",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Five minutes per sector. Ten sectors. A signal that must not be interrupted.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://seiyamob.itch.io/signal-zero",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "daa8c68a-629f-4b07-9699-bb7fb939b9be",
+   "game_id": "edaab2d1-c487-496c-a586-a1d7005f5773",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Fuzzy Grand Prix — a Godot racer with uncertain physics.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://pyuse.itch.io/fuzzy-grand-prix",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "b38cf893-ad0d-4132-b680-fed08755185a",
+   "game_id": "a184275a-8659-4266-96f4-adc0db503435",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Steal pumpkins from a monster that learns your moves — real reinforcement learning.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://spunkysarb.itch.io/trick-or-thief",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "635c38c0-e4ba-42bf-8c53-341de9e6e7f4",
+   "game_id": "13a2186e-c1f5-488b-a497-a6ef91d643c7",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Você é um analista do COAF — help arrest Flávio Bolsonaro. Brazilian political satire.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://raonifranciscosilva.itch.io/rachadinha",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "dc139c56-59af-4041-a779-6deaffb3e81f",
+   "game_id": "179bb7d5-c25e-4521-b93d-2025abc01fec",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Sartori — a Twine puzzle about letting go, one essay at a time.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://oliveroliveira.itch.io/sartori",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "fa9681bc-830d-4b86-bfa8-689c2c219354",
+   "game_id": "9f1b29bc-82ff-4108-85c0-1efdac0ab363",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "ultra game 67 — a meme-titled Spanish crime sandbox (in-game: Isla Crimen 3D).. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://ai-games67.itch.io/grand-theft-67",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "6d35bd98-ddf3-41c3-beb8-ae8a9f385b85",
+   "game_id": "3e8a63a0-1cb1-4f7b-b34b-83985c309c67",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "A five-minute mystery. One final decision.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://fiveminutemysteries.itch.io/the-last-question",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "3fcec7a5-d499-4ae4-a7e8-8c76ea299869",
+   "game_id": "cfb2e9fb-4c5b-4855-bacf-08265795e207",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Five suspects. Five sins. One murderer. Question them in your own words.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://ninjistudio.itch.io/ashgrave",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "217028b4-6c9a-4dd1-ad89-87d119b0de3d",
+   "game_id": "f4462025-e0ba-42f9-ade9-c93584d832d2",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Free 8-ball pool — play the computer or pass and play with a friend.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://pokiyeti.itch.io/corner-pocket",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "e1bdb838-5cf1-4b08-9c18-cb05b077f341",
+   "game_id": "224aa87c-8c37-461b-8050-4f4e851b7bda",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Flick your marble, knock the others into holes, grow the heaviest marble in the schoolyard.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://nac13.itch.io/mibs",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "7c16870d-8e6d-489e-874b-c03b2588a777",
+   "game_id": "bb56e1fd-91db-42e2-b00a-bbbb473ddedd",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Fast two-player arcade Pong — first to 10 points.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://warchamel-studio.itch.io/power-pong",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "9a69e3d7-17e4-408b-96bc-0b7bdd8a024e",
+   "game_id": "7f1f1745-c3ec-4ec4-9b6d-6aa9b1a471fa",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Simple yet deep puzzle game — the afterimage is the mechanic.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://recks-studio.itch.io/afterimage",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "4d371156-fbda-4731-b7ec-a968b7dfb917",
+   "game_id": "959e2143-5037-427b-a7c3-1f73a55c6959",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "A Dead-End Job Simulator — the afterlife's career services are failing.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-11T02:15:06.136742+00:00",
+   "source_url": "https://restinproduce.itch.io/afterlife",
+   "created_at": "2026-10-11T02:15:20.765778+00:00",
+   "updated_at": "2026-10-11T02:15:20.765778+00:00"
+  },
+  {
+   "id": "fdd576b5-bc0d-4baa-bfbe-8b1ac10da0c5",
+   "game_id": "e56d5ec3-6c7a-4555-b775-ebb85b4c9506",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Added to the PlayBloo catalogue with researched game details and an official itch.io play link.",
+   "published_at": "2026-10-13T17:04:47+00:00",
+   "source_url": "https://sharkwithlasers.itch.io/rotetra",
+   "created_at": "2026-10-13T17:04:29.200216+00:00",
+   "updated_at": "2026-10-13T17:04:29.200216+00:00"
+  },
+  {
+   "id": "2cddc770-f071-4f8f-af9d-e50e00e96f90",
+   "game_id": "ca6c8525-770f-489b-ac48-bb649706b930",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Added to the PlayBloo catalogue with researched game details and an official itch.io play link.",
+   "published_at": "2026-10-13T17:04:47+00:00",
+   "source_url": "https://deskgeneral.itch.io/sir-we-have-a-situation",
+   "created_at": "2026-10-13T17:04:29.200216+00:00",
+   "updated_at": "2026-10-13T17:04:29.200216+00:00"
+  },
+  {
+   "id": "4a192e0b-b82d-4ec6-822c-b909a3db69f4",
+   "game_id": "edcd671f-80af-4aa7-a1c9-2e3dc5d3c1cf",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Flip a USB to match each port before a wrong connection ends the run.",
+   "published_at": "2026-10-18T02:29:29+00:00",
+   "source_url": "https://muchamaker.itch.io/usb-plug-it-in-right",
+   "created_at": "2026-10-18T02:29:32.543439+00:00",
+   "updated_at": "2026-10-18T02:29:32.543439+00:00"
+  },
+  {
+   "id": "607ed70c-d936-4eb8-a6ba-7449ef5687e6",
+   "game_id": "3eaa2a09-fe6d-44d6-9189-fb99d4a80ba2",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Play as Kaa and meet Kara, Kat and Khana in a jungle interaction simulator.",
+   "published_at": "2026-10-19T03:33:14+00:00",
+   "source_url": "https://kaaexperienced.itch.io/hypnosnake-simulator",
+   "created_at": "2026-10-19T03:33:17.507835+00:00",
+   "updated_at": "2026-10-19T03:33:17.507835+00:00"
+  },
+  {
+   "id": "3ca3bc73-a1e7-4154-b7ff-090238452977",
+   "game_id": "5e934564-084c-43e2-a9ba-e3e0ee42522e",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Balance drink totals near zero and buy upgrades in a Japanese fox-café card game with bathroom humor.",
+   "published_at": "2026-10-19T03:33:14+00:00",
+   "source_url": "https://hatoda.itch.io/morerumoreta",
+   "created_at": "2026-10-19T03:33:17.507835+00:00",
+   "updated_at": "2026-10-19T03:33:17.507835+00:00"
+  },
+  {
+   "id": "24139ebe-7bc3-4640-816f-58499cfedb29",
+   "game_id": "431b8172-03eb-41cc-8c88-ee3d166eded2",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Rip, sort, sell, repeat — a hands-on trading card incremental where the next big pull is one rip away.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-20T07:06:15+00:00",
+   "source_url": "https://bigbonkstudio.itch.io/pack-ripper",
+   "created_at": "2026-10-20T07:06:27.323606+00:00",
+   "updated_at": "2026-10-20T07:06:27.323606+00:00"
+  },
+  {
+   "id": "980e3482-7e3c-4033-99ce-53be9cc4cdec",
+   "game_id": "e94ee64f-5ef0-4673-b5cc-0727f3526338",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Every cursor moves when you move your mouse — only one of them is you.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-20T08:28:01+00:00",
+   "source_url": "https://raxeris.itch.io/one-of-these-is-you",
+   "created_at": "2026-10-20T08:28:15.146282+00:00",
+   "updated_at": "2026-10-20T08:28:15.146282+00:00"
+  },
+  {
+   "id": "df60a390-796f-4840-8e96-6ef8fd481904",
+   "game_id": "1a6987ce-f536-4d04-b56b-67e2ca8a67f1",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "A Ludo-style race board for four colors, with crowned dice, numbered tracks, shields and swords.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-20T08:28:01+00:00",
+   "source_url": "https://fidelsoto.itch.io/spotmaster",
+   "created_at": "2026-10-20T08:28:15.146282+00:00",
+   "updated_at": "2026-10-20T08:28:15.146282+00:00"
+  },
+  {
+   "id": "1fe66796-575e-4b2f-8329-0e2250221549",
+   "game_id": "a111b601-cb9b-4c0a-810c-9a1b9e23710c",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Open booster packs full of heroes and hold back the monster hordes.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-20T17:05:37+00:00",
+   "source_url": "https://funday-games.itch.io/booster-pack-heroes",
+   "created_at": "2026-10-20T17:05:51.31243+00:00",
+   "updated_at": "2026-10-20T17:05:51.31243+00:00"
+  },
+  {
+   "id": "da6968cf-75ad-4cee-818b-1d2ef5211b70",
+   "game_id": "3b3988a9-0c44-4a61-aff5-6211cb63d3ff",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "An experimental rhythm game where you spin a circle on a circle and tap the circles.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-21T17:46:04+00:00",
+   "source_url": "https://starpelly.itch.io/hyperspin",
+   "created_at": "2026-10-21T17:46:11.234014+00:00",
+   "updated_at": "2026-10-21T17:46:11.234014+00:00"
+  },
+  {
+   "id": "08290b3e-c191-402a-b047-a17e8db5a257",
+   "game_id": "68629b9e-bf6d-403b-8474-f01ed599e0e8",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Punch out your moves and shots one row at a time, hit RUN, and blast your way to the Fat Cat.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-21T17:46:04+00:00",
+   "source_url": "https://cosmicadventuresquad.itch.io/project-hail-meowy",
+   "created_at": "2026-10-21T17:46:11.234014+00:00",
+   "updated_at": "2026-10-21T17:46:11.234014+00:00"
+  },
+  {
+   "id": "96b4df14-5f7d-45d0-a037-47a220946567",
+   "game_id": "b73e0d42-092f-49e8-a720-85357670eb07",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Upgrade a fairground duck shoot from slingshot and black-and-white TV to railgun and 8K.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-23T11:28:53+00:00",
+   "source_url": "https://rontyn.itch.io/duck-hunt-incremental",
+   "created_at": "2026-10-23T11:29:04.551365+00:00",
+   "updated_at": "2026-10-23T11:29:04.551365+00:00"
+  },
+  {
+   "id": "2f41377d-7029-4db9-af67-addd2ad6bb4a",
+   "game_id": "9d39b10b-5aad-4653-9ec9-5a25af8a3dcb",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Paint light into an endless dark and grow a swarm to reawaken a forgotten world.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-23T11:28:53+00:00",
+   "source_url": "https://thinking-cat-games.itch.io/increlight",
+   "created_at": "2026-10-23T11:29:04.551365+00:00",
+   "updated_at": "2026-10-23T11:29:04.551365+00:00"
+  },
+  {
+   "id": "77034d7d-8ce2-4657-9dee-debf8a55c4e4",
+   "game_id": "756340c0-5a4d-493c-916b-8e7cf4476987",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "A retro top-down racer in the eight-bit tradition: five laps, a running clock and no frills.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-24T03:59:43+00:00",
+   "source_url": "https://nao-u838861.itch.io/mmc5racing",
+   "created_at": "2026-10-24T03:59:45.749382+00:00",
+   "updated_at": "2026-10-24T03:59:45.749382+00:00"
+  },
+  {
+   "id": "baf6a971-71f4-42f9-8ee3-e58190208d31",
+   "game_id": "55ee8d2e-9847-4139-bf04-30653280a186",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Flip a pancake as many times as you can in 60 seconds — swipe up, spin it high and catch it on the called side.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-25T16:35:59+00:00",
+   "source_url": "https://muchamaker.itch.io/super-pancake-flip",
+   "created_at": "2026-10-25T16:36:14.553084+00:00",
+   "updated_at": "2026-10-25T16:36:14.553084+00:00"
+  },
+  {
+   "id": "c9550a92-c3c7-4df4-9b19-932111f7f4df",
+   "game_id": "c963f174-0991-4514-b8e5-356e018629c7",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "A cozy pixel-art tower defence incremental — your castle fires on its own while you spend the gold and grow between waves.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-25T16:35:59+00:00",
+   "source_url": "https://thornido.itch.io/tiny-bastion",
+   "created_at": "2026-10-25T16:36:14.553084+00:00",
+   "updated_at": "2026-10-25T16:36:14.553084+00:00"
+  },
+  {
+   "id": "a9a2d1a9-bad0-4c4c-a0af-679cddfba2be",
+   "game_id": "cb06d88d-3f4b-4e50-9770-398951bc36b1",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Hold the hoard: breathe fire on kingdom raids and grow stronger with every heir.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-26T16:48:35+00:00",
+   "source_url": "https://emberhoard.itch.io/dragon-dynasty",
+   "created_at": "2026-10-26T16:48:45.870331+00:00",
+   "updated_at": "2026-10-26T16:48:45.870331+00:00"
+  },
+  {
+   "id": "aa491cee-a35e-47c3-b35f-3144e6586c43",
+   "game_id": "f2d42dba-8dac-47cf-9f4c-24909bdf74f2",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Grow a glowing brain from one neuron to a cosmic mind, then upload it into the stars.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-29T16:33:05+00:00",
+   "source_url": "https://arelvox.itch.io/sparkmind",
+   "created_at": "2026-10-29T16:33:10.665335+00:00",
+   "updated_at": "2026-10-29T16:33:10.665335+00:00"
+  },
+  {
+   "id": "1a7e3784-5901-4ae7-b828-77d99209c436",
+   "game_id": "045fddf7-598d-4534-ac65-881050f3007a",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Drill ever deeper, automate the dig, and mind what's waiting below.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-10-30T17:43:38+00:00",
+   "source_url": "https://thinking-cat-games.itch.io/incredig",
+   "created_at": "2026-10-30T17:43:49.113207+00:00",
+   "updated_at": "2026-10-30T17:43:49.113207+00:00"
+  },
+  {
+   "id": "a6582ff5-ca14-45f5-b6b6-690e65508de7",
+   "game_id": "5179a913-e4f3-40ae-b5a4-32afdcd19d48",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Hire bouncing allies that smash a dungeon to pieces, chair by chair and door by door.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-11-03T15:51:11+00:00",
+   "source_url": "https://amotohajime.itch.io/dungeon-smash-clicker",
+   "created_at": "2026-11-03T15:51:25.80237+00:00",
+   "updated_at": "2026-11-03T15:51:25.80237+00:00"
+  },
+  {
+   "id": "8022b57f-ae0d-4f91-91e7-bd0d9713cdfb",
+   "game_id": "c273cda1-f14f-4e60-b1a8-7420cd257f02",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Santa's gone rogue — Mrs. Claus climbs a gift-fueled spire to drag him home.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-11-03T15:51:11+00:00",
+   "source_url": "https://featurekreep.itch.io/sleigh-the-spire",
+   "created_at": "2026-11-03T15:51:25.80237+00:00",
+   "updated_at": "2026-11-03T15:51:25.80237+00:00"
+  },
+  {
+   "id": "503f87c2-699d-4f97-aac2-728d37ec11fe",
+   "game_id": "d517b0bb-b520-41d9-9bf9-7c1ef8d52ed7",
+   "version": null,
+   "title": "Added to PlayBloo",
+   "summary": "Start with a hand crank, unlock five more rotating modules, and balance five currencies across 65 upgrades.. Discovered on itch.io's new releases feed and added to the PlayBloo catalogue with verified source details.",
+   "published_at": "2026-11-05T16:31:24+00:00",
+   "source_url": "https://tarpingames.itch.io/multi-purpose-wheel-incremental",
+   "created_at": "2026-11-05T16:31:42.810562+00:00",
+   "updated_at": "2026-11-05T16:31:42.810562+00:00"
+  }
+ ],
+ "game_aliases": [
+  {
+   "id": "69cb25ce-8a6f-4964-9f93-21103fc0518e",
+   "game_id": "3eaa2a09-fe6d-44d6-9189-fb99d4a80ba2",
+   "alias": "Hypnosnake Simulator",
+   "created_at": "2026-11-29T10:33:34.034828+00:00"
+  },
+  {
+   "id": "0e157396-5e7f-4b71-b225-d74f06271d16",
+   "game_id": "9b0dc9d3-09ef-46d8-ba0b-21bd35a72b3e",
+   "alias": "doorward",
+   "created_at": "2026-11-29T10:33:34.034828+00:00"
+  },
+  {
+   "id": "35e5de43-9705-49cb-aee5-5c884b24270e",
+   "game_id": "f722fe53-53bf-452d-9c4c-4980e8643bd8",
+   "alias": "Word Search Incremental Co.",
+   "created_at": "2026-11-29T10:33:34.034828+00:00"
+  },
+  {
+   "id": "6f90cfb6-1b30-4db8-8d66-b0cdbf24e6ef",
+   "game_id": "13a6395c-e241-4ab9-a33a-a9c7575fd2dc",
+   "alias": "Box Bunny",
+   "created_at": "2026-11-29T10:33:34.034828+00:00"
+  },
+  {
+   "id": "2b216ece-bac1-4d23-8cdf-6c87210518cb",
+   "game_id": "8b4a9b30-f68b-4eef-8cdf-8a3482bdd29c",
+   "alias": "Fantasy Card Masters",
+   "created_at": "2026-11-29T10:33:34.034828+00:00"
+  },
+  {
+   "id": "2900284e-10e6-4b40-9098-b96466b4e0dc",
+   "game_id": "f1922ba3-8bf2-440e-bb03-0e890ee591ab",
+   "alias": "RISM RONIN",
+   "created_at": "2026-11-29T10:33:34.034828+00:00"
+  },
+  {
+   "id": "bea56904-fbf2-4eb0-9b11-5ceabe55360a",
+   "game_id": "57710ad3-a216-49a1-91c8-58ab662780e8",
+   "alias": "Last Lift",
+   "created_at": "2026-11-29T10:33:34.034828+00:00"
+  },
+  {
+   "id": "105eaec8-f8fb-4748-a287-906a55944286",
+   "game_id": "09815c49-b1c7-44f6-8453-0a712812ba4b",
+   "alias": "PUPUTAN MARGARANA",
+   "created_at": "2026-11-29T10:33:34.034828+00:00"
+  },
+  {
+   "id": "3cb430a3-23cb-48c1-bc6b-876e81457f99",
+   "game_id": "a623da09-4bc8-4431-a984-51264ff3ca5c",
+   "alias": "Animal Soda Shop",
+   "created_at": "2026-11-29T10:33:34.034828+00:00"
+  },
+  {
+   "id": "372cdc32-4257-4bb3-85cf-290ffb11cf2d",
+   "game_id": "6c82abc0-ce81-4071-bad8-193da8768560",
+   "alias": "Stare",
+   "created_at": "2026-11-29T10:33:34.034828+00:00"
+  },
+  {
+   "id": "c76c0256-c1f6-42b5-9c7a-c4f1ab570059",
+   "game_id": "0ce14be0-8581-492e-8a26-bfe4ab393f41",
+   "alias": "Stock to Dock",
+   "created_at": "2026-11-29T10:33:34.034828+00:00"
+  },
+  {
+   "id": "caab0efd-7504-45ef-94cf-c24709457bc1",
+   "game_id": "0b4eb4a1-ab82-4109-b373-e1b59a97d373",
+   "alias": "Bombitas",
+   "created_at": "2026-11-29T10:33:34.034828+00:00"
+  },
+  {
+   "id": "dadad8a9-4360-402f-b2b8-52dc9cafbfbf",
+   "game_id": "7b617b2a-2fec-4ede-b8d5-13b014e65356",
+   "alias": "SPACEBLOB Prod121-Group 2c",
+   "created_at": "2026-11-29T10:33:34.034828+00:00"
+  },
+  {
+   "id": "0314d683-9daf-4042-b063-12b9cf6afbf7",
+   "game_id": "2f767248-18c4-4730-99ea-d4b868602741",
+   "alias": "how to care for a rejected lamb",
+   "created_at": "2026-11-29T10:33:34.034828+00:00"
+  },
+  {
+   "id": "c3964537-a915-4c53-9083-7b8c9433592e",
+   "game_id": "c9596a82-2d1c-4ae5-9e7b-bb9b523b9bb0",
+   "alias": "Silk Road",
+   "created_at": "2026-11-29T10:33:34.034828+00:00"
+  },
+  {
+   "id": "c701fce7-cc3d-4856-b613-e6ab8c76d7b6",
+   "game_id": "959e2143-5037-427b-a7c3-1f73a55c6959",
+   "alias": "Rest in Produce",
+   "created_at": "2026-11-29T10:33:34.034828+00:00"
+  },
+  {
+   "id": "bd46d5c7-5e10-4ab2-8c4c-d293190ea185",
+   "game_id": "f9e5864f-db39-4cdc-acad-efbe58d4031e",
+   "alias": "Race the Clock",
+   "created_at": "2026-11-29T10:33:34.034828+00:00"
+  },
+  {
+   "id": "6be34316-3c93-4c82-a4ef-acfd58f92678",
+   "game_id": "2b05ae54-7015-469f-b0be-cf20610cf636",
+   "alias": "ECOS Réplica",
+   "created_at": "2026-11-29T10:33:34.034828+00:00"
+  },
+  {
+   "id": "61317834-1f4b-48d1-9b37-a6f2bf155973",
+   "game_id": "db06de3f-5f1a-45c0-a8c0-e52884c41d5d",
+   "alias": "Emoji Groups",
+   "created_at": "2026-11-29T10:33:34.034828+00:00"
+  },
+  {
+   "id": "30fb83e2-d10f-425d-919a-9b277d4a853a",
+   "game_id": "876f0ce9-9a4d-4c97-865d-81931f4f1cae",
+   "alias": "CozyTidePool",
+   "created_at": "2026-11-29T10:33:34.034828+00:00"
+  },
+  {
+   "id": "44c17ac5-25f3-4172-bea3-4b747a0ae203",
+   "game_id": "bf4e4ee9-c003-4e28-bbd9-a187082a2df5",
+   "alias": "Asteroids",
+   "created_at": "2026-11-29T10:33:34.034828+00:00"
+  },
+  {
+   "id": "23a2e54f-f05c-4b8b-bbd4-066b85357cdb",
+   "game_id": "4964799c-01a9-47ed-b81e-b5427336c59c",
+   "alias": "Cachyphus",
+   "created_at": "2026-11-29T10:33:34.034828+00:00"
+  },
+  {
+   "id": "b3ed1c5c-729d-4f5f-a919-234444ff5567",
+   "game_id": "d28d111d-215b-4590-afaf-446b388bfb94",
+   "alias": "Necromancer: Raise The Horde",
+   "created_at": "2026-11-29T10:33:34.034828+00:00"
+  },
+  {
+   "id": "614eacd2-dfc6-40a9-86cc-a1e35de5ca50",
+   "game_id": "ac5b8fe4-b414-422b-a489-e0715a3668bc",
+   "alias": "Cubewords",
+   "created_at": "2026-11-29T10:33:34.034828+00:00"
+  },
+  {
+   "id": "268015ab-9bff-43bb-82ca-1c71af849d4c",
+   "game_id": "e10619b6-95d6-4a99-b55c-1313a6e94f39",
+   "alias": "RetrOS",
+   "created_at": "2026-11-29T10:33:34.034828+00:00"
+  },
+  {
+   "id": "a9d8dafe-dad7-438e-8c34-0b46ce745cc4",
+   "game_id": "44bf0d62-a6dc-42d2-a333-da37dcaf71a0",
+   "alias": "Incremental garden",
+   "created_at": "2026-11-29T10:33:34.034828+00:00"
+  },
+  {
+   "id": "95f63ad7-6eed-4cab-8c83-c54fb5e1ceb4",
+   "game_id": "9f0b4fe7-004b-4291-a4a1-e37862e0914d",
+   "alias": "WAKA-MAN",
+   "created_at": "2026-11-29T10:33:34.034828+00:00"
+  },
+  {
+   "id": "b6c87c14-ed17-497c-913b-6c6b978bf8da",
+   "game_id": "45aa1496-deb6-4ac3-bba2-9bc3dcd41cb8",
+   "alias": "Ricochet Wizard",
+   "created_at": "2026-11-29T10:33:37.849663+00:00"
+  },
+  {
+   "id": "b749b9be-5943-47ba-a974-90884a253874",
+   "game_id": "33043635-b03e-4b1e-b739-7040b1b7ca6e",
+   "alias": "Driftdrop",
+   "created_at": "2026-11-29T10:33:37.849663+00:00"
+  },
+  {
+   "id": "e1cffb77-3b83-44b6-a5bf-55aa6be27b94",
+   "game_id": "84dee1e1-cd11-4ec8-98d5-f90c3eb64290",
+   "alias": "UnStranded",
+   "created_at": "2026-11-29T10:33:37.849663+00:00"
+  },
+  {
+   "id": "3d075ff4-dfc8-4b6a-8f86-fa51fc2101cb",
+   "game_id": "91d38a79-32d1-42b4-a497-b280e3e3167d",
+   "alias": "MoonBaseClicker by FoolFish",
+   "created_at": "2026-11-29T10:33:37.849663+00:00"
+  },
+  {
+   "id": "caa016b4-fd0b-40f5-8f6e-64a82143cb70",
+   "game_id": "82b09ad8-0692-44d5-a1d0-682a563c5eff",
+   "alias": "Hollow Hours",
+   "created_at": "2026-11-29T10:33:37.849663+00:00"
+  },
+  {
+   "id": "3cc2d3ed-fed7-4e7d-a7d3-671e0bacfebc",
+   "game_id": "5c08e4af-689c-4b4b-b960-1fa8c8d3b65e",
+   "alias": "QQQ Kingdoms",
+   "created_at": "2026-11-29T10:33:37.849663+00:00"
+  },
+  {
+   "id": "0c1528a3-6cb4-40ac-b2fb-22307e558946",
+   "game_id": "767228e3-d69a-4408-9b99-5a7eebded98c",
+   "alias": "The Last Light",
+   "created_at": "2026-11-29T10:33:37.849663+00:00"
+  },
+  {
+   "id": "b4e43263-782b-4f09-85f2-1ea2e432f032",
+   "game_id": "5d64d842-986d-4cde-b3ff-2ee28bdf0751",
+   "alias": "Appendages Akimbo",
+   "created_at": "2026-11-29T10:33:37.849663+00:00"
+  },
+  {
+   "id": "14418ee2-e87b-4a42-9168-5549d7a722db",
+   "game_id": "cf1c6e36-9c14-47ca-93a1-f319d10d7877",
+   "alias": "VANISH",
+   "created_at": "2026-11-29T10:33:37.849663+00:00"
+  },
+  {
+   "id": "6d2467cc-38e5-473b-9951-9935def58ed0",
+   "game_id": "9b7affa6-62bd-43a3-9574-9c06f02807c2",
+   "alias": "Snake Out of Bounds",
+   "created_at": "2026-11-29T10:33:37.849663+00:00"
+  },
+  {
+   "id": "7eb6842c-5851-4ecf-b071-bfd0755d0706",
+   "game_id": "27626f38-9997-4fad-8612-1e4ad745ec8f",
+   "alias": "Pixel Octopus HD – Usage limit reached",
+   "created_at": "2026-11-29T10:33:37.849663+00:00"
+  },
+  {
+   "id": "36278e91-1510-4524-a1d7-3018be1f1577",
+   "game_id": "224aa87c-8c37-461b-8050-4f4e851b7bda",
+   "alias": "MIBS",
+   "created_at": "2026-11-29T10:33:37.849663+00:00"
+  },
+  {
+   "id": "9ba09b16-b01f-4df9-af77-27f10ce43dfc",
+   "game_id": "60e7c602-e5ab-4f36-aca2-5a95f8aff4de",
+   "alias": "Occultics | Weridcore speed date",
+   "created_at": "2026-11-29T10:33:37.849663+00:00"
+  },
+  {
+   "id": "ee3be33f-d38e-485b-b910-98adbad35dc0",
+   "game_id": "1c261ec6-5dde-4acc-b473-a31eaf074bab",
+   "alias": "泥臭きモノノフどもよ",
+   "created_at": "2026-11-29T10:33:37.849663+00:00"
+  },
+  {
+   "id": "fb5f9e28-9f19-4a73-8968-534afdd8ea6c",
+   "game_id": "7717c3a4-2cde-4125-8bb6-b9674292edbf",
+   "alias": "Super Mario Bros. Simulator / 슈퍼 마리오 브라더스 시뮬레이터",
+   "created_at": "2026-11-29T10:33:37.849663+00:00"
+  },
+  {
+   "id": "24548279-bef8-4dfb-ba66-f3abd9ba0ea5",
+   "game_id": "e2773cfc-cf0b-427b-90d8-304029ff2407",
+   "alias": "Doki Doki 3D FPS OnLine!",
+   "created_at": "2026-11-29T10:33:37.849663+00:00"
+  },
+  {
+   "id": "d6381be7-29ce-403d-9381-2c1229a04979",
+   "game_id": "fa365432-d142-47b9-ad52-aeb460298da6",
+   "alias": "PROTECT MIEKO",
+   "created_at": "2026-11-29T10:33:37.849663+00:00"
+  },
+  {
+   "id": "88ab215c-dc3c-4648-863a-d3d15e283233",
+   "game_id": "8468b551-8b62-4c40-8406-dfea2a6cab88",
+   "alias": "Wave Shooter",
+   "created_at": "2026-11-29T10:33:37.849663+00:00"
+  },
+  {
+   "id": "79a782bd-3439-48ff-8eb8-eb8989986ad3",
+   "game_id": "bb56e1fd-91db-42e2-b00a-bbbb473ddedd",
+   "alias": "Power Pong",
+   "created_at": "2026-11-29T10:33:37.849663+00:00"
+  },
+  {
+   "id": "43c385a9-96d3-4f70-a99b-2e734ac4c39d",
+   "game_id": "94f05b14-5f1a-4f52-b9c3-8a79b1ba3c83",
+   "alias": "Cookie Needs To Sleep",
+   "created_at": "2026-11-29T10:33:37.849663+00:00"
+  },
+  {
+   "id": "0c50251e-6146-44ef-9708-c8d767e56e1c",
+   "game_id": "3d6b788a-7796-4135-ac69-285fa23f49e8",
+   "alias": "Pong Simulator / 퐁 시뮬레이터",
+   "created_at": "2026-11-29T10:33:37.849663+00:00"
+  },
+  {
+   "id": "1da8d47c-5f94-4d0f-904f-cbb64db66d1d",
+   "game_id": "9974dec9-a9b5-47a1-b12c-2dd4dfb75b8b",
+   "alias": "Yes Master!",
+   "created_at": "2026-11-29T10:33:37.849663+00:00"
+  },
+  {
+   "id": "c0912e24-3c04-4ffe-ab60-3b993dab5d61",
+   "game_id": "f4462025-e0ba-42f9-ade9-c93584d832d2",
+   "alias": "Corner Pocket",
+   "created_at": "2026-11-29T10:33:37.849663+00:00"
+  },
+  {
+   "id": "9299328a-fa01-4897-8640-3927e497e382",
+   "game_id": "6faa0633-5f39-4935-bf4d-6df97b45bebc",
+   "alias": "Chess Mentor",
+   "created_at": "2026-11-29T10:33:38.473061+00:00"
+  },
+  {
+   "id": "c68773bb-937e-40a2-923f-8cf5b4bb7333",
+   "game_id": "1faef4c5-e689-49a3-9783-13bb7dc8cef4",
+   "alias": "Venganza de Noviembre",
+   "created_at": "2026-11-29T10:33:38.473061+00:00"
+  },
+  {
+   "id": "715462e6-c8cc-405b-b0b0-5e6a7e9b694a",
+   "game_id": "c51e0b3f-4960-4ffd-9e14-a5348e3b7dfa",
+   "alias": "Hard mode last breath sans",
+   "created_at": "2026-11-29T10:33:38.473061+00:00"
+  },
+  {
+   "id": "abc4a577-8e97-4878-af34-e7421bda0975",
+   "game_id": "8722a4ff-bd2c-4c79-baf6-7b134f830ed7",
+   "alias": "NEONBOUNCE",
+   "created_at": "2026-11-29T10:33:38.473061+00:00"
+  },
+  {
+   "id": "5abf603b-5d23-422a-8916-12b31a690448",
+   "game_id": "f2d42dba-8dac-47cf-9f4c-24909bdf74f2",
+   "alias": "SPARKMIND",
+   "created_at": "2026-11-29T10:33:38.473061+00:00"
+  },
+  {
+   "id": "9a9f567d-da24-49ec-b2d8-34eb667deb1c",
+   "game_id": "bfcce9d6-57e1-4134-9f0c-88ceeddba046",
+   "alias": "One Way Down",
+   "created_at": "2026-11-29T10:33:38.473061+00:00"
+  },
+  {
+   "id": "4058eeb8-d140-4fd6-a76c-753d966270c8",
+   "game_id": "e89fd289-9561-42ae-95a2-ff4a8cfa12f7",
+   "alias": "drop by drop",
+   "created_at": "2026-11-29T10:33:38.473061+00:00"
+  },
+  {
+   "id": "680caa35-cd06-4d2c-9b76-caa26a1bd3ef",
+   "game_id": "fb9a2051-1d24-41ea-85d0-3169e0edecd2",
+   "alias": "An Evening At Leon's",
+   "created_at": "2026-11-29T10:33:38.473061+00:00"
+  },
+  {
+   "id": "b6793f3e-2771-4d65-9be6-ca19004b5b04",
+   "game_id": "624c8e3c-7716-427c-b87c-da51b3d3ace5",
+   "alias": "SIGNAL ZERO",
+   "created_at": "2026-11-29T10:33:38.473061+00:00"
+  },
+  {
+   "id": "ea431458-c919-4978-9a55-3fde737a3688",
+   "game_id": "8a563aff-d7de-49a6-a1a7-fc4ae8f1661a",
+   "alias": "MechWar",
+   "created_at": "2026-11-29T10:33:38.473061+00:00"
+  },
+  {
+   "id": "642da237-742f-407c-a2aa-221efb936286",
+   "game_id": "907f235b-7fef-40b5-975e-5befaa0d0f96",
+   "alias": "Polvo & Deudas",
+   "created_at": "2026-11-29T10:33:38.473061+00:00"
+  },
+  {
+   "id": "9468b7c8-f8b8-4c97-a0c5-a039bfeb04e1",
+   "game_id": "0842155b-f558-4f78-a672-26cdf9b2ae43",
+   "alias": "KA.IJU",
+   "created_at": "2026-11-29T10:33:38.473061+00:00"
+  },
+  {
+   "id": "bdba21db-eb42-417c-8387-2dd4199a73e3",
+   "game_id": "4f6e83c7-f4a1-4d76-aef6-58fd3393cd5a",
+   "alias": "Lanterns of Aldermere",
+   "created_at": "2026-11-29T10:33:38.473061+00:00"
+  },
+  {
+   "id": "f1bd6ac2-6909-45ac-9374-b79e7478f1b4",
+   "game_id": "aee9ab1d-c131-450b-a4dd-2aadf50d1a40",
+   "alias": "Sodium Drift",
+   "created_at": "2026-11-29T10:33:38.473061+00:00"
+  },
+  {
+   "id": "7ea66bb1-64fb-4604-b0de-f9048101cfc6",
+   "game_id": "c13ff57c-8e76-45f4-830d-40ba6f4ec4aa",
+   "alias": "Stuck in Space",
+   "created_at": "2026-11-29T10:33:38.473061+00:00"
+  },
+  {
+   "id": "c49d2e1a-b318-4096-9e15-93bc49b40ff9",
+   "game_id": "756340c0-5a4d-493c-916b-8e7cf4476987",
+   "alias": "MMC5Racing",
+   "created_at": "2026-11-29T10:33:38.473061+00:00"
+  },
+  {
+   "id": "6f202b30-3c03-4d66-99e3-fdc25b762180",
+   "game_id": "c8112234-4460-4f65-be2e-e0f85b28d91e",
+   "alias": "Galaxy Miner Space Clicker",
+   "created_at": "2026-11-29T10:33:38.473061+00:00"
+  },
+  {
+   "id": "77adc8ad-fff7-40a5-8b32-739cfd99cf06",
+   "game_id": "bfb32711-e90c-43aa-96a1-8a794c405d1e",
+   "alias": "Madcap Monarchs",
+   "created_at": "2026-11-29T10:33:38.473061+00:00"
+  },
+  {
+   "id": "d8880d7d-29d7-4bc4-a18b-6d51487ca3cf",
+   "game_id": "519599c2-217d-4a5e-a849-3509d28a05bc",
+   "alias": "Tideblade",
+   "created_at": "2026-11-29T10:33:38.473061+00:00"
+  },
+  {
+   "id": "a9ade26c-d753-4fae-bf3f-089c96f94c0e",
+   "game_id": "5b7868dd-da17-4be4-9d41-e6f6657ac604",
+   "alias": "RPG Tático",
+   "created_at": "2026-11-29T10:33:38.473061+00:00"
+  },
+  {
+   "id": "c76e4902-cf7f-418a-aedd-8fdb0ded3795",
+   "game_id": "a184275a-8659-4266-96f4-adc0db503435",
+   "alias": "Trick or Thief",
+   "created_at": "2026-11-29T10:33:38.473061+00:00"
+  },
+  {
+   "id": "78ca4c06-cba9-4161-b751-61fda83eb0ee",
+   "game_id": "7eeb440b-d40d-4ebe-9987-b5a2fa7e0aa1",
+   "alias": "IRONROAD",
+   "created_at": "2026-11-29T10:33:38.473061+00:00"
+  },
+  {
+   "id": "add3995f-6527-4d08-91af-ab37f4c57431",
+   "game_id": "e94ee64f-5ef0-4673-b5cc-0727f3526338",
+   "alias": "ONE OF THESE IS YOU",
+   "created_at": "2026-11-29T10:33:38.473061+00:00"
+  },
+  {
+   "id": "e5dfaac5-be59-4409-a96b-3e1575a806d6",
+   "game_id": "f958121f-460a-4412-9fde-af86ed5aa7c8",
+   "alias": "Flappy Universe",
+   "created_at": "2026-11-29T10:33:38.473061+00:00"
+  },
+  {
+   "id": "c25854be-5f28-4ad2-904c-cbf8a02a2368",
+   "game_id": "d9283a38-6424-44cc-8bb8-9211b019bed0",
+   "alias": "Dice Charm",
+   "created_at": "2026-11-29T10:33:38.473061+00:00"
+  },
+  {
+   "id": "603cdbb6-0e70-4689-b0b7-e1be04cb5467",
+   "game_id": "55ee8d2e-9847-4139-bf04-30653280a186",
+   "alias": "超パンケーキ返し",
+   "created_at": "2026-11-29T10:33:38.473061+00:00"
+  },
+  {
+   "id": "9b107112-4b19-467a-8199-2a7f5349cdf9",
+   "game_id": "0510c520-c635-4c44-8d89-ea17d357afda",
+   "alias": "Underbloom",
+   "created_at": "2026-11-29T10:33:38.473061+00:00"
+  },
+  {
+   "id": "3639aeef-dff6-4cd1-9496-38bb11fd634d",
+   "game_id": "945fb6ba-db65-47a7-af83-1ae2e0deff74",
+   "alias": "Vilminauha muistipeli",
+   "created_at": "2026-11-29T10:33:38.473061+00:00"
+  },
+  {
+   "id": "8ab20ce9-4eb0-4254-8a88-8aeb522308e8",
+   "game_id": "7f1f1745-c3ec-4ec4-9b6d-6aa9b1a471fa",
+   "alias": "AfterImage",
+   "created_at": "2026-11-29T10:33:40.199702+00:00"
+  },
+  {
+   "id": "bb143cfa-9239-46d4-aae4-489ef46b06f3",
+   "game_id": "4b676023-f0b5-442b-92f0-42e794c0c873",
+   "alias": "夜市串燒戰鬥陀螺",
+   "created_at": "2026-11-29T10:33:40.199702+00:00"
+  },
+  {
+   "id": "4fe283d4-0b0b-49de-8f1b-18ee33a9947b",
+   "game_id": "cdca5561-15a6-4979-8804-69878d6c9196",
+   "alias": "Compass: Vagabond",
+   "created_at": "2026-11-29T10:33:40.199702+00:00"
+  },
+  {
+   "id": "ae817471-09b7-449c-a1f0-1753739ac38b",
+   "game_id": "88ae2173-3518-4832-93f0-0b29845968dd",
+   "alias": "The Last Stop",
+   "created_at": "2026-11-29T10:33:40.199702+00:00"
+  },
+  {
+   "id": "73d80f1b-a7e1-48c4-94ef-15ff7a9797b6",
+   "game_id": "4b4c518c-21c8-4b78-8c0f-874f3bf2c754",
+   "alias": "Project VORTEX CHRONOS",
+   "created_at": "2026-11-29T10:33:39.124845+00:00"
+  },
+  {
+   "id": "e8305de4-6454-4b39-96f9-112b868e48b9",
+   "game_id": "457882a7-0ce0-4b47-aaa8-52a548fd9a9c",
+   "alias": "Infinite Minesweeper",
+   "created_at": "2026-11-29T10:33:39.124845+00:00"
+  },
+  {
+   "id": "e034eeee-d1f6-4d56-b6b9-5a31ac441b14",
+   "game_id": "4972289c-5337-4ab5-af18-c485cf662947",
+   "alias": "Desktop Clicker",
+   "created_at": "2026-11-29T10:33:39.124845+00:00"
+  },
+  {
+   "id": "b1cfbb21-8bc6-4bf5-b4e7-73e787104859",
+   "game_id": "022b2a22-8088-48b5-a772-8300414b7ed6",
+   "alias": "ポッチと灯火の回廊",
+   "created_at": "2026-11-29T10:33:39.124845+00:00"
+  },
+  {
+   "id": "3ede1b99-49f2-4ee2-88f1-0ec76aebf74d",
+   "game_id": "ad41a2b1-94e1-4176-8c40-3d0579f279d6",
+   "alias": "Blade of the Ronin",
+   "created_at": "2026-11-29T10:33:39.124845+00:00"
+  },
+  {
+   "id": "c5902a0d-9e30-454c-8393-2ae7aeaa351a",
+   "game_id": "3fffae88-bc66-4b1d-93a6-ea02bc91049d",
+   "alias": "Jonas ! Va à Ninive !",
+   "created_at": "2026-11-29T10:33:39.124845+00:00"
+  },
+  {
+   "id": "d99b2e9e-41e4-406a-bef8-e0ac0269a1b1",
+   "game_id": "3a8042f5-c8c5-4485-a12c-8f38725a1854",
+   "alias": "POOP LAUNCHER",
+   "created_at": "2026-11-29T10:33:39.124845+00:00"
+  },
+  {
+   "id": "4dad2ecd-8965-4bb3-af78-f39ae12b1960",
+   "game_id": "5db1d344-e96e-478e-8e9e-55913b77df55",
+   "alias": "Cookie Eater",
+   "created_at": "2026-11-29T10:33:39.124845+00:00"
+  },
+  {
+   "id": "5b9c6cca-78e4-442b-a543-0f35617ca790",
+   "game_id": "1418558a-b98f-4c9a-ba6a-a28fa4527f36",
+   "alias": "Duck Frenzy",
+   "created_at": "2026-11-29T10:33:39.124845+00:00"
+  },
+  {
+   "id": "388a9b8b-169a-471e-b16c-acb16aab7835",
+   "game_id": "685f8457-c7cf-425e-9daf-643b2246f1c9",
+   "alias": "HELL x SPIN: Cards Mode",
+   "created_at": "2026-11-29T10:33:39.124845+00:00"
+  },
+  {
+   "id": "d010f250-1ae9-415d-a0cc-7caf7804e746",
+   "game_id": "a305aa0e-1068-452d-9b40-8c5e5f45bb7d",
+   "alias": "A Picnic For Two",
+   "created_at": "2026-11-29T10:33:39.124845+00:00"
+  },
+  {
+   "id": "4c2550a9-96ee-4ed1-9c1b-69ef16167707",
+   "game_id": "fc06409f-e4a3-4c97-8b9a-5e413fe59145",
+   "alias": "Elves VS Goblins",
+   "created_at": "2026-11-29T10:33:39.124845+00:00"
+  },
+  {
+   "id": "831a0d64-dec2-4778-95c6-85ad7ab61436",
+   "game_id": "c273cda1-f14f-4e60-b1a8-7420cd257f02",
+   "alias": "Sleigh the Spire 🎄🎁",
+   "created_at": "2026-11-29T10:33:39.124845+00:00"
+  },
+  {
+   "id": "06973060-8a88-489e-ba9d-ecd0d4ffe9c2",
+   "game_id": "732b20ac-48ee-46ec-881d-fd576a33915f",
+   "alias": "Mini Jam 221",
+   "created_at": "2026-11-29T10:33:39.124845+00:00"
+  },
+  {
+   "id": "a028cfdf-85f2-4c4b-b30f-71c51f23b57b",
+   "game_id": "f9a9d867-2946-4a46-82d6-d6daa59b9b8a",
+   "alias": "Hamster Launch",
+   "created_at": "2026-11-29T10:33:39.124845+00:00"
+  },
+  {
+   "id": "70784706-6154-4bcc-b92b-72b61c8749ba",
+   "game_id": "a3f761f6-3a91-4267-8936-8af86591b221",
+   "alias": "Pixel Hold'em",
+   "created_at": "2026-11-29T10:33:39.124845+00:00"
+  },
+  {
+   "id": "3d5471bf-3170-4fcf-8e5e-893709451464",
+   "game_id": "60e485a3-5818-4515-9bbc-c2dc31ffcfc4",
+   "alias": "El SOL SE MUERE",
+   "created_at": "2026-11-29T10:33:39.124845+00:00"
+  },
+  {
+   "id": "2479afb5-f118-41f1-b8a2-2cb8db514764",
+   "game_id": "045fddf7-598d-4534-ac65-881050f3007a",
+   "alias": "Incredig",
+   "created_at": "2026-11-29T10:33:39.124845+00:00"
+  },
+  {
+   "id": "9e2505a0-cc80-4a50-8491-e3891dd2ad72",
+   "game_id": "edcd671f-80af-4aa7-a1c9-2e3dc5d3c1cf",
+   "alias": "USB: Plug It In Right",
+   "created_at": "2026-11-29T10:33:39.124845+00:00"
+  },
+  {
+   "id": "19b55f9a-c474-4823-bbcb-16337853b09b",
+   "game_id": "9f1b29bc-82ff-4108-85c0-1efdac0ab363",
+   "alias": "grand theft 67",
+   "created_at": "2026-11-29T10:33:39.124845+00:00"
+  },
+  {
+   "id": "b3726c2b-731b-4b75-a5dc-04fd87a003ec",
+   "game_id": "3e8a63a0-1cb1-4f7b-b34b-83985c309c67",
+   "alias": "THE LAST QUESTION",
+   "created_at": "2026-11-29T10:33:39.124845+00:00"
+  },
+  {
+   "id": "fd2d0cf8-8159-4a63-ad01-002b915042f5",
+   "game_id": "eea12642-4adb-425a-a163-14c95bbf92d5",
+   "alias": "Space Odyssey",
+   "created_at": "2026-11-29T10:33:39.124845+00:00"
+  },
+  {
+   "id": "86aad8bf-554e-4fb4-9d6f-d1ea117e5bbf",
+   "game_id": "abeb0c2c-336a-4cfa-a87d-fc4b3cfe1ae2",
+   "alias": "Idle Keybearer",
+   "created_at": "2026-11-29T10:33:40.788028+00:00"
+  },
+  {
+   "id": "99115da8-e9c7-4419-ae77-8981fb42c71b",
+   "game_id": "6c095831-4097-455f-815e-a1a4cfe4e010",
+   "alias": "Shadow & Stone",
+   "created_at": "2026-11-29T10:33:40.788028+00:00"
+  },
+  {
+   "id": "c56ddadf-b9b4-4a52-a318-c8e5eeef3f75",
+   "game_id": "44603f44-54ef-4bde-9979-715fb0d68abf",
+   "alias": "Bravery labrute",
+   "created_at": "2026-11-29T10:33:40.788028+00:00"
+  },
+  {
+   "id": "ce6570aa-df52-4b04-bbb7-80a477f57be7",
+   "game_id": "c80fcd21-0db1-4469-ae35-916834d4a8f7",
+   "alias": "Pac-Man Simulator / 팩맨 시뮬레이터",
+   "created_at": "2026-11-29T10:33:40.788028+00:00"
+  },
+  {
+   "id": "03d9fee0-d517-4890-8984-f961c335735c",
+   "game_id": "578bcb55-98f3-4f1d-afc1-f51c04febc74",
+   "alias": "Kenzu: Shadow and Light",
+   "created_at": "2026-11-29T10:33:40.788028+00:00"
+  },
+  {
+   "id": "076ca66f-a424-4c59-abca-0bc32ffb0a2b",
+   "game_id": "5179a913-e4f3-40ae-b5a4-32afdcd19d48",
+   "alias": "Dungeon Smash Clicker",
+   "created_at": "2026-11-29T10:33:40.788028+00:00"
+  },
+  {
+   "id": "da249116-3289-4502-a7f4-b24ee8e62987",
+   "game_id": "a111b601-cb9b-4c0a-810c-9a1b9e23710c",
+   "alias": "Booster Pack Heroes",
+   "created_at": "2026-11-29T10:33:40.788028+00:00"
+  },
+  {
+   "id": "1667c000-20be-4a5a-9a36-836ba8949cb2",
+   "game_id": "9b592022-7256-43fd-ad98-278d066fec99",
+   "alias": "Spectator Sports",
+   "created_at": "2026-11-29T10:33:40.788028+00:00"
+  },
+  {
+   "id": "7444d23b-23f0-4ac2-ab1c-9cc11679062b",
+   "game_id": "09fd5416-03ba-42e4-bcd9-c203b4d45d91",
+   "alias": "The Chimera Gameboy",
+   "created_at": "2026-11-29T10:33:40.788028+00:00"
+  },
+  {
+   "id": "6a32763c-0871-4bca-aa7b-245a735343a3",
+   "game_id": "11bf1753-1aac-4c8a-86b7-2b13c312aad2",
+   "alias": "Space Hazards",
+   "created_at": "2026-11-29T10:33:40.788028+00:00"
+  },
+  {
+   "id": "354157b0-2eb2-4130-bb4d-d439f4a8a408",
+   "game_id": "5d94619d-bd07-4c4d-b74d-10e69a8805f5",
+   "alias": "IndioFest Tycoon",
+   "created_at": "2026-11-29T10:33:40.199702+00:00"
+  },
+  {
+   "id": "1c07be28-5b87-47ee-8e97-624776671b96",
+   "game_id": "a0534d4f-c232-4307-a630-ad2aad103938",
+   "alias": "Bellum atrox",
+   "created_at": "2026-11-29T10:33:40.199702+00:00"
+  },
+  {
+   "id": "450c9922-3eeb-4293-90dc-6e748aa1a5a6",
+   "game_id": "1ec1d5c9-0dec-4ee0-93b4-2cdb8be97077",
+   "alias": "Teamfight Draft",
+   "created_at": "2026-11-29T10:33:40.199702+00:00"
+  },
+  {
+   "id": "95cf4f65-bde4-4f35-b3a6-c7d84f93e5a7",
+   "game_id": "fd5d2677-48e9-4b9a-80b7-8da21181b5d7",
+   "alias": "R-Speedo Arcade",
+   "created_at": "2026-11-29T10:33:40.199702+00:00"
+  },
+  {
+   "id": "b3d05547-1498-4cfa-b8dc-f5a4e82cff1a",
+   "game_id": "96dc3dbb-d4f6-44d9-b366-524e90c73404",
+   "alias": "Who is You?",
+   "created_at": "2026-11-29T10:33:40.199702+00:00"
+  },
+  {
+   "id": "19ad3c99-21cb-46a8-a918-5036ad7359f3",
+   "game_id": "be916527-1abf-4f80-a964-22d8d69bb444",
+   "alias": "Lazy to make a game",
+   "created_at": "2026-11-29T10:33:40.199702+00:00"
+  },
+  {
+   "id": "5aea3cf7-72cf-4a4e-bcfd-dd4ab16aa6df",
+   "game_id": "9d39b10b-5aad-4653-9ec9-5a25af8a3dcb",
+   "alias": "Increlight",
+   "created_at": "2026-11-29T10:33:40.199702+00:00"
+  },
+  {
+   "id": "fd602c6e-cf5e-47c0-bc22-92e0a6357774",
+   "game_id": "edaab2d1-c487-496c-a586-a1d7005f5773",
+   "alias": "Fuzzy Grand Prix",
+   "created_at": "2026-11-29T10:33:40.199702+00:00"
+  },
+  {
+   "id": "01860b7e-689b-463a-83d7-806dd26edac5",
+   "game_id": "133ce0ae-5a2b-4295-add5-c20af326d873",
+   "alias": "Bomberman Simulator / 봄버맨 시뮬레이터",
+   "created_at": "2026-11-29T10:33:40.199702+00:00"
+  },
+  {
+   "id": "cf2fa466-96b4-4c2c-8734-c280b7c6a772",
+   "game_id": "b02c986b-c14a-4a02-883e-71b100e460b2",
+   "alias": "怒髪天 ガンギレ番長蹴り一発!",
+   "created_at": "2026-11-29T10:33:40.199702+00:00"
+  },
+  {
+   "id": "7c901a77-cbb5-4e53-b42f-e0e6ba565b6e",
+   "game_id": "73e91bc8-dd76-462d-8b6c-17c3b1bcd4f3",
+   "alias": "Cattleship",
+   "created_at": "2026-11-29T10:33:40.199702+00:00"
+  },
+  {
+   "id": "98937e92-91c5-4f70-b33b-b49d7fa4733d",
+   "game_id": "dfef41ad-1898-4831-9d0c-a9c0e7ca78f7",
+   "alias": "FOLD//GRID",
+   "created_at": "2026-11-29T10:33:40.199702+00:00"
+  },
+  {
+   "id": "7a0541d5-ae55-404d-9763-ad636c8ecd0d",
+   "game_id": "fee1a224-79c9-4de7-83f7-0b6721e5f4a2",
+   "alias": "Sunken Hollow",
+   "created_at": "2026-11-29T10:33:40.199702+00:00"
+  },
+  {
+   "id": "aa95abf3-c2d8-473f-ae86-732125994fe7",
+   "game_id": "2f0133a1-ffd3-4935-aa65-868889e1d948",
+   "alias": "CHRONOLOGY OF A GHOST",
+   "created_at": "2026-11-29T10:33:40.199702+00:00"
+  },
+  {
+   "id": "8031a6f0-49f3-4e78-95ae-826dac41347f",
+   "game_id": "d23da001-c0f9-4e98-a470-bf15a4dd1735",
+   "alias": "Sky Hop",
+   "created_at": "2026-11-29T10:33:40.199702+00:00"
+  },
+  {
+   "id": "91935731-cd7a-4847-88ae-7a228ba75e3b",
+   "game_id": "86d0e6c8-27f5-40e9-9a88-f11de69e7d85",
+   "alias": "Lab accident",
+   "created_at": "2026-11-29T10:33:40.199702+00:00"
+  },
+  {
+   "id": "7503df2c-73f5-4285-afa7-d83095b81271",
+   "game_id": "e15e5334-d916-4a8f-a551-291db4b62d86",
+   "alias": "ONE MILLION HP",
+   "created_at": "2026-11-29T10:33:40.199702+00:00"
+  },
+  {
+   "id": "311a6307-0fc6-49f7-8d7c-ab6617813215",
+   "game_id": "ca6c8525-770f-489b-ac48-bb649706b930",
+   "alias": "Sir, We Have a Situation",
+   "created_at": "2026-11-29T10:33:40.199702+00:00"
+  },
+  {
+   "id": "546314a7-0ebc-4bde-9b11-c08a4afc87e6",
+   "game_id": "c963f174-0991-4514-b8e5-356e018629c7",
+   "alias": "Tiny Bastion",
+   "created_at": "2026-11-29T10:33:40.199702+00:00"
+  },
+  {
+   "id": "ed2c3928-87e4-4a76-a084-7d7b08e768c5",
+   "game_id": "173330cc-dfdf-4caf-af0c-27f968dc3453",
+   "alias": "Cookie Buisness",
+   "created_at": "2026-11-29T10:33:40.199702+00:00"
+  },
+  {
+   "id": "8841f3a4-7027-4c86-a396-8f6edbd38c3e",
+   "game_id": "5e934564-084c-43e2-a9ba-e3e0ee42522e",
+   "alias": "狐カフェ Moreru&Moreta",
+   "created_at": "2026-11-29T10:33:40.199702+00:00"
+  },
+  {
+   "id": "5e24125b-fe0c-42f8-a260-ea1fe612c9c6",
+   "game_id": "3b3988a9-0c44-4a61-aff5-6211cb63d3ff",
+   "alias": "Hyperspin Demo",
+   "created_at": "2026-11-29T10:33:41.310512+00:00"
+  },
+  {
+   "id": "232ce489-9ac2-45cb-a00b-87b6f72b98d9",
+   "game_id": "b73e0d42-092f-49e8-a720-85357670eb07",
+   "alias": "Duck Hunt Incremental",
+   "created_at": "2026-11-29T10:33:41.310512+00:00"
+  },
+  {
+   "id": "eebea009-67e4-44b8-adcd-1abe39650c7b",
+   "game_id": "d62d67c5-2b32-4d9e-ad77-c3d4036913f6",
+   "alias": "Box Claim",
+   "created_at": "2026-11-29T10:33:40.788028+00:00"
+  },
+  {
+   "id": "1729e04e-6708-4c84-8c82-b113232acc86",
+   "game_id": "4020d0e2-ee4f-4f48-b4b4-1f553e99c997",
+   "alias": "War Zone",
+   "created_at": "2026-11-29T10:33:40.788028+00:00"
+  },
+  {
+   "id": "8efdada3-0d0a-4c92-8881-ceea49031350",
+   "game_id": "fe3dc085-6665-4806-b46c-f1ce0869869d",
+   "alias": "La aventura de Naomi",
+   "created_at": "2026-11-29T10:33:40.788028+00:00"
+  },
+  {
+   "id": "9cc1a232-6504-476a-8037-d553813006b8",
+   "game_id": "68629b9e-bf6d-403b-8474-f01ed599e0e8",
+   "alias": "Project Hail Meowy",
+   "created_at": "2026-11-29T10:33:40.788028+00:00"
+  },
+  {
+   "id": "8b0f1144-b4db-4326-a198-003b14875898",
+   "game_id": "a6e75b66-a8af-471c-849a-10a147c64154",
+   "alias": "Bosque Sereno Demo",
+   "created_at": "2026-11-29T10:33:40.788028+00:00"
+  },
+  {
+   "id": "353a3dbb-95ef-47ff-9753-d21fe2b1941d",
+   "game_id": "6823701f-e88e-429e-8218-7dea4dfafa09",
+   "alias": "Hook Hopper",
+   "created_at": "2026-11-29T10:33:40.788028+00:00"
+  },
+  {
+   "id": "a8cadcf7-3f22-432e-bc4b-6fc861c57bd2",
+   "game_id": "13235036-dac7-4fcd-8f49-caf4999ccd03",
+   "alias": "SolitaireCard",
+   "created_at": "2026-11-29T10:33:40.788028+00:00"
+  },
+  {
+   "id": "eaea0517-2bee-44af-9ae0-5f0f8377c5e1",
+   "game_id": "ba481751-1fb2-46ac-9f06-d923208b6d46",
+   "alias": "Carnage Loop",
+   "created_at": "2026-11-29T10:33:40.788028+00:00"
+  },
+  {
+   "id": "e6261c60-b3d5-404c-a52c-3f6916d0f5bf",
+   "game_id": "497b2023-5127-429f-a214-0a1cc86ea8a0",
+   "alias": "Pocket Nonogram",
+   "created_at": "2026-11-29T10:33:40.788028+00:00"
+  },
+  {
+   "id": "9c57d4ed-6ea3-4689-a898-eac630c0be45",
+   "game_id": "8b71d59d-cec8-4629-8cbb-a02f8c501b22",
+   "alias": "We Need More Undead!",
+   "created_at": "2026-11-29T10:33:40.788028+00:00"
+  },
+  {
+   "id": "780feac9-0d63-4b4e-94c8-fd70dc66bdf5",
+   "game_id": "de64221d-7744-4dee-8e84-27dcdb85e1b4",
+   "alias": "산군을 베다 Slay the Mountain King",
+   "created_at": "2026-11-29T10:33:40.788028+00:00"
+  },
+  {
+   "id": "ac35c262-16ce-4da0-b42a-86a044a6134b",
+   "game_id": "e56d5ec3-6c7a-4555-b775-ebb85b4c9506",
+   "alias": "ROTETRA",
+   "created_at": "2026-11-29T10:33:40.788028+00:00"
+  },
+  {
+   "id": "c415ee01-cbcb-4dd7-8d90-973183081672",
+   "game_id": "16b08b83-d08b-414d-9241-5cc2ffd334c5",
+   "alias": "ETHERY",
+   "created_at": "2026-11-29T10:33:40.788028+00:00"
+  },
+  {
+   "id": "32fb0bf7-ff5a-4a91-9b3d-cfb4888e3067",
+   "game_id": "1a6987ce-f536-4d04-b56b-67e2ca8a67f1",
+   "alias": "Spot Master",
+   "created_at": "2026-11-29T10:33:40.788028+00:00"
+  },
+  {
+   "id": "34ea1741-6811-4922-91e9-c270796ec3ce",
+   "game_id": "a3519eef-5a22-49ff-ac2b-46842183d4f1",
+   "alias": "氷紋 HYOMON",
+   "created_at": "2026-11-29T10:33:40.788028+00:00"
+  },
+  {
+   "id": "ae692eab-6b7f-4c03-8528-3c4810a98a61",
+   "game_id": "13a2186e-c1f5-488b-a497-a6ef91d643c7",
+   "alias": "Rachadinha",
+   "created_at": "2026-11-29T10:33:40.788028+00:00"
+  },
+  {
+   "id": "53fc00c2-ff3c-44c8-9094-4c699c2e0221",
+   "game_id": "6f149a85-ead4-4ceb-9924-a6d88a181e3e",
+   "alias": "Color Clump: Sort Puzzle",
+   "created_at": "2026-11-29T10:33:40.788028+00:00"
+  },
+  {
+   "id": "a63e4b6c-2dac-4c0f-9c1b-8f2f787cbefb",
+   "game_id": "179bb7d5-c25e-4521-b93d-2025abc01fec",
+   "alias": "Sartori",
+   "created_at": "2026-11-29T10:33:40.788028+00:00"
+  },
+  {
+   "id": "a620231b-f3a7-4ad9-9739-85285ff3d9c1",
+   "game_id": "d517b0bb-b520-41d9-9bf9-7c1ef8d52ed7",
+   "alias": "Multi Purpose Wheel Incremental",
+   "created_at": "2026-11-29T10:33:40.788028+00:00"
+  },
+  {
+   "id": "684f3b7b-5347-45d2-b1e1-d0f07603f23b",
+   "game_id": "251b0c11-4eec-4af4-bc8b-2908d2a7045b",
+   "alias": "Cookie Quest: The Quest For Cookies",
+   "created_at": "2026-11-29T10:33:40.788028+00:00"
+  },
+  {
+   "id": "bd7dbe73-92e0-461d-82ad-2297b8465884",
+   "game_id": "31b06d9b-6353-4f7c-8263-f34d103fcb76",
+   "alias": "Sokoban",
+   "created_at": "2026-11-29T10:33:40.788028+00:00"
+  },
+  {
+   "id": "2214a9a7-8ae1-40b9-94e9-9f0d7e98dc09",
+   "game_id": "ca4210c1-5d4c-49aa-a88a-c66d875e351b",
+   "alias": "Head Money",
+   "created_at": "2026-11-29T10:33:40.788028+00:00"
+  },
+  {
+   "id": "14d572e9-e446-4c71-bc3c-cef5fed30a25",
+   "game_id": "843196cf-2441-410b-8612-87ca574c97cb",
+   "alias": "Echo Orbit",
+   "created_at": "2026-11-29T10:33:40.788028+00:00"
+  },
+  {
+   "id": "c7b02409-8b0f-4c65-9eb2-3b2ca6983373",
+   "game_id": "e782aefb-1958-4150-a4be-eeba01ba1508",
+   "alias": "לגעת במותן - dont thigh",
+   "created_at": "2026-11-29T10:33:40.788028+00:00"
+  },
+  {
+   "id": "137fab4c-c8a7-4d72-88ae-76fa7cfc2b99",
+   "game_id": "69dac2ac-1f19-4e1d-88c0-1414151b08de",
+   "alias": "A Strange Application",
+   "created_at": "2026-11-29T10:33:40.788028+00:00"
+  },
+  {
+   "id": "bc0ffce3-a7e6-475e-b39a-4e6345a79992",
+   "game_id": "cb06d88d-3f4b-4e50-9770-398951bc36b1",
+   "alias": "Dragon Dynasty",
+   "created_at": "2026-11-29T10:33:40.788028+00:00"
+  },
+  {
+   "id": "d56fdd8d-66d6-4a3e-904d-5ecd18e49b65",
+   "game_id": "c6244f4d-d5a6-499d-9ecf-b8650dafa2aa",
+   "alias": "Opus 5.5 Cathedral!",
+   "created_at": "2026-11-29T10:33:41.310512+00:00"
+  },
+  {
+   "id": "9f3d880e-518a-4615-8737-7a4b7e948fb2",
+   "game_id": "18f21060-6a23-4a0f-bbd4-650d35f31165",
+   "alias": "amazing world of pinball",
+   "created_at": "2026-11-29T10:33:41.310512+00:00"
+  },
+  {
+   "id": "b3c2d514-8c40-4c71-86ac-aee86bfc6174",
+   "game_id": "db0e9545-7de8-40ab-9df3-6844d4377b93",
+   "alias": "Kitty Clicker",
+   "created_at": "2026-11-29T10:33:41.310512+00:00"
+  },
+  {
+   "id": "5664e0c3-a2c6-4945-b698-1ad976750a26",
+   "game_id": "73ea416b-86ee-4330-b2e9-642e9a7d7643",
+   "alias": "Knight of the bell",
+   "created_at": "2026-11-29T10:33:41.310512+00:00"
+  },
+  {
+   "id": "ff07d7c2-2633-434e-bcc7-5de76ead0fa3",
+   "game_id": "80c56233-5b75-4cd0-9b8e-197173ff2f90",
+   "alias": "Spooky Survivors",
+   "created_at": "2026-11-29T10:33:41.310512+00:00"
+  },
+  {
+   "id": "783c3b87-59ab-4f7a-8ae9-fc804857362c",
+   "game_id": "4b90b18b-b496-4678-ba4d-dc9ca3472719",
+   "alias": "Pajé",
+   "created_at": "2026-11-29T10:33:41.310512+00:00"
+  },
+  {
+   "id": "edf96c1c-2f1d-42d8-87a3-1d74859a94cb",
+   "game_id": "a9b2ee3c-2412-45ad-914a-d56cc5f65bf9",
+   "alias": "Goobermon Autobattler",
+   "created_at": "2026-11-29T10:33:41.310512+00:00"
+  },
+  {
+   "id": "876e3b1c-d048-4c11-95e6-494371c94a01",
+   "game_id": "431b8172-03eb-41cc-8c88-ee3d166eded2",
+   "alias": "Pack Ripper",
+   "created_at": "2026-11-29T10:33:41.310512+00:00"
+  },
+  {
+   "id": "94857c4b-7bc5-4f6d-9e06-87156ca182ad",
+   "game_id": "df1f98f4-1133-49de-9f7c-1196f7b88e32",
+   "alias": "Europa Clipper",
+   "created_at": "2026-11-29T10:33:41.310512+00:00"
+  },
+  {
+   "id": "c261532a-1a48-4876-9d65-ef68f6ddf8e9",
+   "game_id": "7c5dfbf0-2cef-4b34-b16d-af68ea55eccf",
+   "alias": "Learn Chinese",
+   "created_at": "2026-11-29T10:33:41.310512+00:00"
+  },
+  {
+   "id": "cff79faf-1db2-4752-958e-15796658f93e",
+   "game_id": "cfb2e9fb-4c5b-4855-bacf-08265795e207",
+   "alias": "Death at Ashgrave Manor",
+   "created_at": "2026-11-29T10:33:41.310512+00:00"
+  },
+  {
+   "id": "ffc698ce-0e9b-444e-8466-f87c6090f2c1",
+   "game_id": "5489890f-f06a-4c73-b59a-6b97bf26e4bf",
+   "alias": "Stackapult",
+   "created_at": "2026-11-29T10:33:41.310512+00:00"
+  },
+  {
+   "id": "eb5bb321-fbfe-4baf-bc96-9c9552ff6cde",
+   "game_id": "08c51647-298c-41e0-9112-e01a4b78062e",
+   "alias": "Token Tumble",
+   "created_at": "2026-11-29T10:33:41.310512+00:00"
+  },
+  {
+   "id": "599d970a-fb6d-4bc9-a0dd-ddc8ff903876",
+   "game_id": "0fcc00a6-d3fe-40fa-bd7d-589106e219fc",
+   "alias": "Fall Damage",
+   "created_at": "2026-11-29T10:33:41.310512+00:00"
+  },
+  {
+   "id": "8552cebe-4963-4103-a1b4-8eece6824365",
+   "game_id": "8104b508-053d-421a-83e2-79b3016ad33a",
+   "alias": "Approved!",
+   "created_at": "2026-11-29T10:33:41.310512+00:00"
+  },
+  {
+   "id": "4f2bc7e5-756f-4afd-88f4-69cb1fe8021d",
+   "game_id": "e041449b-ba16-4aa5-b9af-8e45c8e32a9b",
+   "alias": "Retro Blaster",
+   "created_at": "2026-11-29T10:33:41.310512+00:00"
+  },
+  {
+   "id": "787a0a99-1771-433c-8811-57a71d2e19b4",
+   "game_id": "bfb18f05-7d9d-458f-9c89-02c2cdad7d8c",
+   "alias": "Shard Miner: AI Kitten",
+   "created_at": "2026-11-29T10:33:41.310512+00:00"
+  },
+  {
+   "id": "0f4b346c-9473-438c-8963-b388e458173c",
+   "game_id": "31ed2b59-76a5-4fdf-9f69-6a965113fc5c",
+   "alias": "Flipper",
+   "created_at": "2026-11-29T10:33:41.310512+00:00"
+  },
+  {
+   "id": "80f8f69f-b63a-4a71-8a1c-44f5fd9a26a7",
+   "game_id": "6dc0359a-1166-446f-948f-7c81a45f1f40",
+   "alias": "PIXEL QUEST",
+   "created_at": "2026-11-29T10:33:41.310512+00:00"
+  },
+  {
+   "id": "aeb9be2d-9213-4802-af99-735c41e658e6",
+   "game_id": "5a0df016-989f-4eed-9ada-7013ef29fa45",
+   "alias": "Tight Flight",
+   "created_at": "2026-11-29T10:33:41.310512+00:00"
+  },
+  {
+   "id": "47794ac6-d663-49ad-bc8a-de5d212623ba",
+   "game_id": "aec67ef8-5d40-46f4-b893-e9cfde77fa1c",
+   "alias": "DYCENS: THE UPRISING",
+   "created_at": "2026-11-29T10:33:41.310512+00:00"
+  }
+ ],
+ "home_featured_slots": [],
+ "home_picks": []
+}
