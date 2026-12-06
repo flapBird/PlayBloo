@@ -165,10 +165,14 @@ export function GameIframe({ src, title, gameId, slug, thumbnailUrl, externalUrl
             </button>
           </div>
         </section>
-        {children && <div className="border-t bg-card p-3">{children}</div>}
-        <div className="flex items-center gap-1.5 border-t bg-card p-3">
-          <FavoriteButton gameId={gameId} gameTitle={title} compact className="h-9 w-9 rounded-md border border-input bg-background shadow-sm hover:text-primary" />
-          <ShareButton gameTitle={title} slug={slug} compact className="h-9 w-9 rounded-md border border-input bg-background shadow-sm hover:text-primary" />
+        {/* Title and actions share one row, matching the embedded player's
+            toolbar; stacked separate rows read as a layout break. */}
+        <div className="flex flex-wrap items-center gap-2 border-t bg-card p-3">
+          {children && <div className="min-w-0 flex-1">{children}</div>}
+          <div className="ml-auto flex shrink-0 items-center gap-1.5">
+            <FavoriteButton gameId={gameId} gameTitle={title} compact className="h-9 w-9 rounded-md border border-input bg-background shadow-sm hover:text-primary" />
+            <ShareButton gameTitle={title} slug={slug} compact className="h-9 w-9 rounded-md border border-input bg-background shadow-sm hover:text-primary" />
+          </div>
         </div>
       </div>
     );
