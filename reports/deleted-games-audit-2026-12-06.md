@@ -31,6 +31,20 @@
 
 所有指向 `games` 的外键均为 `ON DELETE CASCADE`（submissions 的 duplicate_game_id / approved_game_id 为 SET NULL），删除主表即自动清理关联数据，无孤儿行。
 
+## 封面图资源清理
+
+DB 行删除后封面文件成为孤儿，用户要求一并删除。此批 184 款中 183 款有封面（1 款 Galaxy Miner 无封面），全部走「旧 Supabase URL」轨道：
+
+- **Supabase Storage `game-media/covers/`**：183 个源文件（.png 88 / .webp 76 / .jpg 16 / .gif 2 / .jpeg 1），已批量删除，公开 URL HEAD 复核 183/183 返回 400/404。
+- **R2 `cdn-assets` 桶 `covers/`**：183 个镜像（渲染层 `cdnCoverUrl` 归一化 `.png/.jpg/.jpeg → .webp`），经 Cloudflare R2 对象 API DELETE，GET 复核 183/183 返回 404「key does not exist」，确认从源删除。
+- 安全检查：删除前比对全部 319 款存活游戏的 `thumbnail_url`/`cover_url`，与待删 183 个 key 零冲突，不会造成线上裂图。
+- 说明：`cdn.playbloo.net` 为 Cloudflare 自定义域，封面 `cache-control: max-age=86400`，边缘缓存内最多仍会响应 200 至 TTL 到期；但 DB 行已删、无页面再引用，属无害残留（OAuth token 仅 zone read，无 cache purge 权限）。
+- 可恢复备份：183 张原始封面（11MB，字节透传）已下载到 `reports/deleted-games-backup-2026-12-06/covers/`，删除清单见同目录 `delete-manifest.json`。
+
+### 未处理：截图（待用户决定）
+
+184 款中 177 款带截图共 529 项：413 项为 itch.zone 外链（非本站资源），**116 项为本站 Supabase `game-media/screenshots/` 文件**，现同样成为孤儿，本轮未删（用户仅要求删封面），是否需要一并清理待确认。
+
 ## sitemap 影响
 
 无。被删 184 款全为外链游戏且 `view_count ≤ 2 < 3`，本就不满足外链收录线（view_count≥3 或 GSC 名单），不在 `/sitemap.xml` 内；保留项中仅 Sprunki-Pre-Pyramixed（vc=4）在收录线内且已保留。故无需改动 sitemap。
