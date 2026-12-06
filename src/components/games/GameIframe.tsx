@@ -146,7 +146,9 @@ export function GameIframe({ src, title, gameId, slug, thumbnailUrl, externalUrl
             </h2>
             <p id="game-launch-note" className="mt-2 max-w-lg text-sm leading-6 text-muted-foreground">
               {hasExternalGame
-                ? `${title} opens on the game site in a new tab.`
+                ? // The title is rendered as the page h1 right below; repeating
+                  // it here made long names dominate the launch card.
+                  "Opens on the game site in a new tab."
                 : "No working embedded or external play link has been verified yet."}
             </p>
             <button

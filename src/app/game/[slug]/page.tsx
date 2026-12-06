@@ -213,12 +213,11 @@ export default async function GamePage({ params }: Props) {
             thumbnailUrl={cdnCoverUrl(game.thumbnail_url) || game.thumbnail_url}
             externalUrl={externalGameUrl}
           >
-            {/* In the player toolbar a long title must stay on one line so the
-                buttons next to it keep their row; the full name is on hover.
-                The external/detail layout has no competing controls, so it can
-                wrap instead of hiding the name. */}
+            {/* Long titles are capped to one line in every play-mode layout so
+                they never dominate the header or push the toolbar buttons onto
+                a second row. Hovering reveals the full name. */}
             <h1
-              className={`min-w-0 text-xl font-black tracking-tight md:text-2xl${game.iframe_url?.trim() ? " truncate" : ""}`}
+              className="min-w-0 max-w-2xl truncate text-xl font-black tracking-tight md:text-2xl"
               title={game.title}
             >
               {game.title}
