@@ -10,7 +10,7 @@ import styles from "@/components/guides/guides.module.css";
 const title = "Game Guides, Release Dates & Comparisons";
 const sortTopicsByPublishDate = (topics: GuideTopic[]) => [...topics].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
 
-export const revalidate = 21600;
+export const revalidate = 86400;
 
 export async function generateMetadata(): Promise<Metadata> {
   const cover = sortTopicsByPublishDate(await getGuideTopics())[0]?.cover;

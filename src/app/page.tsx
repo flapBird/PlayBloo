@@ -6,7 +6,7 @@ import { HomeRow } from "@/components/home/HomeRows";
 import { HomeTopBar } from "@/components/home/HomeTopBar";
 import { getCachedHomePickGames, getHomeContent } from "@/lib/home-feeds";
 
-export const revalidate = 3600;
+export const revalidate = 7200;
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },

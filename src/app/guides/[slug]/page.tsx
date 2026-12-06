@@ -7,7 +7,7 @@ type Props = { params: Promise<{ slug: string }> };
 
 // Topics live in Supabase; build-time params are only a prerender head start.
 // New topics created in the admin panel render on demand (ISR) without a deploy.
-export const revalidate = 21600;
+export const revalidate = 86400;
 export async function generateStaticParams() {
   return (await getGuideTopics()).map(({ slug }) => ({ slug }));
 }

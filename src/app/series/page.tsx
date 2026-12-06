@@ -19,7 +19,7 @@ export const metadata = {
    },
 };
 
-export const revalidate = 21600;
+export const revalidate = 86400;
 
 export default async function SeriesListPage() {
   const supabase = createAdminClient();

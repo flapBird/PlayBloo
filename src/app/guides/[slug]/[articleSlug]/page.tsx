@@ -9,7 +9,7 @@ type Props = { params: Promise<{ slug: string; articleSlug: string }> };
 // Articles live in Supabase; build-time params are only a prerender head
 // start. New articles created in the admin panel render on demand (ISR)
 // without a deploy.
-export const revalidate = 21600;
+export const revalidate = 86400;
 export async function generateStaticParams() {
   return (await getGuideTopics()).flatMap((topic) => topic.articles.filter((article) => article.status !== "draft").map((article) => ({ slug: topic.slug, articleSlug: article.slug })));
 }

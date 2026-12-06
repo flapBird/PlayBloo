@@ -67,7 +67,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export const revalidate = 3600;
+export const revalidate = 21600;
 
 export default async function CategoryPage({ params }: Props) {
   const { slug, pagination } = await params;
