@@ -91,7 +91,7 @@ export function GameListItem({
         <div className="flex min-w-0 items-start justify-between gap-3">
           <div className="min-w-0">
             <Link href={`/game/${game.slug}`} prefetch={false} className="block">
-              <h2 className="truncate text-base font-extrabold tracking-tight transition-colors group-hover:text-primary sm:text-lg">
+              <h2 className="truncate text-base font-extrabold tracking-tight transition-colors group-hover:text-primary sm:text-lg" title={game.title}>
                 {game.title}
               </h2>
             </Link>

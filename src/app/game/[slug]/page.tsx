@@ -18,7 +18,7 @@ import { RelatedGameCard } from "@/components/games/RelatedGameCard";
 import { Badge } from "@/components/ui/badge";
 import { GameJsonLd, BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { SITE_NAME, SITE_URL } from "@/lib/constants";
-import { Play, Eye, Calendar, Grid3X3, ArrowRight, ExternalLink, ShieldAlert, ShieldCheck, Zap } from "lucide-react";
+import { Play, Eye, Calendar, Grid3X3, ArrowRight, ExternalLink, ShieldAlert } from "lucide-react";
 import { GameIframe } from "@/components/games/GameIframe";
 import type { Category, Game, GameUpdate, Series, Tag } from "@/lib/types";
 import { LevelSearch } from "@/components/levels/LevelSearch";
@@ -213,7 +213,16 @@ export default async function GamePage({ params }: Props) {
             thumbnailUrl={cdnCoverUrl(game.thumbnail_url) || game.thumbnail_url}
             externalUrl={externalGameUrl}
           >
-            <h1 className="min-w-0 text-xl font-black tracking-tight md:text-2xl">{game.title}</h1>
+            {/* In the player toolbar a long title must stay on one line so the
+                buttons next to it keep their row; the full name is on hover.
+                The external/detail layout has no competing controls, so it can
+                wrap instead of hiding the name. */}
+            <h1
+              className={`min-w-0 text-xl font-black tracking-tight md:text-2xl${game.iframe_url?.trim() ? " truncate" : ""}`}
+              title={game.title}
+            >
+              {game.title}
+            </h1>
           </GameIframe>
           {hasLevels && (
             <div className="flex flex-wrap items-center gap-3">
@@ -248,17 +257,17 @@ export default async function GamePage({ params }: Props) {
                 <Calendar className="h-4 w-4" /> Released {new Date(game.release_date).toLocaleDateString("en", { year: "numeric", month: "short", day: "numeric" })}
               </span>
             )}
-            <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-extrabold ${playMode === "embedded" ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300" : playMode === "external" ? "bg-slate-500/15 text-slate-600 dark:text-slate-300" : "bg-amber-500/15 text-amber-700 dark:text-amber-300"}`}>
-              {playMode === "embedded" ? <><Zap className="h-3.5 w-3.5 fill-current" /> Play Here</> : playMode === "external" ? <><ExternalLink className="h-3.5 w-3.5" /> External Game</> : "Details Only"}
-            </span>
-            <span className={`inline-flex items-center gap-1 text-xs font-bold ${game.content_verified ? "text-emerald-700 dark:text-emerald-300" : "text-muted-foreground"}`}>
-              {game.content_verified ? <ShieldCheck className="h-3.5 w-3.5" /> : <ShieldAlert className="h-3.5 w-3.5" />}
-              {game.content_verified ? "Source checked" : "Verification pending"}
-            </span>
+            {/* Embedded games are obviously playable here, so the badge only
+                earns its space when it warns about leaving the site. */}
+            {playMode !== "embedded" && (
+              <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-extrabold ${playMode === "external" ? "bg-slate-500/15 text-slate-600 dark:text-slate-300" : "bg-amber-500/15 text-amber-700 dark:text-amber-300"}`}>
+                {playMode === "external" ? <><ExternalLink className="h-3.5 w-3.5" /> External Game</> : "Details Only"}
+              </span>
+            )}
           </div>
 
           {(categories.length > 0 || tags.length > 0 || seriesList.length > 0) && (
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 pt-1.5">
               {categories.map((cat) => (
                 <Link key={cat.id} href={`/category/${cat.slug}`}>
                   <Badge variant="secondary">{cat.name}</Badge>

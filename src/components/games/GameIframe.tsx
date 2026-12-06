@@ -214,7 +214,7 @@ export function GameIframe({ src, title, gameId, slug, thumbnailUrl, externalUrl
           className={
             isFullscreen
               ? "absolute inset-0 h-full w-full"
-              : "block h-auto min-h-[500px] w-full md:min-h-[600px]"
+              : "block aspect-video min-h-[420px] w-full"
           }
           allow="autoplay; fullscreen; gamepad; microphone; camera; clipboard-read; clipboard-write; web-share; accelerometer; gyroscope; xr-spatial-tracking"
           allowFullScreen
@@ -231,15 +231,6 @@ export function GameIframe({ src, title, gameId, slug, thumbnailUrl, externalUrl
               <Button
                 variant="outline"
                 size="icon"
-                aria-label="Enter fullscreen"
-                title="Enter fullscreen"
-                onClick={toggleFullscreen}
-              >
-                <Maximize2 className="h-4 w-4" />
-              </Button>
-              <Button
-                variant="outline"
-                size="icon"
                 aria-label="Reload game"
                 title="Reload game"
                 onClick={reload}
@@ -248,6 +239,16 @@ export function GameIframe({ src, title, gameId, slug, thumbnailUrl, externalUrl
               </Button>
               <FavoriteButton gameId={gameId} gameTitle={title} compact className="h-9 w-9 rounded-md border border-input bg-background shadow-sm hover:text-primary" />
               <ShareButton gameTitle={title} slug={slug} compact className="h-9 w-9 rounded-md border border-input bg-background shadow-sm hover:text-primary" />
+              {/* Fullscreen sits last, where player controls conventionally live. */}
+              <Button
+                variant="outline"
+                size="icon"
+                aria-label="Enter fullscreen"
+                title="Enter fullscreen"
+                onClick={toggleFullscreen}
+              >
+                <Maximize2 className="h-4 w-4" />
+              </Button>
             </div>
           </div>
           {showRecovery && (

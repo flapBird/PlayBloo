@@ -45,7 +45,7 @@ export function RelatedGameCard({ game }: RelatedGameCardProps) {
           </span>
         )}
       </span>
-      <strong className="mt-2 line-clamp-2 block text-xs font-bold leading-4 transition-colors group-hover:text-primary">
+      <strong className="mt-2 line-clamp-2 block text-xs font-bold leading-4 transition-colors group-hover:text-primary" title={game.title}>
         {game.title}
       </strong>
     </Link>
