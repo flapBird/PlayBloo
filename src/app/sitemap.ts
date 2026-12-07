@@ -11,46 +11,16 @@ export const revalidate = 3600;
 
 type SitemapGame = { slug: string; updated_at: string };
 
-// Sitemap curation (2026-11-12). The generated sitemap used to list every
-// published page — 1,368 URLs, 1,255 of them game pages — while crawl stats
-// showed most earning nothing: 856 of the 1,255 game pages have zero views
-// and another ~350 sit in single digits, so crawl budget went to pages
-// nobody (or Google) cared about. The sitemap now lists a curated set while
-// the pages themselves and their internal links stay live as before:
-//   1. the 34 URLs Search Console reports as indexed (see GSC_INDEXED_...),
-//   2. every indexable category page (page-1 canonicals, as before),
-//   3. the homepage plus games with real traffic (view_count >= 3), or any
-//      playable embedded game regardless of traffic (2026-11-18, see query below),
-//   4. every guides hub and article (all editorially curated).
-// The /new-games, /popular and /trending landing pages joined on launch day
-// (2026-11-12, page-1 URLs only); /recently-released joined 2026-11-22. /gacha, /tools/*, /submit-game, tag pages
-// and level pages are no longer listed even though the pages remain live and
+// Sitemap coverage (2026-12-07). The 2026-11-12 curation kept only the
+// Search-Console-indexed games plus games with view_count >= 3 (and, since
+// 2026-11-18, every playable embedded game) because the old all-pages
+// sitemap spent crawl budget on hundreds of zero-view pages. Views have
+// since accumulated: 318 of the 320 published games clear that threshold,
+// so the traffic filter withheld just 2 pages. The sitemap now lists every
+// published game, every indexable category page, series pages, every guides
+// hub / topic / article and the static pages. /gacha, /tools/*, /submit-game,
+// tag pages and level pages stay out even though they remain live and
 // crawlable via internal links.
-
-// The 17 game URLs from the Search Console indexed list. view_count only
-// ever increases, so these all clear FEATURED_MIN_VIEWS today — the explicit
-// list keeps them in the sitemap even if a data fix resets the counters.
-const GSC_INDEXED_GAME_SLUGS = [
-  "eggy-car",
-  "last-flag-standing",
-  "wave-rider",
-  "odio-el-chocolate",
-  "drift-rush",
-  "wheeljumper",
-  "escape-road-halloween",
-  "juniper-jam-metagame",
-  "escape-road-city-2",
-  "escape-road-3",
-  "color-block-jam",
-  "undead-corridor",
-  "dearest-darling-dragon",
-  "death-spiral",
-  "escape-road-city",
-  "goodbye-doggy",
-  "escape-road-2",
-];
-
-const FEATURED_MIN_VIEWS = 3;
 
 // games hits the same 1000-row PostgREST cap as every other response, so page
 // through it the way the catalogue does: one counted first page, then the
@@ -58,26 +28,18 @@ const FEATURED_MIN_VIEWS = 3;
 // requests.
 const PAGE_SIZE = 1000;
 
-const getCachedFeaturedGames = unstable_cache(async (): Promise<SitemapGame[]> => {
+const getCachedSitemapGames = unstable_cache(async (): Promise<SitemapGame[]> => {
   const supabase = createAdminClient();
   const readPage = async (offset: number, withCount = false) => {
     const { data, error, count } = await supabase
       .from("games")
       .select("slug, updated_at", withCount ? { count: "exact" } : undefined)
       .eq("is_published", true)
-      .or(
-        // 2026-11-18: playable embedded games (iframe_url set) are always listed
-        // regardless of traffic — they are the site's own playable pages, and a
-        // fresh self-host/convert used to sit out of the sitemap until organic
-        // views crossed FEATURED_MIN_VIEWS. like.http* matches every real embed
-        // URL while skipping the '' placeholders (681 rows) and NULLs (380).
-        `view_count.gte.${FEATURED_MIN_VIEWS},slug.in.(${GSC_INDEXED_GAME_SLUGS.map((slug) => `"${slug}"`).join(",")}),iframe_url.like.http*`,
-      )
       .order("view_count", { ascending: false })
       .order("id", { ascending: true })
       .range(offset, offset + PAGE_SIZE - 1)
       .abortSignal(AbortSignal.timeout(queryTimeout(5000)));
-    if (error) throw new Error(`Could not load featured sitemap games: ${error.message}`);
+    if (error) throw new Error("Could not load sitemap games: " + error.message);
     return { rows: (data || []) as unknown as SitemapGame[], count: count ?? null };
   };
 
@@ -89,7 +51,7 @@ const getCachedFeaturedGames = unstable_cache(async (): Promise<SitemapGame[]> =
   for (let page = 1; page < pageCount; page++) offsets.push(page * PAGE_SIZE);
   const remaining = await Promise.all(offsets.map((offset) => readPage(offset)));
   return [first.rows, ...remaining.map((page) => page.rows)].flat();
-}, ["public-sitemap-featured-games-v1"], { revalidate: 3600, tags: ["sitemap-featured-games"] });
+}, ["public-sitemap-games-v2"], { revalidate: 3600, tags: ["sitemap-games"] });
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const elapsed = startTimer();
@@ -99,7 +61,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // the hourly TTL — the thing a crawler is most likely to catch — replays
   // cached data instead of re-reading every game and membership from
   // Supabase.
-  const [catalog, featuredGames] = await Promise.all([getCachedCatalog(), getCachedFeaturedGames()]);
+  const [catalog, sitemapGames] = await Promise.all([getCachedCatalog(), getCachedSitemapGames()]);
 
   const staticPages: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/`, lastModified: new Date(), changeFrequency: "daily" as const, priority: 1.0 },
@@ -122,7 +84,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/terms`, lastModified: new Date("2026-07-24T00:00:00.000Z"), changeFrequency: "monthly" as const, priority: 0.5 },
   ];
 
-  const gamePages: MetadataRoute.Sitemap = featuredGames.map((game) => ({
+  const gamePages: MetadataRoute.Sitemap = sitemapGames.map((game) => ({
     url: `${SITE_URL}/game/${game.slug}`,
     lastModified: new Date(game.updated_at),
     changeFrequency: "weekly" as const,
