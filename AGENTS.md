@@ -41,6 +41,13 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - 游戏自带的隐藏外呼（更新检查、统计打点、内嵌反馈表单等）用 fetch 垫片拦截或改道本地副本（skill 的 references/fetch-shim.md）；2026-11-15 rotten-machines 实例：Unity data 内嵌开局自动 POST Google Forms，垫片拦 `docs.google.com`。注意 Response 构造坑：204 是 null-body 状态码，`new Response("", {status: 204})` 抛 RangeError 被 catch 吞掉后请求照发——要用 `new Response(null, {status: 204})` 或 status 200。判定以运行时 `performance.getEntriesByType("resource")` 为准，静态 grep 会被压缩容器骗过（Unity 的 .gz 实为未压缩 UnityWebData）。
 - Godot 4 导出的隐藏依赖（toss-office，2026-12-07）：除 `index.html`/`index.js`/`index.wasm`/`index.pck` 外，引擎启动还会请求 `index.side.wasm`（Godot 4.5 侧载模块/Jolt，本作 44MB；首次下载被 `curl -m 60` 截断成 25MB，WebAssembly 报 `section extends past end of the module` 且游戏永久卡在加载屏——大文件必须核对远端 Content-Length 或实际字节数）、`index.audio.position.worklet.js` 与 `index.audio.worklet.js`，漏传会在控制台报 `Unable to load a worklet's module`。其 GameAnalytics 打点（`api.gameanalytics.com/v2/<key>/init|events`）由 fetch 垫片返回本地 200 JSON 拦掉（实测走 fetch、不走 XHR），CDN 实测零第三方请求。
 
+# 第三方站点直嵌（非自托管，2026-12-09 起先例）
+
+- `insomnia-jeff-the-killer`（Insomnia: Jeff the Killer，作者 Mcryx）是第一款**不做 R2 自托管、直接把第三方源站当 `iframe_url`** 的站内游戏：`iframe_url = https://static.kingdomofmarionettes.org/games/insomnia-jeff-the-killer/index.html`，`external_url` 指官方 itch 页 `https://mcryxstudios.itch.io/insomnia-jeff-the-killer`。用户明确要求"资源直接能用，不用自己托管/不用解析资源"（该源站是 Ren'Py 导出，根目录 index.html + renpy.js/renpy.wasm/renpy.data + game.zip，运行时自行解包）。
+- 判定可否直嵌的最低检查：源站响应头**没有** `X-Frame-Options` / CSP `frame-ancestors`（该站实测只有 Cloudflare 的 NEL/Report-To），`renpy.wasm` 返回 `application/wasm`，浏览器实测 iframe 内能加载到 Ren'Py canvas（页面出现 ≡ 上下文菜单即引擎已起）。若日后源站加上防盗嵌头，游戏会白屏/被跳转，需要改回自托管。
+- 已知副作用：该镜像站在 index.html 里挂了 `app.pageview.app`（Cloudflare Web Analytics）与 `/api/event` 打点，属第三方追踪；隐私页第 4 节"Some games may be hosted by third parties"已覆盖此情形，无需额外改隐私文案。来源字段仍必须指向官方 itch 页，不能拿镜像域名当 `source_url`（镜像站自述是第三方聚合、素材归原作者）。
+- 这一类"直嵌"与上面"CDN 自托管"互不影响：自托管清单不要把第三方直嵌的 slug 加进去；`games.iframe_url` 是否指向 `cdn.playbloo.net` 仍是区分两种模式的唯一依据。
+
 # 部署与缓存纪律
 
 - 唯一部署路径是 push → Cloudflare Workers Builds 自动构建部署（Build command `npm run build:cloudflare`，Deploy command 在 CF Dashboard 维护）。**未经用户明确指令，不得在本地执行任何部署到 Cloudflare 的命令**，包括 `npm run deploy`、`npm run deploy:rclone`、`npx wrangler deploy`、`npx opennextjs-cloudflare deploy/upload` 等（2026-11-18 用户明令）。
