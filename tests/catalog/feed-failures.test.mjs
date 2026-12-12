@@ -72,7 +72,8 @@ function setup() {
     if (name === '@/lib/constants') return { LANDING_PAGE_SIZE: 36 };
     if (name === '@/lib/discovery-data') return {
       HOME_GAME_CARD_FIELDS: 'card-fields', LEGACY_GAME_CARD_FIELDS: 'legacy-fields', PUBLIC_GAME_CARD_FIELDS: 'public-fields',
-      normalizePublicGameCards: (rows) => rows,
+      // Like the real helper: every card leaves with a categories array.
+      normalizePublicGameCards: (rows) => rows.map((row) => ({ ...row, categories: [] })),
     };
     if (name === '@/lib/category-data') return { getCategory: async () => null, getCategoryGames: async () => ({ games: [] }) };
     if (name === '@/lib/priority-pages') return { HOME_PICKS: PICKS };
@@ -137,10 +138,14 @@ test('the weekly additions count is not kept when its query fails', async () => 
   assert.equal(queryCount(app), requests);
 });
 
+/** What matters about a pick: the card the row renders. */
+const brief = (games) => games.map(({ slug, title, categories }) => ({ slug, title, categories }));
+
 test('the curated picks are served from the cache until they change', async () => {
   const app = setup();
   app.state.homePicks = { data: [{ position: 1, blurb: 'Curated', game: card('new-1') }], error: null };
-  assert.deepEqual(plain(await app.home.getHomePickGames()), [{ slug: 'new-1', title: 'NEW-1', thumbnail_url: '/new-1.webp', blurb: 'Curated' }]);
+  // Each pick carries the fields a game card renders, not just a title and a cover.
+  assert.deepEqual(brief(await app.home.getHomePickGames()), [{ slug: 'new-1', title: 'NEW-1', categories: [] }]);
   const requests = queryCount(app);
   await app.home.getHomePickGames();
   assert.equal(queryCount(app), requests);
@@ -158,9 +163,9 @@ test('an emptied curated list stays empty instead of falling back', async () => 
 test('a missing picks table shows the published static picks in list order', async () => {
   const app = setup();
   app.state.homePicks = { data: null, error: { code: 'PGRST205', message: "Could not find the table 'public.home_picks' in the schema cache" } };
-  assert.deepEqual(plain(await app.home.getHomePickGames()), [
-    { slug: 'b', title: 'B', thumbnail_url: '/b.webp', blurb: 'B first' },
-    { slug: 'a', title: 'A', thumbnail_url: '/a.webp', blurb: 'A second' },
+  assert.deepEqual(brief(await app.home.getHomePickGames()), [
+    { slug: 'b', title: 'B', categories: [] },
+    { slug: 'a', title: 'A', categories: [] },
   ]);
   assert.equal(app.errors.length, 0, 'the expected pre-migration state is not an error');
   const requests = queryCount(app);
@@ -180,7 +185,8 @@ test('a failed picks read is not kept; the next render reads again', async () =>
 
   app.state.failing.clear();
   app.state.homePicks = { data: [{ position: 1, blurb: 'Curated', game: card('new-1') }], error: null };
-  assert.equal((await app.home.getHomePickGames())[0].blurb, 'Curated');
+  // The editor's blurb is kept in the admin, not returned for the cards.
+  assert.deepEqual(brief(await app.home.getHomePickGames()), [{ slug: 'new-1', title: 'NEW-1', categories: [] }]);
   const requests = queryCount(app);
   await app.home.getHomePickGames();
   assert.equal(queryCount(app), requests, 'the recovered list is cached');

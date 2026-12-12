@@ -1,22 +1,15 @@
 import { HomeRail } from "./HomeRail";
-import Image from "next/image";
-import Link from "next/link";
+import { GameCard, type GameCardGame } from "@/components/games/GameCard";
 import { Sparkles } from "lucide-react";
-import { CoverFallback } from "@/components/games/CoverFallback";
-import { cdnCoverUrl, shouldBypassImageOptimization } from "@/lib/game-utils";
-import type { HomePickGame } from "@/lib/home-feeds";
 
 /**
- * "Featured games" banner under the trending row (CrazyGames-style): the
- * curated editorial picks as a horizontal strip of large covers with their
- * blurb. Rendered in the order the page passes — the admin's home_picks
- * positions, possibly reordered by the page's first-screen dedup. Stays an
- * editorial module — the top bar handles slot curation, this strip is the
- * week's hand-written recommendations.
+ * "Featured games": the editors' picks as the third homepage row, after New
+ * games and Trending now. The cards are the ones every other row uses, so a
+ * game looks the same wherever it appears. The page passes them in display
+ * order — see `composeHomeRows` for which picks are shown and what stands in.
  */
-export function HomePicks({ games }: { games: HomePickGame[] }) {
+export function HomePicks({ games }: { games: GameCardGame[] }) {
   if (!games.length) return null;
-  const picks = games;
 
   return (
     <section aria-labelledby="home-picks-heading" className="home-row">
@@ -25,32 +18,12 @@ export function HomePicks({ games }: { games: HomePickGame[] }) {
           <Sparkles className="home-row-title-icon" aria-hidden="true" />
           Featured games
         </h2>
-        <p className="home-row-note">Hand-picked by the editors</p>
       </div>
       <HomeRail label="featured games">
-        {picks.map((pick) => (
-          <Link key={pick.slug} href={`/game/${pick.slug}`} prefetch={false} aria-label={`View ${pick.title}`}
-            className="home-pick-card group relative flex shrink-0 flex-col overflow-hidden rounded-xl border bg-card transition-[border-color,box-shadow] duration-150 hover:border-primary/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none">
-            <span className="relative block aspect-[16/10] overflow-hidden bg-muted" aria-hidden="true">
-              {pick.thumbnail_url ? (
-                <Image
-                  src={cdnCoverUrl(pick.thumbnail_url) || pick.thumbnail_url}
-                  alt=""
-                  fill
-                  loading="lazy"
-                  unoptimized={shouldBypassImageOptimization(pick.thumbnail_url)}
-                  className="object-cover transition-transform duration-200 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:transform-none"
-                  sizes="(max-width: 640px) 80vw, 260px"
-                />
-              ) : (
-                <CoverFallback title={pick.title} />
-              )}
-            </span>
-            <span className="flex min-w-0 flex-col gap-0.5 p-3">
-              <span className="truncate text-sm font-bold transition-colors group-hover:text-primary">{pick.title}</span>
-              {pick.blurb && <span className="line-clamp-2 text-xs leading-snug text-muted-foreground">{pick.blurb}</span>}
-            </span>
-          </Link>
+        {games.map((game) => (
+          <div className="home-row-item" key={game.id}>
+            <GameCard game={game} overlayMeta />
+          </div>
         ))}
       </HomeRail>
     </section>

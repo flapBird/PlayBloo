@@ -60,6 +60,13 @@ farflung 特例（2026-12-10 上架）：首款“第三方商业网站整站镜
 - **已删除游戏由 410 名单应答。** 删除游戏后运行 `node scripts/build-removed-games.mjs --add <slug>`，把变更后的 `src/lib/removed-game-slugs.json` 与 `scripts/removed-games.extra.json` 一并提交。名单只增不减（以已提交名单为基线）：不要手工删名单里的 slug，游戏恢复时构建会自动剔除。
 - **读 `searchParams` 的列表页不会进 ISR**（`/search`、`/new-games`、`/popular`、`/trending`、`/recently-released`、`/tag/<slug>`）：页面上的 `revalidate` 无效，每个请求都渲染。Workers Cache 开启后由边缘缓存兜住不带参数的地址，白名单在 `src/worker/edge-cache-policy.ts`，逐个评审后才能加；要彻底解决需改成路径分页（同分类页）。
 
+# 首页各排约定（2026-12-13）
+
+- 顺序：顶部横排 → New games → Trending now → Featured games → 两个分类排 → Recently released → Playable right here → Guides。New games 在最前：它是唯一会随入库变化的一排（热门一排曾三个多星期没有换过），而顶部横排已经承担了“最热”。
+- **前三排不重复。** New games、Trending now、Featured games 各自跳过上面已出现的游戏，从顶部横排首屏可见的 10 个封面算起。规则和分类排的门槛（至少 8 个）都在 `src/lib/home-layout.ts` 的 `composeHomeRows`，测试在 `tests/catalog/home-layout.test.mjs`。要改各排的内容或顺序就改这个函数并跑测试，不要在 `page.tsx` 里另写过滤。此前 Featured games 的 12 个精选里有 8 个已经出现在上面的两排或顶部横排里。
+- Featured games：让位的精选留下的空位，由可站内游玩的游戏按游玩量补上，所以这一排的长度等于编辑名单的长度。卡片与其它排完全相同，**标题下不放文字，标题旁也不放说明**（用户 2026-12-13 明确要求：占空间），页面上看不出哪些是编辑选的、哪些是补位的。编辑为精选写的推荐语只作为备注留在后台 `/admin/picks`，首页不显示。
+- 已知未处理：Playable right here 与 Featured games 的补位来自同一个名单，仍会重复；Recently released 与 New games 也可能重复。分类排沿用旧规则（只跳过顶部横排和 Trending now），所以仍可能与 New games、Featured games 重复（2026-12-13 实测：Drift Rush 同在 Featured games 与 Simulation games，Insomnia、Kingdom Of Marionettes 同在 New games 与 Horror games）；要一并去掉，在 `composeHomeRows` 里把这两排也加进分类排跳过的名单即可，先确认两个分类排过滤后仍有至少 8 个。
+
 # 部署与缓存纪律
 
 - 唯一部署路径是 push → Cloudflare Workers Builds 自动构建部署（Build command `npm run build:cloudflare`，Deploy command 在 CF Dashboard 维护）。**未经用户明确指令，不得在本地执行任何部署到 Cloudflare 的命令**，包括 `npm run deploy`、`npm run deploy:rclone`、`npx wrangler deploy`、`npx opennextjs-cloudflare deploy/upload` 等（2026-11-18 用户明令）。

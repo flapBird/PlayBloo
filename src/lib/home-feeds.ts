@@ -25,7 +25,8 @@ const PLAYABLE_ROW_LIMIT = 60;
 const TRENDING_LIMIT = 40;
 
 const FEED_LIMITS: Record<HomeFeedSort, number> = {
-  newest: ROW_LIMIT,
+  // Spare games for the ones the top bar already shows (see composeHomeRows).
+  newest: ROW_LIMIT + 10,
   trending: TRENDING_LIMIT,
   released: ROW_LIMIT,
   instant: PLAYABLE_ROW_LIMIT,
@@ -140,14 +141,6 @@ export async function getHomeContent() {
   return { feeds: { newest, trending, released, instant } satisfies HomeFeeds, topBar, spotlights };
 }
 
-/** One row per "Featured games" pick: just enough to render its card. */
-export interface HomePickGame {
-  slug: string;
-  title: string;
-  thumbnail_url: string | null;
-  blurb: string;
-}
-
 /**
  * The "Featured games" strip is admin-curated via the home_picks table
  * (position + blurb per game, edited at /admin/picks). Until the migration
@@ -157,6 +150,12 @@ export interface HomePickGame {
  * A failed read throws out of the cached function, so it is not kept for the
  * two hours a result is good for; `getHomePickGames` catches it and shows the
  * static list for that one render.
+ *
+ * The result is the editors' list as written. Which of the picks are shown,
+ * and what fills the strip beside them, is decided per render by
+ * `composeHomeRows`: a pick that another row already shows gives way. The
+ * blurb is not sent to the homepage — the cards carry no text, like every
+ * other row (2026-12-13); it stays in the admin as the editors' note.
  */
 function isMissingTable(error: unknown): boolean {
   const code = (error as { code?: string }).code;
@@ -164,52 +163,61 @@ function isMissingTable(error: unknown): boolean {
   return code === "PGRST205" || /schema cache|does not exist|Could not find the table/i.test(text);
 }
 
-type HomePickRow = { blurb: string | null; game: unknown };
-type PickGameRow = { slug: string; title: string; thumbnail_url: string | null };
+type HomePickRow = { game: unknown };
 
-/** One entry per curated row, in the admin's order. */
-function curatedPickGames(rows: HomePickRow[]): HomePickGame[] {
+/** A pick as the admin entered it; an unpublished game has no row to embed and is left out. */
+function editorPicks(rows: HomePickRow[]): GameCardGame[] {
   return rows.flatMap((row) => {
     const game = Array.isArray(row.game) ? row.game[0] : row.game;
-    if (!game || typeof game !== "object") return [];
-    const value = game as PickGameRow;
-    return [{ slug: value.slug, title: value.title, thumbnail_url: value.thumbnail_url, blurb: row.blurb || "" }];
+    return game && typeof game === "object" ? normalizePublicGameCards([game]) : [];
   });
 }
 
 /** The static picks that are still published, in the list's own order. */
-function staticPickGames(games: PickGameRow[] | null): HomePickGame[] {
-  const bySlug = new Map((games || []).map((game) => [game.slug, game]));
+function staticPicks(games: GameCardGame[]): GameCardGame[] {
+  const bySlug = new Map(games.map((game) => [game.slug, game]));
   return HOME_PICKS.flatMap((pick) => {
     const game = bySlug.get(pick.slug);
-    return game ? [{ slug: game.slug, title: game.title, thumbnail_url: game.thumbnail_url, blurb: pick.blurb }] : [];
+    return game ? [game] : [];
   });
 }
 
-const loadHomePickGames = unstable_cache(async (): Promise<HomePickGame[]> => {
+/** The card fields of the static picks; null when the read failed. */
+async function readStaticPickGames(supabase: ReturnType<typeof createAdminClient>): Promise<GameCardGame[] | null> {
+  const { data, error } = await supabase
+    .from("games")
+    .select(HOME_GAME_CARD_FIELDS)
+    .eq("is_published", true)
+    .in("slug", HOME_PICKS.map((pick) => pick.slug))
+    .abortSignal(AbortSignal.timeout(queryTimeout(5000)));
+  if (error) {
+    console.error("Could not load static home pick games:", error);
+    return null;
+  }
+  return normalizePublicGameCards(data);
+}
+
+const PICKS_SELECT = `position, game:games(${HOME_GAME_CARD_FIELDS})`;
+
+const loadHomePickGames = unstable_cache(async (): Promise<GameCardGame[]> => {
   const supabase = createAdminClient();
   const { data, error } = await supabase
     .from("home_picks")
-    .select("position, blurb, game:games(slug, title, thumbnail_url)")
+    .select(PICKS_SELECT)
     .order("position", { ascending: true });
   if (!error) {
     // A successful read returning [] means the admin emptied the list.
-    return curatedPickGames((data || []) as HomePickRow[]);
+    return editorPicks((data || []) as unknown as HomePickRow[]);
   }
   // A missing table (migration 00013 not applied) is the expected state
   // until /admin/picks curation goes live; anything else is a failure.
   if (!isMissingTable(error)) throw error;
-  const { data: games, error: gamesError } = await supabase
-    .from("games")
-    .select("slug, title, thumbnail_url")
-    .eq("is_published", true)
-    .in("slug", HOME_PICKS.map((pick) => pick.slug))
-    .abortSignal(AbortSignal.timeout(queryTimeout(5000)));
-  if (gamesError) throw gamesError;
-  return staticPickGames(games as PickGameRow[] | null);
+  const games = await readStaticPickGames(supabase);
+  if (!games) throw new Error("Could not load the static home picks");
+  return staticPicks(games);
 }, ["home-picks-db-v1"], { revalidate: 7200, tags: ["home-picks", "public-recommendations"] });
 
-export async function getHomePickGames(): Promise<HomePickGame[]> {
+export async function getHomePickGames(): Promise<GameCardGame[]> {
   try {
     return await loadHomePickGames();
   } catch (error) {
@@ -219,19 +227,8 @@ export async function getHomePickGames(): Promise<HomePickGame[]> {
 }
 
 /** The static picks for one render, when the curated list cannot be read. */
-async function fallbackHomePickGames(): Promise<HomePickGame[]> {
-  try {
-    const supabase = createAdminClient();
-    const { data, error } = await supabase
-      .from("games")
-      .select("slug, title, thumbnail_url")
-      .eq("is_published", true)
-      .in("slug", HOME_PICKS.map((pick) => pick.slug))
-      .abortSignal(AbortSignal.timeout(queryTimeout(5000)));
-    if (error) throw error;
-    return staticPickGames(data as PickGameRow[] | null);
-  } catch (error) {
-    console.error("Could not load static home pick games:", error);
-    return [];
-  }
+async function fallbackHomePickGames(): Promise<GameCardGame[]> {
+  const supabase = createAdminClient();
+  const games = await readStaticPickGames(supabase);
+  return games ? staticPicks(games) : [];
 }

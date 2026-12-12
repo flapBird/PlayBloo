@@ -109,7 +109,7 @@ export default function AdminHomePicks() {
     if (!res.ok) {
       setNotice({ kind: "error", text: json.error || "Save failed" });
     } else {
-      setNotice({ kind: "ok", text: "Saved. The Featured games strip refreshes right away (blurb shows under the title)." });
+      setNotice({ kind: "ok", text: "Saved. The Featured games strip refreshes right away." });
       await loadPicks();
     }
     setSaving(false);
@@ -120,8 +120,9 @@ export default function AdminHomePicks() {
       <div>
         <h1 className="flex items-center gap-2 text-2xl font-bold"><Sparkles className="h-6 w-6" /> Home Picks</h1>
         <p className="text-sm text-muted-foreground">
-          Curate the homepage “Featured games” strip: up to {PICK_COUNT} ordered picks, each with a one-line editorial
-          blurb shown under the title. Unfilled positions don&apos;t render, unpublished games stay hidden.
+          Curate the homepage “Featured games” strip: up to {PICK_COUNT} ordered picks. A pick that is already on screen in
+          a row above gives way to another game playable on PlayBloo. The blurb is a note for editors; it is not shown on
+          the homepage. Unfilled positions don&apos;t render, unpublished games stay hidden.
         </p>
       </div>
 
@@ -170,7 +171,7 @@ export default function AdminHomePicks() {
                   <Input
                     value={pick.blurb}
                     maxLength={120}
-                    placeholder="One-line hook shown under the title — e.g. “Drive carefully: the egg is very fragile.”"
+                    placeholder="Note for editors, not shown on the homepage — e.g. “Drive carefully: the egg is very fragile.”"
                     onChange={(e) => setBlurb(i, e.target.value)}
                   />
                   <p className="mt-1 text-xs text-muted-foreground">{pick.blurb.length}/120 characters</p>
