@@ -1,0 +1,196 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { test } from 'node:test';
+import vm from 'node:vm';
+import ts from 'typescript';
+
+const compile = async (path) => ts.transpileModule(
+  await readFile(new URL(`../../src/${path}.ts`, import.meta.url), 'utf8'),
+  { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } },
+).outputText;
+const landingCode = await compile('lib/landing-feeds');
+const homeCode = await compile('lib/home-feeds');
+
+const card = (slug) => ({ id: slug, slug, title: slug.toUpperCase(), thumbnail_url: `/${slug}.webp` });
+const CATALOGUE = [card('a'), card('b'), card('hidden')];
+const PICKS = [{ slug: 'b', blurb: 'B first' }, { slug: 'a', blurb: 'A second' }, { slug: 'hidden', blurb: 'Unpublished' }];
+
+/**
+ * A PostgREST-shaped client. Every await on a query is counted, so a test can
+ * tell a cached read from one that went back to the database.
+ */
+function setup() {
+  const state = { failing: new Set(), homePicks: { data: [], error: null } };
+  const calls = [];
+  const errors = [];
+  const cacheOptions = [];
+  const store = new Map();
+  const run = (name, rows) => {
+    calls.push(name);
+    return state.failing.has(name)
+      ? { data: null, error: { code: '57014', message: 'canceling statement due to statement timeout' }, count: null }
+      : rows;
+  };
+  const client = {
+    from(table) {
+      let columns = '', slugs = null, range = null;
+      const query = {
+        select(value) { columns = value; return query; },
+        eq() { return query; },
+        in(_column, values) { slugs = values; return query; },
+        order() { return query; },
+        range(from, to) { range = [from, to]; return query; },
+        abortSignal() { return query; },
+        then(resolve, reject) {
+          let rows;
+          if (table === 'home_picks') rows = run('home_picks', state.homePicks);
+          else if (table === 'games' && slugs) rows = run('pick-games', { data: CATALOGUE.filter(game => slugs.includes(game.slug) && game.slug !== 'hidden'), error: null });
+          else rows = run(`games:${columns}:${range?.[0]}`, { data: [card('new-1'), card('new-2')], error: null, count: 2 });
+          return Promise.resolve(rows).then(resolve, reject);
+        },
+      };
+      // The chainable builders that never change what the mock returns.
+      for (const name of ['not', 'lte', 'gte', 'limit']) query[name] = () => query;
+      return query;
+    },
+  };
+  const require = (name) => {
+    if (name === 'server-only') return {};
+    // Like Next.js: an entry is found by its key parts (so a function that is
+    // created per call still shares it), a resolved value is kept and an error
+    // thrown is not.
+    if (name === 'next/cache') return { unstable_cache(fn, keyParts, options) {
+      cacheOptions.push(options);
+      const key = JSON.stringify(keyParts);
+      return async () => {
+        if (!store.has(key)) store.set(key, await fn());
+        return store.get(key);
+      };
+    } };
+    if (name === '@/lib/supabase/admin') return { createAdminClient: () => client };
+    if (name === '@/lib/query-timeout') return { queryTimeout: (ms) => ms };
+    if (name === '@/lib/constants') return { LANDING_PAGE_SIZE: 36 };
+    if (name === '@/lib/discovery-data') return {
+      HOME_GAME_CARD_FIELDS: 'card-fields', LEGACY_GAME_CARD_FIELDS: 'legacy-fields', PUBLIC_GAME_CARD_FIELDS: 'public-fields',
+      normalizePublicGameCards: (rows) => rows,
+    };
+    if (name === '@/lib/category-data') return { getCategory: async () => null, getCategoryGames: async () => ({ games: [] }) };
+    if (name === '@/lib/priority-pages') return { HOME_PICKS: PICKS };
+    throw new Error(`Unexpected import ${name}`);
+  };
+  const load = (code) => {
+    const exports = {};
+    vm.runInNewContext(code, { exports, require, AbortSignal, Promise, console: { error: (...args) => errors.push(args), warn() {} } });
+    return exports;
+  };
+  return { ...load(landingCode), home: load(homeCode), state, calls, errors, cacheOptions };
+}
+const plain = (value) => JSON.parse(JSON.stringify(value));
+const queryCount = (app) => app.calls.length;
+
+test('each ranking is reused for as long as its page declares', async () => {
+  const app = setup();
+  for (const sort of ['new', 'popular', 'released']) {
+    await app.getCachedLandingPage(sort, 1);
+    assert.deepEqual(plain(app.cacheOptions.at(-1)), { revalidate: 3600, tags: ['public-recommendations'] }, sort);
+  }
+  await app.getCachedLandingPage('trending', 1);
+  assert.deepEqual(plain(app.cacheOptions.at(-1)), { revalidate: 1800, tags: ['public-recommendations'] });
+  await app.getCachedRecentAdditions();
+  assert.deepEqual(plain(app.cacheOptions.at(-1)), { revalidate: 1800, tags: ['public-recommendations'] });
+});
+
+test('a failed ranking query is reported once and not kept; the next visit retries', async () => {
+  const app = setup();
+  app.state.failing.add('games:card-fields:0');
+  app.state.failing.add('games:legacy-fields:0');
+  assert.deepEqual(plain(await app.getCachedLandingPage('new', 1)), { games: [], total: 0, failed: true });
+  assert.deepEqual(plain(await app.getCachedLandingPage('new', 1)), { games: [], total: 0, failed: true });
+  assert.equal(queryCount(app), 4, 'both attempts hit the database again');
+  assert.equal(app.errors.length, 2);
+
+  app.state.failing.clear();
+  const feed = await app.getCachedLandingPage('new', 1);
+  assert.equal(feed.failed, false);
+  assert.equal(feed.total, 2);
+  const requests = queryCount(app);
+  assert.deepEqual(plain(await app.getCachedLandingPage('new', 1)), plain(feed));
+  assert.equal(queryCount(app), requests, 'a successful page is cached');
+});
+
+test('each ranking and page number is its own entry', async () => {
+  const app = setup();
+  await app.getCachedLandingPage('new', 1);
+  await app.getCachedLandingPage('popular', 1);
+  await app.getCachedLandingPage('new', 2);
+  assert.equal(queryCount(app), 3);
+});
+
+test('the weekly additions count is not kept when its query fails', async () => {
+  const app = setup();
+  app.state.failing.add('games:id:undefined');
+  assert.deepEqual(plain(await app.getCachedRecentAdditions()), { weekCount: 0 });
+  app.state.failing.clear();
+  assert.deepEqual(plain(await app.getCachedRecentAdditions()), { weekCount: 2 });
+  const requests = queryCount(app);
+  await app.getCachedRecentAdditions();
+  assert.equal(queryCount(app), requests);
+});
+
+test('the curated picks are served from the cache until they change', async () => {
+  const app = setup();
+  app.state.homePicks = { data: [{ position: 1, blurb: 'Curated', game: card('new-1') }], error: null };
+  assert.deepEqual(plain(await app.home.getHomePickGames()), [{ slug: 'new-1', title: 'NEW-1', thumbnail_url: '/new-1.webp', blurb: 'Curated' }]);
+  const requests = queryCount(app);
+  await app.home.getHomePickGames();
+  assert.equal(queryCount(app), requests);
+});
+
+test('an emptied curated list stays empty instead of falling back', async () => {
+  const app = setup();
+  app.state.homePicks = { data: [], error: null };
+  assert.deepEqual(await app.home.getHomePickGames(), []);
+  const requests = queryCount(app);
+  assert.deepEqual(await app.home.getHomePickGames(), []);
+  assert.equal(queryCount(app), requests);
+});
+
+test('a missing picks table shows the published static picks in list order', async () => {
+  const app = setup();
+  app.state.homePicks = { data: null, error: { code: 'PGRST205', message: "Could not find the table 'public.home_picks' in the schema cache" } };
+  assert.deepEqual(plain(await app.home.getHomePickGames()), [
+    { slug: 'b', title: 'B', thumbnail_url: '/b.webp', blurb: 'B first' },
+    { slug: 'a', title: 'A', thumbnail_url: '/a.webp', blurb: 'A second' },
+  ]);
+  assert.equal(app.errors.length, 0, 'the expected pre-migration state is not an error');
+  const requests = queryCount(app);
+  await app.home.getHomePickGames();
+  assert.equal(queryCount(app), requests, 'the static list is the stable answer and is cached');
+});
+
+test('a failed picks read is not kept; the next render reads again', async () => {
+  const app = setup();
+  app.state.failing.add('home_picks');
+  // The static list stands in for that one render, so the strip is never blank.
+  assert.equal((await app.home.getHomePickGames()).length, 2);
+  assert.equal(app.errors.length, 1);
+  assert.equal(queryCount(app), 2, 'curated read, then the static stand-in');
+  assert.equal((await app.home.getHomePickGames()).length, 2);
+  assert.equal(queryCount(app), 4, 'the failure was not cached');
+
+  app.state.failing.clear();
+  app.state.homePicks = { data: [{ position: 1, blurb: 'Curated', game: card('new-1') }], error: null };
+  assert.equal((await app.home.getHomePickGames())[0].blurb, 'Curated');
+  const requests = queryCount(app);
+  await app.home.getHomePickGames();
+  assert.equal(queryCount(app), requests, 'the recovered list is cached');
+});
+
+test('when even the static list cannot be read the strip is empty for one render', async () => {
+  const app = setup();
+  app.state.failing.add('home_picks').add('pick-games');
+  assert.deepEqual(plain(await app.home.getHomePickGames()), []);
+  app.state.failing.clear();
+  app.state.homePicks = { data: [{ position: 1, blurb: 'Curated', game: card('new-1') }], error: null };
+  assert.equal((await app.home.getHomePickGames()).length, 1);
+});

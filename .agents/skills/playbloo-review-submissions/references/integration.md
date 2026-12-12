@@ -72,6 +72,8 @@
 - 当前 `src/app/sitemap.ts` 已按稳定 ID、每页 500 条读取所有公开游戏；不可退回单次默认上限查询。游戏 `lastModified=updated_at`；分类/标签/系列按当前门槛及关联动态决定。未来新增更多数据时也检查其余表/关卡查询的分页边界。
 - 验证新增正式 URL、lastmod 等于实际首次上线，未发布草稿排除，所有未动老游戏 lastmod 与基线一致。若本轮明确下架/删除，额外检查其游戏及依赖关卡 URL、分类/标签/系列门槛；当前 level 查询未显式过滤父游戏发布状态，不能假定 join 会自动排除。不要借审核旧投稿擅自下架历史游戏。
 - 服务角色直写不触发 Next 缓存失效。当前 submission `approve` 使用 literal `revalidatePath('/sitemap.xml')`；games API helper 给具体地址也传 `'page'`，在本次所用 Next 版本存在失效 tag 不匹配，不能假定任意保存游戏都会刷掉 sitemap。具体 literal 地址省略 type，动态路由 pattern 才按对应类型处理；先复查本地版本与源码再修改缓存实现。
+- **直写后的失效入口（2026-12-12 起）**：`node scripts/revalidate-site.mjs --games <slug,...>`，用 `.env.local` 的 `SUPABASE_SERVICE_ROLE_KEY`（或 `REVALIDATE_SECRET`）对时间戳做 HMAC 签名后调用 `POST /api/admin/revalidate`，无需后台会话。它按当前 Next 版本的标签格式失效：每个游戏页的 pathname 标签，加上首页、分类、搜索、sitemap 共用的目录标签。默认 `stale` 模式（访客拿旧页、后台重渲染）；需要下一次访问即正确时加 `--now`。调用失败要如实报告：此时新内容最长 24 小时后才可见。
+- 发布成功后的收尾顺序：数据侧核验 → 调用上面的失效脚本 → 再查线上页面与 XML；脚本未成功前查到旧页面属于预期，不是失败。
 - 优先使用现有已认证管理失效路径；没有可用会话时记录限制，不能把密钥传给浏览器、临时开放刷新接口、创建假游戏来触发失效，或自动部署来刷缓存。
 - 分开保存线上详情、线上 XML 和本地构建证据：本地通过不代表线上缓存已更新。有限次数复查仍旧缓存时准确报告，不反复盲刷或修改老游戏时间。
 - 内容入库后按变更运行适当验证；需要构建时 `npm run build`。若改了 sitemap，运行现有分页测试 `node --test tests/sitemap/pagination.test.mjs` 及目标 lint。创建此 skill 本身只需脚本/结构验证，不因此重新构建或审核生产队列。

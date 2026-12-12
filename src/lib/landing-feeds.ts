@@ -51,35 +51,43 @@ export interface LandingFeed {
   failed: boolean;
 }
 
+/**
+ * How long each ranking's query is reused: the life its page declares (one
+ * hour; half an hour for trending). A shorter life here re-renders the page
+ * that much sooner, whatever the page itself says.
+ */
+const LANDING_REVALIDATE: Record<LandingSort, number> = { new: 3600, popular: 3600, trending: 1800, released: 3600 };
+
+const FAILED_FEED: LandingFeed = { games: [], total: 0, failed: true };
+
 export const getCachedLandingPage = (sort: LandingSort, page: number) =>
   unstable_cache(async (): Promise<LandingFeed> => {
     const from = (page - 1) * LANDING_PAGE_SIZE;
-    try {
-      let result = await buildQuery(sort, HOME_GAME_CARD_FIELDS, true).range(from, from + LANDING_PAGE_SIZE - 1);
-      // Preserve support for catalogs without the optional discovery migration.
-      if (result.error) {
-        result = await buildQuery(sort, LEGACY_GAME_CARD_FIELDS, true).range(from, from + LANDING_PAGE_SIZE - 1);
-      }
-      if (result.error) throw result.error;
-      return { games: normalizePublicGameCards(result.data), total: result.count || 0, failed: false };
-    } catch (error) {
-      console.error(`Could not load ${sort} landing page ${page}:`, error);
-      return { games: [], total: 0, failed: true };
+    let result = await buildQuery(sort, HOME_GAME_CARD_FIELDS, true).range(from, from + LANDING_PAGE_SIZE - 1);
+    // Preserve support for catalogs without the optional discovery migration.
+    if (result.error) {
+      result = await buildQuery(sort, LEGACY_GAME_CARD_FIELDS, true).range(from, from + LANDING_PAGE_SIZE - 1);
     }
-  }, ["landing-page-v2", sort, String(page)], { revalidate: 900, tags: ["public-recommendations"] })();
+    // Thrown, not returned: a failed query must not be kept for the hour.
+    if (result.error) throw result.error;
+    return { games: normalizePublicGameCards(result.data), total: result.count || 0, failed: false };
+  }, ["landing-page-v2", sort, String(page)], { revalidate: LANDING_REVALIDATE[sort], tags: ["public-recommendations"] })()
+    .catch((error: unknown): LandingFeed => {
+      console.error(`Could not load ${sort} landing page ${page}:`, error);
+      return FAILED_FEED;
+    });
 
 /** Weekly additions count used in the Trending page's editorial section. */
 export const getCachedRecentAdditions = () =>
   unstable_cache(async () => {
-    try {
-      const since = new Date(Date.now() - 7 * 86_400_000).toISOString();
-      const { count, error } = await createAdminClient()
-        .from("games").select("id", { count: "exact", head: true })
-        .eq("is_published", true).gte("created_at", since);
-      if (error) throw error;
-      return { weekCount: count || 0 };
-    } catch (error) {
+    const since = new Date(Date.now() - 7 * 86_400_000).toISOString();
+    const { count, error } = await createAdminClient()
+      .from("games").select("id", { count: "exact", head: true })
+      .eq("is_published", true).gte("created_at", since);
+    if (error) throw error;
+    return { weekCount: count || 0 };
+  }, ["landing-recent-additions-v2"], { revalidate: LANDING_REVALIDATE.trending, tags: ["public-recommendations"] })()
+    .catch((error: unknown) => {
       console.error("Could not load recent additions:", error);
       return { weekCount: 0 };
-    }
-  }, ["landing-recent-additions-v2"], { revalidate: 900, tags: ["public-recommendations"] })();
+    });

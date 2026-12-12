@@ -144,7 +144,12 @@ async function fetchGuideRows(): Promise<GuideTopic[]> {
   return ((topics.data ?? []) as GuideTopicRow[]).map((row) => toTopic(row, articlesByTopic.get(row.id) ?? []));
 }
 
-const cachedGuideRows = unstable_cache(fetchGuideRows, ["guides-content-v1"], { revalidate: 3600, tags: ["guides-content"] });
+// The TTL has to stay at or above the longest page TTL on the site (86400s):
+// the root layout reads this entry, and Next.js lowers a whole route's
+// revalidate to the shortest data-cache TTL it touched while rendering. At
+// 3600s this one read silently capped every page on the site to an hourly
+// regeneration, whatever `revalidate` the route declared.
+const cachedGuideRows = unstable_cache(fetchGuideRows, ["guides-content-v1"], { revalidate: 86400, tags: ["guides-content"] });
 
 // Degrade loudly instead of 500-ing the whole site: the search index reads
 // through the root layout, so an uncaught DB error would take down every

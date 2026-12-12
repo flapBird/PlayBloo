@@ -31,7 +31,7 @@
 - 字段惯例（对照 death-spiral 等既有 itch 行）：`external_url=source_url=original_game_url=itch_url`；`platforms=["browser"]`（TEXT[]）；`screenshots` 为 URL 字符串数组（≤6 张，347x500 的即可）；`sources=[{url,type:"itch.io",verifiedAt:"YYYY-MM-DD"}]`；`cover_url`/`publisher`/`steam_url` 存空串；`iframe_url` 空 = 外链游玩模式（GameIframe 出"Play Here/External"按钮由 iframe_url 有无决定）。
 - 分类只绑 `game_categories`（tags 表为空、既有 itch 游戏都没绑标签）。可用 slug：action, adventure, arcade, board-game, card, casual, clicker, driving, educational, fighting, horror, idle, multiplayer, music, platformer, puzzle, racing, rpg, shooting, simulation, sports, strategy, survival, trivia。
 - **`game_updates` 表是 Updates 模块的数据源**，导入流程不写它就永远没数据（前台组件空数据直接不渲染）。每款游戏写一条 `title="Added to PlayBloo"`，`published_at` 用入库时间。
-- 写完 `games` 后页面 5 分钟内出现（ISR `revalidate=300`，新 slug 无缓存首访即生成）；sitemap 1 小时刷新；详情页"相关游戏"来自 30 分钟的 `unstable_cache` 推荐池（key `public-recommendation-pool-v2`），改库后这部分最长滞后 30 分钟，别当成 bug。
+- 直写 `games` 后站点不会自动感知：首页、分类页、sitemap、详情页的数据缓存是 24 小时（2026-12-12 起，此前因根布局的数据缓存每小时过期，实际表现为 1 小时）。收尾必须跑 `node scripts/revalidate-site.mjs --games <slug,...>`（见 SKILL.md 第 6 节）；没跑的后果是新内容最长滞后 24 小时，别当成 bug 去反复刷新。
 
 ## 4. 封面镜像与图片管道
 
@@ -49,7 +49,7 @@
 
 ## 5. 站点架构备忘（影响导入决策）
 
-- 详情页预渲染上限 500（`generateStaticParams`），`revalidate=300`；数据改动后最快 5 分钟反映（后台刷新，访客无感）。
+- 详情页预渲染最近 1500 款（`generateStaticParams`），`revalidate=86400`；后台编辑通过标签失效即时反映，直写数据库的改动要靠 `scripts/revalidate-site.mjs`（见上）。
 - `/api/stats`（view/play/external_click 计数）是 5 秒延迟的 fire-and-forget，devtools 里 2s+ 属正常（serverless 冷启动+跨境），不影响渲染。
 - 测站点性能时区分：源站（看 `x-vercel-cache`） vs 线路（国内到 CF/Vercel 晚高峰可能极差，TCP 握手 0.3-0.5s 但 TLS/传输波动 0.6s→60s+）。源站缓存命中还慢 = 线路问题，改代码没用。
 - git 规则：本轮改动完成后 commit（不 push，除非用户要求）；skill/脚本入库到 `.agents/skills/`。

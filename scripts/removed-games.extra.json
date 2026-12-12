@@ -1,0 +1,11 @@
+{
+  "note": "Game slugs removed outside the dated clean-ups under reports/deleted-games-backup-*/. Add one with: node scripts/build-removed-games.mjs --add <slug>. The proxy answers 410 for every slug in src/lib/removed-game-slugs.json, which this file feeds after any game that still exists in the database is left out.",
+  "slugs": [
+    "and-hopes-for-all",
+    "bone-scrambler",
+    "feed-the-ai",
+    "increvengeance",
+    "pixel-orbit",
+    "spin-the-squid"
+  ]
+}

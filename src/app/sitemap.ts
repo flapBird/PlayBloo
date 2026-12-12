@@ -7,7 +7,9 @@ import { queryTimeout } from "@/lib/query-timeout";
 import { recordMetric, startTimer } from "@/lib/metrics";
 import { MIN_INDEXABLE_CATEGORY_GAMES, MIN_INDEXABLE_SERIES_GAMES, SITE_URL } from "@/lib/constants";
 
-export const revalidate = 3600;
+// The route and its own data cache share one TTL. The catalogue read below is
+// tagged separately, but its 86400s no longer drags this route down with it.
+export const revalidate = 86400;
 
 type SitemapGame = { slug: string; updated_at: string };
 
@@ -51,14 +53,14 @@ const getCachedSitemapGames = unstable_cache(async (): Promise<SitemapGame[]> =>
   for (let page = 1; page < pageCount; page++) offsets.push(page * PAGE_SIZE);
   const remaining = await Promise.all(offsets.map((offset) => readPage(offset)));
   return [first.rows, ...remaining.map((page) => page.rows)].flat();
-}, ["public-sitemap-games-v2"], { revalidate: 3600, tags: ["sitemap-games"] });
+}, ["public-sitemap-games-v2"], { revalidate: 86400, tags: ["sitemap-games"] });
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const elapsed = startTimer();
 
   // Both reads sit behind shared cache entries (the catalogue via
   // getCachedCatalog, the featured games just below), so a regeneration after
-  // the hourly TTL — the thing a crawler is most likely to catch — replays
+  // the daily TTL — the thing a crawler is most likely to catch — replays
   // cached data instead of re-reading every game and membership from
   // Supabase.
   const [catalog, sitemapGames] = await Promise.all([getCachedCatalog(), getCachedSitemapGames()]);

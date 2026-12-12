@@ -4,7 +4,7 @@ PlayBloo 使用 `@opennextjs/cloudflare` 将 Next.js 构建产物部署到 Cloud
 
 ## 运行环境与命令
 
-要求 Node.js 24 或更高版本，推荐使用 `.node-version` 指定的 Node.js 24。当前固定版本为 Next.js 16.4.2、OpenNext Cloudflare 1.20.12、Wrangler 4.151.1；安装时使用 lockfile：
+要求 Node.js 24 或更高版本，推荐使用 `.node-version` 指定的 Node.js 24。当前固定版本为 Next.js 16.4.2、OpenNext Cloudflare 1.20.12、Wrangler 4.162（`package.json` 为 `^4.162.0`）；安装时使用 lockfile：
 
 ```sh
 npm ci
@@ -49,7 +49,7 @@ npx wrangler r2 bucket create playbloo-next-cache
 | 配置 / 绑定 | 当前值 |
 | --- | --- |
 | Worker 名称 | `playbloo` |
-| 入口与静态资源 | `.open-next/worker.js`、`.open-next/assets` |
+| 入口与静态资源 | `src/worker.ts`（包装 OpenNext 生成的 `.open-next/worker.js`，为每个响应加边缘缓存判定）、`.open-next/assets` |
 | 兼容日期 | `2026-10-18` |
 | 兼容标记 | `nodejs_compat`、`global_fetch_strictly_public` |
 | `WORKER_SELF_REFERENCE` | 同一 Worker：`playbloo` |
@@ -121,9 +121,29 @@ npm run deploy
 
 依赖安装应使用 `npm ci` 并安装 devDependencies，因为适配器和 Wrangler 位于 devDependencies。不要把 Build command 改成仅 `npm run build`；Workers 需要 `.open-next` 产物。详见 [Cloudflare OpenNext 配置文档](https://developers.cloudflare.com/workers/framework-guides/web-apps/opennext/)。
 
+### 云端预览（2026-12-12 实测）
+
+本 Worker 没有版本预览地址：带 Durable Object 的 Worker 不生成 `<id>-playbloo.<子域>.workers.dev` 形式的预览 URL，所以“上传一个版本、不切流量、用预览地址验证”这条路走不通。
+
+`wrangler preview`（open beta）可以创建与生产隔离的预览：独立的 Durable Object 命名空间、独立的变量，地址为 `<名称>-playbloo.<子域>.workers.dev`，不接生产路由，响应带 `X-Robots-Tag: noindex`。要点：
+
+- 配置文件里必须有 `previews` 块。变量、R2、Durable Object 绑定、服务绑定都**不继承**生产设置，要逐项写明；接口会校验 R2 桶和服务绑定的目标 Worker 真实存在。预览不继承生产密钥，但 OpenNext 构建会把 `.env.local` 的全部变量写进服务端包，所以本地构建的预览无需另传密钥——这也意味着**本地构建产物含 `.env.local`**，不要把本地包交给别人。
+- 预览里不启用 Workers Cache：wrangler 4.162 根本不把缓存选项发给预览，4.173.1 会发，平台侧仍不启用。
+- 测完用 `wrangler preview delete --name <名称> -y` 删除，并用接口确认预览列表为空。
+- 不要用 `opennextjs-cloudflare upload` 或 `preview` 做这件事：前者每次都先向生产 R2 桶写入当前构建的缓存（没有跳过选项）。
+- `wrangler versions upload` 上传而未部署的版本会成为“最新版本”，它的纯文本变量会被下一次带 `--keep-vars` 的部署保留。因此 `wrangler.jsonc` 顶层显式写了 `NEXT_INC_CACHE_R2_PREFIX=incremental-cache`，这一行不能删：2026-12-12 验证时留下了一个值为 `preview-cache` 的未部署版本，靠这一行才不会进入生产。未部署的版本不能单独删除，不要在后台把它手动发布。
+
 ## 缓存与图片
 
-站点使用页面 ISR、`unstable_cache` 和后台按需失效。首页有效期 2 小时，最新游戏和热门游戏页 1 小时，游戏详情、分类总览、系列页面 24 小时，关卡页面 24 小时，`/trending` 30 分钟。分类详情按分类和页码预渲染并缓存整页 6 小时（列表按 `created_at` 排序、基本静态），访客仍使用 `/category/<slug>?page=N`，标签详情 6 小时，Guides 页面 24 小时。页面级 TTL 只是兜底：后台发布、下架、改名或调整关联仍会立即失效对应缓存并触发重渲染，内容变更不依赖 TTL 到期。拉长 TTL 是为了降低「每个被访问页面每个 TTL 周期一次的全页重渲染」的频率——2026-11-20 起，此前 15 分钟/1 小时/30 分钟的设定使这类重渲染约占 Worker 计量 CPU 的 65%（约每天 3,800 次）。2026-12-06 再次上调 TTL（静态内容页 6h/2h→24h、分类详情 1h→6h、标签 1h→6h、首页 1h→2h、trending 15m→30m）：重渲染次数≈被访问页面数 × 24h/TTL，与流量无关，抬 TTL 让重渲染 CPU 封顶、不再随流量线性增长；`popular`/`new-games`/`recently-released` 仍保持 1h 以跟随热度/日期排序。此轮仅改 `revalidate` 常量，未动 `open-next.config.ts`（DO Queue / Tag Cache 配置保持原样）。绕过后台 API 直接写数据库的流程仍必须在写入后自行失效缓存，不能等 TTL。到期后有访问才刷新，不会定时扫描整个目录。游戏推荐池和共享导航缓存 6 小时，避免把游戏详情页的有效期缩短到 1 小时。搜索筛选数据缓存 1 小时；推荐池与 sitemap 共用的整目录条目（`public-catalog-v1`）以及 sitemap 的关卡清单（`public-sitemap-levels-v1`）同样缓存 1 小时，后台关卡增删改会立即失效关卡清单并刷新 /sitemap.xml。后台发布、下架、改名或调整游戏关联会让对应共享数据立即过期，普通内容编辑只刷新相关页面和分类/标签列表。后台修改通过 API 后在下一次访问重新生成，不代表保存接口同步生成整站。
+站点使用页面 ISR、`unstable_cache` 和后台按需失效。页面声明的有效期：首页 2 小时，游戏详情、分类总览、系列、Guides、关卡页 24 小时，分类详情与标签详情 6 小时，`/new-games`、`/popular`、`/recently-released`、`/gacha` 1 小时，`/trending` 30 分钟，`/sitemap.xml` 24 小时。
+
+**页面声明的 TTL 是否生效，取决于渲染时读到的每一个数据缓存**：Next 会把整条路由的有效期压到其中最短的那个。2026-12-12 排查发现，根布局读的 Guides 目录数据缓存是 1 小时，于是全站所有页面——不论声明 6 小时还是 24 小时——实际都每小时重渲染一次。两次上调页面 TTL 的收效因此大打折扣：2026-11-20 那次只对原先 15/30 分钟的页面有效，其余页面仍被压在 1 小时；2026-12-06 那次完全没有生效（当时记录的“抬 TTL 可让重渲染 CPU 封顶”并未发生）。修复是把页面渲染路径上的数据缓存统一抬到不低于所属页面的 TTL（整目录类 24 小时，首页精选 2 小时，分类与标签 6 小时，榜单 1 小时、趋势 30 分钟）。由此形成一条规则：**`unstable_cache` 的 `revalidate` 不得短于会读到它的页面的 `revalidate`**；内容新鲜度靠标签失效保证，不靠短 TTL。
+
+读 `searchParams` 的列表页（`/search`、`/new-games`、`/popular`、`/trending`、`/recently-released`、`/tag/<slug>`）始终逐请求动态渲染，页面上的 `revalidate` 对它们无效，只有数据查询被缓存。2026-12-12 起它们的数据缓存 TTL 与各自页面声明对齐（此前榜单 15 分钟、标签 1 小时）。Workers Cache 开启后，不带参数的 `/search` 与四个榜单地址由边缘缓存 15 分钟（见下节）；要把这些页面做成真正的 ISR，需要改成路径分页（同分类页的 `/category/<slug>/page/N`），尚未实施。
+
+**查询失败不得被缓存**：`unstable_cache` 只缓存正常返回值，抛出的错误不会被缓存。缓存函数内查询失败要抛出，兜底值放在调用方（`getHomePickGames`、`getCachedLandingPage`、`getSlugIndex`、`getCategoryNav` 都是这种写法）。在缓存函数里 `catch` 后返回空列表，会让一次数据库抖动被缓存整个 TTL——榜单页此前就是如此。
+
+页面级 TTL 只是兜底：后台发布、下架、改名或调整关联仍会立即失效对应缓存并触发重渲染，内容变更不依赖 TTL 到期。拉长 TTL 是为了降低「每个被访问页面每个 TTL 周期一次的全页重渲染」的频率——2026-11-20 起，此前 15 分钟/1 小时/30 分钟的设定使这类重渲染约占 Worker 计量 CPU 的 65%（约每天 3,800 次）。各轮迭代只改 TTL 常量与失效入口，未动 `open-next.config.ts` 的队列与标签缓存设置（DO Queue / Tag Cache 配置保持原样；2026-12-12 在其外层加了 Workers Cache 的两个钩子，见下节）。绕过后台 API 直接写数据库的流程仍必须在写入后自行失效缓存，不能等 TTL。到期后有访问才刷新，不会定时扫描整个目录。游戏推荐池与共享导航缓存 24 小时。搜索筛选数据缓存 1 小时（搜索页本身逐请求渲染，不受页面 TTL 约束）。推荐池与 sitemap 共用的整目录条目（`src/lib/catalog.ts`，标签 `public-recommendations`、`public-category-catalog`）缓存 24 小时，与两处页面的 TTL 一致；后台关卡增删改会立即刷新 `/sitemap.xml`。后台发布、下架、改名或调整游戏关联会让对应共享数据立即过期，普通内容编辑只刷新相关页面和分类/标签列表。后台修改通过 API 后在下一次访问重新生成，不代表保存接口同步生成整站。
 
 `open-next.config.ts` 使用 R2 保存页面和数据缓存，并启用 `enableCacheInterception`，缓存命中时跳过 NextServer 页面代码加载。DO Queue 外包一层 30 秒的 `queueCache`，只抑制同一旧缓存版本的重复刷新入队，不缓存 HTML 或失效标签；先等队列确认再记录去重。后台 `revalidatePath`/`revalidateTag` 的有效性仍直接由 Tag Cache 决定，不依赖刷新队列的缓存。
 
@@ -131,11 +151,42 @@ npm run deploy
 
 分片 DO Tag Cache 保持 `baseShardSize: 4, regionalCache: false`。当前未配置全局 purge 凭据，因此不增加页面/标签的区域缓存，避免后台下架之后其他地区继续读到旧数据；不需要 purge Durable Object、`CACHE_PURGE_API_TOKEN` 或 `CACHE_PURGE_ZONE_ID`。以后启用这些缓存层必须一起验证全局按需清理。详见 [OpenNext 缓存说明](https://opennext.js.org/cloudflare/caching)。
 
+### Workers Cache（边缘缓存，2026-12-12，默认关闭）
+
+Workers Cache 是 Cloudflare 放在 Worker 前面的缓存：命中时请求由边缘直接应答，Worker 完全不运行，CPU 消耗为零。这是站点降低 CPU 的最大一项——当前每个页面请求，不论 R2 里是否命中，都要调用一次 Worker。没有单独的费用或额度；请求仍按标准请求计费（命中也算一次请求，静态资源请求也计入，近 7 天约 2.9 万次，约占每月 1,000 万包含额度的 1%）；清除缓存走全计划统一的限额（每分钟 5 次请求、突发 25 次，每次最多 100 个标签）。详见 [Workers Cache 文档](https://developers.cloudflare.com/workers/cache/)。
+
+实现分三处：
+
+- `wrangler.jsonc` 的 `cache.enabled`，当前为 `false`。
+- 入口 `src/worker.ts` 包装 OpenNext 生成的 Worker，按 `src/worker/edge-cache-policy.ts` 的规则给每个响应加 `Cloudflare-CDN-Cache-Control`（Workers Cache 只看这个头，浏览器的 `Cache-Control` 不变）和 `Cache-Tag`。
+- `open-next.config.ts` 的两个钩子：页面缓存读写时记下该页的标签，供入口写到响应上；写失效标签时把 3 秒内的标签合并成一次 `ctx.cache.purge({ tags })`，所以后台保存一次游戏只发一两次清除请求。清除失败不清除重试，副本最多存活到自己的到期时间。
+
+规则是默认拒绝，只有同时满足以下条件的响应才会被保留：GET 请求、状态 200、`text/html`、不是 `/api` 与 `/admin`、响应没有 `Set-Cookie`、不是预览模式、不是 OpenNext 的后台刷新请求（带 `x-prerender-revalidate` 或 `x-isr`）、不是 STALE 响应。保留时长：
+
+| 响应 | 边缘保留 |
+| --- | --- |
+| ISR 页面 | `min(页面剩余新鲜度, 1 小时) − 5 秒` |
+| 不带 `q` 的 `/search`，以及不带任何参数的 `/new-games`、`/popular`、`/trending`、`/recently-released` | 15 分钟 |
+| 已删除游戏的 410 页 | 24 小时 |
+| 其余（RSC 请求、`?q=`、`?page=`、404、重定向、接口） | 不保留 |
+
+ISR 页面的副本刻意不活到页面自己过期：OpenNext 刷新过期页面时用 HEAD 请求同一个 URL，而这个请求也经过边缘缓存；副本比页面活得久，刷新请求就会被副本应答，页面永远刷不出来。后台编辑的即时性不受边缘缓存影响：清除与标签失效同源，保存后下一次请求回到 Worker 重新渲染。每个 Worker 版本有各自的一份缓存，部署后从冷缓存开始，回滚不会读到新版本的页面。
+
+**验证状态（2026-12-12）**：规则本身有单元测试，响应头在本地 Workers 运行时核对过；整套代码在 Cloudflare 的隔离预览上运行正常（页面缓存命中、路径与标签失效、签名失效接口、410、静态资源），而预览不启用 Workers Cache，所以这正是关闭状态下的生产行为。**尚未验证的是 Cloudflare 边缘上的实际命中与清除**，因为目前没有不触碰生产流量的验证途径：带 Durable Object 的 Worker 不生成版本预览地址；`wrangler preview` 的预览部署不启用 Workers Cache（[workers-sdk #16871](https://github.com/cloudflare/workers-sdk/issues/16871)，预览上所有响应都没有 `Cf-Cache-Status`）；本地运行时不模拟它。
+
+开启只需把 `cache.enabled` 改为 `true` 并 push，其他代码已经在每次响应里生效。部署后做以下只读检查，任何一条不符就改回 `false` 再 push：
+
+- 公开页面（如 `/about`）的第二次请求带 `Cf-Cache-Status: HIT`，且不再有 `x-opennext-cache` 头；客户端看不到 `Cache-Tag`。
+- 带 `RSC: 1` 的请求、`/api/*`、`/admin`、`/search?q=x` 没有 `HIT`。
+- 后台保存一次游戏后，对应游戏页的下一次请求是 `MISS`，再下一次是 `HIT`（说明按标签清除在边缘生效）。
+- 当天 Workers 指标里 CPU 时间下降、请求数略有上升（静态资源开始计费）。
+- 一个已过期页面的下一次请求仍能刷新（`x-nextjs-cache: MISS` 之后回到 `HIT`），说明副本没有挡住后台刷新。
+
 构建阶段批量预渲染的游戏查询允许等待 30 秒；线上游戏详情的主数据查询最多等 4 秒，数据库错误会使本次生成失败而非写入错误的 404；共享目录与 sitemap 关卡清单的读取（`src/lib/catalog.ts`、sitemap 分页查询）最多等 5 秒，超时的生成失败后由下次访问重试，页面可暂时不显示推荐。更新记录和关卡存在性查询最多等 2 秒。推荐排名只保留六个最佳候选，不再对整池候选排序；导航链接关闭预加载，减少未点击页面的 RSC 请求。这些措施不能保证冷启动或重新生成一定低于 Free 的 10ms CPU 预算；网络等待和 CPU 执行时间是不同指标。
 
 游戏详情页的预渲染按上线时间倒序取最近 1500 款，而不是按 `hot_score`。在架游戏的 `hot_score` 全为 0，按它排序等于取最旧的一批，最新游戏反而落在按需渲染路径上，而新 URL 只有一次抓取机会，冷渲染超时就会永久停在「已发现但未抓取」。预渲染顺序改动后，新游戏在构建时即写入缓存，首次抓取直接命中。
 
-推荐池与 sitemap 统一走 `src/lib/catalog.ts`：从分类、标签、系列各自一侧读取成员关系，而不是在每行游戏上做三层嵌套 JOIN；上千行宽 JOIN 贴近超时上限，且曾使推荐池间歇性失败，页面渲染不出相关推荐。两处的整目录读取都落在同一个共享缓存条目上，每小时最多回源一次；sitemap 的关卡清单按 1000 行分页取全并缓存（不带 range 的全量查询会被 PostgREST 静默截断，超出部分会从 sitemap 消失）。
+推荐池与 sitemap 统一走 `src/lib/catalog.ts`：从分类、标签、系列各自一侧读取成员关系，而不是在每行游戏上做三层嵌套 JOIN；上千行宽 JOIN 贴近超时上限，且曾使推荐池间歇性失败，页面渲染不出相关推荐。两处的整目录读取都落在同一个共享缓存条目上，每 24 小时最多回源一次；sitemap 的关卡清单按 1000 行分页取全并缓存（不带 range 的全量查询会被 PostgREST 静默截断，超出部分会从 sitemap 消失）。
 
 ## 部署与缓存预热
 
@@ -177,7 +228,9 @@ OpenNext 内置 `--rclone` 选项：预热改走 R2 的 S3 端点（`<account>.r
 
 部署后如果线上内容与构建产物不一致，通常是 R2 里残留了旧构建 ID 的缓存。删掉对应路由的 `route-cache` 条目即可让下次访问重新生成。
 
-直接通过 Supabase、脚本或其他绕过后台 API 的写入不会自动调用这些失效函数，需在导入流程中另行失效缓存或重新构建发布。缓存优化不修改游戏的上线日期或 sitemap 时间戳。
+直接通过 Supabase、脚本或其他绕过后台 API 的写入不会自动调用这些失效函数：写入完成后运行 `node scripts/revalidate-site.mjs --games <slug,…>`（用 `.env.local` 里的密钥签名调用 `/api/admin/revalidate`，用法见脚本头注释；itch 导入与投稿审核两个 skill 已把这一步写进流程）。不调用的话，新游戏最多一天后才出现在首页、分类页和 sitemap。缓存优化不修改游戏的上线日期或 sitemap 时间戳。
+
+已删除的游戏统一返回 410，不再进入页面渲染：名单在构建时由 `scripts/build-removed-games.mjs` 生成到 `src/lib/removed-game-slugs.json`。名单只增不减——以已提交的名单为基线，并入历次删除备份（`reports/deleted-games-backup-*/games.json`）和 `scripts/removed-games.extra.json`，再剔除数据库里仍然存在的 slug。因此被恢复的游戏会自动从名单消失，而备份目录日后被清理也不会让名单缩水。`src/proxy.ts` 据此直接应答。删除游戏后执行 `node scripts/build-removed-games.mjs --add <slug>` 把 slug 写进补充名单；`npm run build:cloudflare` 会在构建前对照数据库重新核对，数据库读不到时沿用已提交的名单。
 
 图片继续通过原始 URL 加载，`images.unoptimized: true` 保持启用，无需配置 Cloudflare Images 绑定。新增图片仍须预先压缩；不要运行已停用的 `scripts/warm-image-cache.mjs`。`public/_headers` 为 `/_next/static/*` 设置长期不可变缓存。
 
@@ -204,6 +257,9 @@ Supabase Auth 的 Site URL 应保持 `https://playbloo.net`。当前后台使用
 - `/sitemap.xml`、`/robots.txt` 和 `/llms.txt` 正常返回；canonical 及 sitemap URL 使用 `https://playbloo.net`，迁移前后未变动游戏的 `<lastmod>` 一致。
 - 代表性的封面原始 URL 和一个 `/_next/static/` 文件可访问；浏览器没有 `/_next/image` 请求，静态构建资源包含长期缓存头。
 - Worker 日志没有未绑定的 R2/DO、环境变量缺失或运行时异常。首次和重复请求都正常，页面不存在整体 500。
+- 已删除游戏的 URL 返回 410（任取名单中的一个 slug），存在的游戏返回 200。
+- 部署后在 Worker 的 Settings → Variables and Secrets 中确认 `NEXT_INC_CACHE_R2_PREFIX` 为 `incremental-cache`，并且 R2 桶 `incremental-cache/<新 buildId>/` 下有本次预热写入的对象。线上读不到自己命名空间的缓存即为冷缓存，会触发 Error 1102。
+- Workers Cache 开启后另需核对上一节列出的各项。
 - 缓存按需失效、投稿提交和 CSV 导入涉及写操作；如需端到端验证，在独立测试环境使用测试数据，不通过修改正式游戏来做烟测。
 
 可将实际预览或正式地址填入变量执行基础检查；`/game/<slug>` 使用站点已有游戏的 slug：

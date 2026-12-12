@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getAuthenticatedAdmin } from "@/lib/admin-auth";
+import { revalidateCatalogChange } from "@/lib/game-cache";
+import { revalidateSafely } from "@/lib/revalidate-safely";
 
 export const dynamic = "force-dynamic";
 
@@ -89,6 +91,10 @@ export async function POST(request: NextRequest) {
         errors.push(`Row ${i + 1}: ${err instanceof Error ? err.message : "Import failed"}`);
       }
     }
+
+    // Imported rows can be published on arrival: drop the shared catalogue
+    // entries once for the whole file rather than once per row.
+    if (success > 0) await revalidateSafely("import", revalidateCatalogChange);
 
     return NextResponse.json({ success, errors, total: lines.length - 1 });
   } catch {

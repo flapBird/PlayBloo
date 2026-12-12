@@ -17,7 +17,11 @@ const getTag = unstable_cache(async (slug: string) => {
   const supabase = createAdminClient();
   const { data } = await supabase.from("tags").select("*").eq("slug", slug).single();
   return data;
-}, ["tag-by-slug-v1"], { revalidate: 3600 });
+// The tag row itself, dropped by the admin tag routes on any tag write. The
+// per-slug `tag:<slug>` entries cover the listing; this one covers the name.
+// Both entries live as long as the page declares: a shorter life here would
+// re-render the page sooner than that.
+}, ["tag-by-slug-v1"], { revalidate: 21600, tags: ["public-tag-rows"] });
 
 const getGames = (slug: string, page: number) => unstable_cache(async () => {
   const supabase = createAdminClient();
@@ -46,7 +50,7 @@ const getGames = (slug: string, page: number) => unstable_cache(async () => {
     .range(from, to);
 
   return { games: normalizePublicGameCards(gamesData), total: count || 0 };
-}, ["tag-games-v3", slug, String(page)], { revalidate: 3600, tags: [`tag:${slug}`] })();
+}, ["tag-games-v3", slug, String(page)], { revalidate: 21600, tags: [`tag:${slug}`] })();
 
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { slug } = await params;

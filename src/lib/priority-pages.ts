@@ -81,7 +81,7 @@ export function pickGameLinksForGuide(pageSlug: string, count = 3): PriorityLink
 /**
  * The homepage "Featured this week" block: 12 priority games, each with a
  * one-line original blurb. Titles and covers come from the catalogue at
- * render time (see getCachedHomePickGames); the blurb is the editorial part.
+ * render time (see getHomePickGames); the blurb is the editorial part.
  * Deliberately at most two entries per franchise so the block reads curated
  * rather than keyword-stuffed.
  */

@@ -86,7 +86,8 @@ test('navigation ranks by published plays, counts and name; excludes thin catego
   await app.getCategoryNav();
   assert.equal(app.calls.length, requests, 'successful navigation is cached');
   assert.deepEqual(plain(app.cacheOptions.at(-1)), {
-    revalidate: 21600, tags: ['public-category-catalog', 'public-recommendations'],
+    // Never below the longest page TTL: the root layout reads this entry.
+    revalidate: 86400, tags: ['public-category-catalog', 'public-recommendations'],
   });
 });
 

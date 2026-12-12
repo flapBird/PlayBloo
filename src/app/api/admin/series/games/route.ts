@@ -1,8 +1,31 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getAuthenticatedAdmin } from "@/lib/admin-auth";
+import { revalidateSafely } from "@/lib/revalidate-safely";
+import { getSeriesCacheSnapshot, revalidateSeriesChange, type TaxonomyCacheSnapshot } from "@/lib/taxonomy-cache";
 
 export const dynamic = "force-dynamic";
+
+/** The series as it looks with the game added or removed. */
+function seriesWithGame(series: TaxonomyCacheSnapshot | null, gameSlug: string | undefined, added: boolean) {
+  if (!series || !gameSlug) return null;
+  const gameSlugs = series.gameSlugs.filter((slug) => slug !== gameSlug);
+  if (added) gameSlugs.push(gameSlug);
+  return { slug: series.slug, gameSlugs };
+}
+
+/**
+ * The series page and the game page each list the other, and both are read
+ * before the write: afterwards the membership row either is not there yet or
+ * is already gone.
+ */
+async function readMembership(supabase: ReturnType<typeof createAdminClient>, seriesId: string, gameId: string) {
+  const [series, game] = await Promise.all([
+    getSeriesCacheSnapshot(seriesId).catch(() => null),
+    supabase.from("games").select("slug").eq("id", gameId).maybeSingle(),
+  ]);
+  return { series, gameSlug: game.data?.slug as string | undefined };
+}
 
 // GET /api/admin/series/games?series_id=xxx
 export async function GET(request: NextRequest) {
@@ -34,6 +57,7 @@ export async function POST(request: NextRequest) {
   }
 
   const supabase = createAdminClient();
+  const { series, gameSlug } = await readMembership(supabase, series_id, game_id);
 
   // Get current max sort_order
   const { data: existing } = await supabase
@@ -52,6 +76,7 @@ export async function POST(request: NextRequest) {
   }]);
 
   if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+  await revalidateSafely("series", () => revalidateSeriesChange(series, seriesWithGame(series, gameSlug, true)));
   return NextResponse.json({ success: true }, { status: 201 });
 }
 
@@ -65,6 +90,7 @@ export async function DELETE(request: NextRequest) {
   }
 
   const supabase = createAdminClient();
+  const { series, gameSlug } = await readMembership(supabase, series_id, game_id);
   const { error } = await supabase
     .from("game_series")
     .delete()
@@ -72,5 +98,6 @@ export async function DELETE(request: NextRequest) {
     .eq("game_id", game_id);
 
   if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+  await revalidateSafely("series", () => revalidateSeriesChange(series, seriesWithGame(series, gameSlug, false)));
   return NextResponse.json({ success: true });
 }

@@ -10,6 +10,11 @@ import { PAGE_SIZE } from "@/lib/constants";
 import type { Category } from "@/lib/types";
 import type { GameCardGame } from "@/components/games/GameCard";
 
+// All three caches below sit at 86400s — the longest page TTL, and well above
+// the category pages' own 21600s. A data cache never decides how often a
+// route regenerates: Next.js lowers the route's revalidate to the shortest
+// one it read, so a shorter value here would silently cap the category pages.
+
 export const getCategory = cache((slug: string) => unstable_cache(async (): Promise<Category | null> => {
   const { data, error } = await createAdminClient()
     .from("categories")
@@ -22,7 +27,7 @@ export const getCategory = cache((slug: string) => unstable_cache(async (): Prom
   // must reject inside the cache so they cannot persist as missing categories.
   if (error) throw new Error(`Could not load category: ${error.message}`);
   return data;
-}, ["category-by-slug-v3", slug], { revalidate: 3600, tags: [`category:${slug}`] })());
+}, ["category-by-slug-v3", slug], { revalidate: 86400, tags: [`category:${slug}`] })());
 
 /** The category's priority games, whatever their age, in priority rank order. */
 function loadPriorityHits(categoryId: string, slug: string): Promise<GameCardGame[]> {
@@ -40,7 +45,7 @@ function loadPriorityHits(categoryId: string, slug: string): Promise<GameCardGam
     return hits.sort(
       (a, b) => PRIORITY_GAME_SLUGS.indexOf(a.slug) - PRIORITY_GAME_SLUGS.indexOf(b.slug),
     );
-  }, ["category-priority-hits-v1", categoryId], { revalidate: 3600, tags: [`category:${slug}`] })();
+  }, ["category-priority-hits-v1", categoryId], { revalidate: 86400, tags: [`category:${slug}`] })();
 }
 
 /**
@@ -78,5 +83,5 @@ export const getCategoryGames = cache((categoryId: string, slug: string, page: n
   const games = [...promoted, ...normalizePublicGameCards(data).slice(0, PAGE_SIZE - promoted.length)];
   return { games, total: (count || 0) + hits.length };
 }, ["category-games-v6", categoryId, slug, String(page)], {
-  revalidate: 3600, tags: [`category:${slug}`],
+  revalidate: 86400, tags: [`category:${slug}`],
 })());

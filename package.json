@@ -11,7 +11,7 @@
     "start": "next start",
     "lint": "eslint",
     "guide:thumbs": "node scripts/guide-thumbs.mjs",
-    "build:cloudflare": "opennextjs-cloudflare build",
+    "build:cloudflare": "node scripts/build-removed-games.mjs --soft && opennextjs-cloudflare build",
     "preview": "npm run build:cloudflare && opennextjs-cloudflare preview",
     "deploy": "npm run build:cloudflare && opennextjs-cloudflare deploy -- --keep-vars",
     "deploy:rclone": "npm run build:cloudflare && opennextjs-cloudflare deploy --rclone -- --keep-vars && node scripts/cleanup-r2-cache.mjs",

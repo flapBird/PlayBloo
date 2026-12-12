@@ -64,8 +64,13 @@ node .agents/skills/itch-game-import/scripts/mirror_media.mjs \
 - `mirror_covers.py` 是早期只写 Supabase 的旧脚本，仅查档用，不再用于新收编。
 
 ### 6. 验证与收尾
+- **入库后立刻让线上缓存失效（2026-12-12 起必做）**：本 skill 直写 Supabase，不经过后台接口，站点不会自己感知。首页、分类页、sitemap、详情页的数据缓存现在是 24 小时一刷，不调用就会让新游戏晚一天才出现。入库成功后执行一次（把本批全部入库 slug 用逗号拼上）：
+  ```bash
+  node scripts/revalidate-site.mjs --games <slug1,slug2,...>
+  ```
+  脚本用 `.env.local` 里的 `SUPABASE_SERVICE_ROLE_KEY` 给请求签名，不需要额外配置；默认 `stale` 模式，访客无感、几十秒内各页面陆续刷新，个别页面要立刻正确就加 `--now`。返回非 0 退出码要在汇报里说明（此时新游戏最长 24 小时后才上线，但 `updated_at` 不受影响）。删库/下架同理，把对应 slug 传进去。
 - 抓 2-3 个 `/game/<slug>` 页面确认标题/简介/图片/外链按钮渲染正常。封面 `<img>` 的 src 应是 `https://cdn.playbloo.net/covers/...`（渲染层改写结果）且 GET 200——不是 Supabase URL、更不是 itch URL。
-- 首页、sitemap（1h 刷新）稍后自动收录；详情页"相关游戏"有 30 分钟缓存，改库后短暂滞后属正常。**sitemap 线上收录不做等待确认**：数据侧核验通过（新游戏 updated_at=实际上线时刻、老游戏 lastmod 未被改写）即可收尾，不要 sleep 等 ISR 缓存过期再复查（用户 2026-10-30 明确）。
+- 新游戏页在首次访问时生成；上一步调用成功后，首页、分类页和 sitemap 会在后台陆续刷新。**sitemap 线上收录不做等待确认**：数据侧核验通过（新游戏 updated_at=实际上线时刻、老游戏 lastmod 未被改写）即可收尾，不要 sleep 等 ISR 缓存过期再复查（用户 2026-10-30 明确）。
 - **GSC 提交加速**：汇报里附上本批全部游戏页的完整 URL 清单（`https://playbloo.net/game/<slug>`，与 reports 清单对应），提醒用户到 Google Search Console 逐个「网址检查 → 请求编入索引」。手工配额约每天 10-12 条，正好覆盖一批 10 款；GSC 没有官方提交 API，不要写脚本模拟浏览器操作 GSC（账号风控风险，配额也不会变多）。可选加速：`curl -s "https://www.google.com/ping?sitemap=https://playbloo.net/sitemap.xml"`——该 ping 端点 2023 年起已被 Google 弃用，可能无效但无害；本机直连不了 Google 时走 `http://127.0.0.1:7890` 代理。
 - 按仓库 git 规范 commit（导入记录写 `reports/itch-import-<date>.md`，含游戏清单表格）。
 - **回填雷达已用状态（mark_used.py，入库成功后必做）**：

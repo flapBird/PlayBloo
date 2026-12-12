@@ -63,7 +63,9 @@ const getCachedCategoryNav = unstable_cache(async (): Promise<CategoryNavItem[]>
     )
     .map(({ name, slug, gameCount }) => ({ name, slug, gameCount }));
 }, ["public-category-navigation-v1"], {
-  revalidate: 21600,
+  // Read by the root layout, so this is a floor for every page on the site:
+  // keep it at the longest page TTL (86400s) rather than the category TTL.
+  revalidate: 86400,
   tags: ["public-category-catalog", "public-recommendations"],
 });
 

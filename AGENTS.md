@@ -51,6 +51,15 @@ farflung 特例（2026-12-10 上架）：首款“第三方商业网站整站镜
 - 已知副作用：该镜像站在 index.html 里挂了 `app.pageview.app`（Cloudflare Web Analytics）与 `/api/event` 打点，属第三方追踪；隐私页第 4 节"Some games may be hosted by third parties"已覆盖此情形，无需额外改隐私文案。来源字段仍必须指向官方 itch 页，不能拿镜像域名当 `source_url`（镜像站自述是第三方聚合、素材归原作者）。
 - 这一类"直嵌"与上面"CDN 自托管"互不影响：自托管清单不要把第三方直嵌的 slug 加进去；`games.iframe_url` 是否指向 `cdn.playbloo.net` 仍是区分两种模式的唯一依据。
 
+# 缓存与失效约定（2026-12-12 起）
+
+- **数据缓存的 TTL 不得短于会读到它的页面的 TTL。** Next 把整条路由的有效期压到渲染时读到的最短数据缓存上：根布局读的 Guides 目录缓存是 1 小时，于是全站所有页面（不论声明 6 小时还是 24 小时）实际都每小时重渲染，2026-11-20 与 12-06 两次上调页面 TTL 基本落空。新增或调整 `unstable_cache` 前先查谁在读它；内容新鲜度靠标签失效保证，不靠短 TTL。
+- **查询失败不得被缓存。** 缓存函数内失败要抛出，兜底值放在调用方（`getHomePickGames`、`getCachedLandingPage`、`getSlugIndex`、`getCategoryNav` 都是这个写法）。在缓存函数里 `catch` 后返回空列表，会让一次数据库抖动被缓存整个 TTL。
+- **后台写操作必须失效对应缓存。** 新增后台写接口时照 `src/lib/game-cache.ts`、`src/lib/taxonomy-cache.ts`、`src/lib/level-cache.ts` 的写法补上；此前标签、系列、关卡、首页精选的写接口完全没有失效。用不带类型参数的 `revalidatePath(path)`——`revalidatePath(path, "layout")` 对本站路由匹配不到任何页面，旧代码因此一直是空操作。
+- **绕过后台直写数据库后必须运行 `node scripts/revalidate-site.mjs --games <slug,…>`**（itch 导入、投稿审核、任何脚本；guides 用 `--guides`）。数据缓存现在是 24 小时，不调用则新内容最多一天后才出现在首页、分类页和 sitemap。两个 skill 的收尾步骤已包含这一步，不要删。
+- **已删除游戏由 410 名单应答。** 删除游戏后运行 `node scripts/build-removed-games.mjs --add <slug>`，把变更后的 `src/lib/removed-game-slugs.json` 与 `scripts/removed-games.extra.json` 一并提交。名单只增不减（以已提交名单为基线）：不要手工删名单里的 slug，游戏恢复时构建会自动剔除。
+- **读 `searchParams` 的列表页不会进 ISR**（`/search`、`/new-games`、`/popular`、`/trending`、`/recently-released`、`/tag/<slug>`）：页面上的 `revalidate` 无效，每个请求都渲染。Workers Cache 开启后由边缘缓存兜住不带参数的地址，白名单在 `src/worker/edge-cache-policy.ts`，逐个评审后才能加；要彻底解决需改成路径分页（同分类页）。
+
 # 部署与缓存纪律
 
 - 唯一部署路径是 push → Cloudflare Workers Builds 自动构建部署（Build command `npm run build:cloudflare`，Deploy command 在 CF Dashboard 维护）。**未经用户明确指令，不得在本地执行任何部署到 Cloudflare 的命令**，包括 `npm run deploy`、`npm run deploy:rclone`、`npx wrangler deploy`、`npx opennextjs-cloudflare deploy/upload` 等（2026-11-18 用户明令）。
@@ -59,6 +68,9 @@ farflung 特例（2026-12-10 上架）：首款“第三方商业网站整站镜
 - **禁止跳过预热的轻部署**（2026-11-18 事故定论）：曾试运行轻-A（`OPEN_NEXT_DEPLOY=true npx wrangler deploy --keep-vars`，不预填 R2、靠首次访问被动预热），部署后全站冷渲染撞 Free 计划 10ms CPU 硬限制，游戏页大面积 Error 1102（Worker exceeded resource limits），失败渲染不写缓存导致反复重试持续失败，已回滚恢复。docs/cloudflare.md 的"冷启动或重新生成不保证低于 Free 的 10ms CPU 预算"是硬约束——运行时只能承担"读缓存吐 HTML"级别的 CPU 负载，页面 HTML 必须随部署全量预填 R2。此后不再提议任何跳过/部分预热的方案（含只传 route-cache 的轻-B 变体；配额真吃紧时需先压测冷渲染 CPU 再评估）。`OPEN_NEXT_DEPLOY=true` 的机制：wrangler 会检测 OpenNext 项目（`next.config.*` + `open-next.config.ts`）并自动转发回 `opennextjs-cloudflare deploy`，该变量用于抑制转发，仅在绕过 OpenNext CLI 直跑 wrangler 时才需要。
 - `scripts/cleanup-r2-cache.mjs` 的保留策略（2026-11-19）：保留当前 buildId + 按最后写入时间最近 1 个旧命名空间，其余删除——回滚到上一版本必须能读到热缓存，2026-11-18 事故的回滚恢复路径正依赖这一点；保留数可用 `CLEANUP_KEEP_OLD_BUILDS` 调整。脚本仍要求当前 buildId 在桶内才动手（防桶配错误删）：接在部署尾部自洽可用；本地手动跑时本地构建的 buildId 大概率不在桶内（buildId 每次构建随机生成），会拒绝删除任何内容。所有 rclone 调用带 `--s3-no-check-bucket`：R2 token 只有 Object Read & Write 权限，rclone 的 bucket 探测对写/删操作会 403。
 - 部署方式无选择题：所有 push 一律全量预热，不存在"这次要不要 full"的判断（2026-11-18 起，轻部署已证伪禁用）。
+- **Workers Cache 默认关闭**（`wrangler.jsonc` 的 `cache.enabled`，2026-12-12）：入口是 `src/worker.ts`，规则在 `src/worker/edge-cache-policy.ts`，实现与开启后的检查清单见 `docs/cloudflare.md`。它目前无法在不触碰生产流量的前提下验证——带 Durable Object 的 Worker 没有版本预览地址，`wrangler preview` 的预览不启用 Workers Cache（workers-sdk #16871），本地运行时不模拟——所以**未经用户明确决定不得把它改为开启**，也不要再花时间寻找预览验证途径。
+- **云端预览纪律（2026-12-12）**：不要用 `opennextjs-cloudflare upload` 验证改动，它每次都先向生产 R2 桶写入当前构建的缓存（没有跳过选项）。`wrangler versions upload` 留下的未部署版本会成为“最新版本”，其纯文本变量会被下一次带 `--keep-vars` 的部署保留，所以 `wrangler.jsonc` 顶层显式写明的 `NEXT_INC_CACHE_R2_PREFIX=incremental-cache` 这一行不得删除（当次验证留下了一个值为 `preview-cache` 的未部署版本，靠这一行才不会进入生产）。`wrangler preview` 需要临时配置里的 `previews` 块（变量、R2、Durable Object、服务绑定都不继承生产设置，接口会校验桶和 Worker 真实存在），测完必须 `wrangler preview delete` 并确认预览列表为空。
+- **本地构建产物含 `.env.local` 的全部变量**：OpenNext 会把它们写进 `.open-next/cloudflare/next-env.mjs`（含 R2 S3 密钥等脚本用变量）。本地包只上传到本账号做验证，不外传。
 
 # 本地测试端口清理
 

@@ -85,7 +85,7 @@ export const getCachedCategoryCatalog = unstable_cache(
     }));
   },
   ["public-category-catalog-v2"],
-  { revalidate: 3600, tags: ["public-category-catalog"] },
+  { revalidate: 86400, tags: ["public-category-catalog"] },
 );
 
 export async function getNavigationCategories(limit = 8): Promise<PublicCategory[]> {

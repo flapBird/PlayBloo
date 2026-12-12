@@ -1,16 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
-import { revalidatePath, revalidateTag } from "next/cache";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getAuthenticatedAdmin } from "@/lib/admin-auth";
+import { getLevelCacheSnapshot, revalidateLevelChange } from "@/lib/level-cache";
+import { revalidateSafely } from "@/lib/revalidate-safely";
 
 export const dynamic = "force-dynamic";
 
-// Level rows feed the sitemap through a cached read; a publish, edit or
-// delete must drop that entry or the URL set goes stale for up to an hour.
-function invalidateSitemapLevels() {
-  revalidateTag("sitemap-levels", { expire: 0 });
-  revalidatePath("/sitemap.xml");
-}
+// Level rows feed the sitemap through a cached read, and the walkthrough and
+// game pages render them directly: a publish, edit or delete must drop both,
+// or they stay stale for as long as the page TTL.
 
 // GET /api/admin/levels?game_id=xxx
 export async function GET(request: NextRequest) {
@@ -34,9 +32,9 @@ export async function POST(request: NextRequest) {
   if (!await getAuthenticatedAdmin()) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const body = await request.json();
   const supabase = createAdminClient();
-  const { error } = await supabase.from("game_levels").insert([body]).select().single();
+  const { data, error } = await supabase.from("game_levels").insert([body]).select().single();
   if (error) return NextResponse.json({ error: error.message }, { status: 400 });
-  invalidateSitemapLevels();
+  await revalidateSafely("level", async () => revalidateLevelChange(null, await getLevelCacheSnapshot(data.id)));
   return NextResponse.json({ success: true }, { status: 201 });
 }
 
@@ -48,9 +46,13 @@ export async function PUT(request: NextRequest) {
   if (!id) return NextResponse.json({ error: "Missing id" }, { status: 400 });
 
   const supabase = createAdminClient();
+  const before = await getLevelCacheSnapshot(id).catch(() => null);
   const { error } = await supabase.from("game_levels").update(updates).eq("id", id);
   if (error) return NextResponse.json({ error: error.message }, { status: 400 });
-  invalidateSitemapLevels();
+  // A new slug or a move to another game changes the page's own URL.
+  const renamed = Boolean(updates.slug || updates.game_id);
+  await revalidateSafely("level", async () =>
+    revalidateLevelChange(before, renamed ? await getLevelCacheSnapshot(id).catch(() => null) : before));
   return NextResponse.json({ success: true });
 }
 
@@ -62,8 +64,9 @@ export async function DELETE(request: NextRequest) {
   if (!id) return NextResponse.json({ error: "Missing id" }, { status: 400 });
 
   const supabase = createAdminClient();
+  const before = await getLevelCacheSnapshot(id).catch(() => null);
   const { error } = await supabase.from("game_levels").delete().eq("id", id);
   if (error) return NextResponse.json({ error: error.message }, { status: 400 });
-  invalidateSitemapLevels();
+  await revalidateSafely("level", () => revalidateLevelChange(before, null));
   return NextResponse.json({ success: true });
 }

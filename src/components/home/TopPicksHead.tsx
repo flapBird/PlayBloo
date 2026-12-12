@@ -6,8 +6,8 @@ import { LIBRARY_CHANGE_EVENT, getRecentPlays } from "@/lib/user-library";
 /**
  * "Top picks for you" heading, shown only for visitors whose recently-played
  * list is non-empty: "for you" reads as personalization, which a fresh
- * visitor has none of. Same store subscription as ContinuePlayingRow, so the
- * heading appears (and disappears) in step with that row.
+ * visitor has none of. Subscribes to the play history, so the heading appears
+ * with the first game played and goes when the history is cleared.
  */
 export function TopPicksHead() {
   const subscribe = useCallback((onStoreChange: () => void) => {

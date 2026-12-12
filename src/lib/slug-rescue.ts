@@ -31,7 +31,24 @@ import { asciiSlugHead, cleanPastedSlug, matchGluedTailSlug } from "./slug-paste
  * not demand to catalogue.
  */
 
-async function resolveCleanedSlug(candidate: string): Promise<string | null> {
+/** One alias and the published game it points at. */
+interface AliasRow {
+  alias: string;
+  slug: string;
+}
+
+/**
+ * The two whole-table reads the rescue needs, already made. The page-level
+ * rescue loads this from the data cache (slug-index.ts) so a run of misses
+ * does not re-read Supabase each time; the proxy resolves pastes too rarely
+ * to be worth a cache, and passes nothing.
+ */
+export interface SlugIndex {
+  aliases: AliasRow[];
+  slugs: string[];
+}
+
+async function resolveCleanedSlug(candidate: string, index?: SlugIndex): Promise<string | null> {
   const supabase = createAdminClient();
   // The rescue only runs on a cold not-found render, but that render still
   // shares the game page's abort budget; 1500ms measured as too tight for a
@@ -69,16 +86,22 @@ async function resolveCleanedSlug(candidate: string): Promise<string | null> {
   // Alias table (00011). Spaces and hyphens are interchangeable here: the
   // alias "footbillion quiz" matches the pasted "footbillion-quiz". Missing
   // table (migration not applied yet) surfaces as { data: null }, not a throw.
-  const aliasRowsPromise = pageThrough((from, to) =>
-    supabase
-      .from("game_aliases")
-      .select("alias, games!inner(slug)")
-      .eq("games.is_published", true)
-      .order("id")
-      .range(from, to)
-      .abortSignal(timeout(4000)),
-  );
-  const slugsPromise =
+  const loadAliasRows = (): Promise<AliasRow[]> =>
+    pageThrough((from, to) =>
+      supabase
+        .from("game_aliases")
+        .select("alias, games!inner(slug)")
+        .eq("games.is_published", true)
+        .order("id")
+        .range(from, to)
+        .abortSignal(timeout(4000)),
+    ).then((rows) =>
+      (rows as Array<{ alias: string; games: { slug: string } | { slug: string }[] | null }>).flatMap((row) => {
+        const games = Array.isArray(row.games) ? row.games : row.games ? [row.games] : [];
+        return games.map((game) => ({ alias: row.alias, slug: game.slug }));
+      }),
+    );
+  const loadSlugRows = (): Promise<Array<{ slug: string }>> =>
     candidate.length >= 4
       ? pageThrough((from, to) =>
           supabase
@@ -89,22 +112,21 @@ async function resolveCleanedSlug(candidate: string): Promise<string | null> {
             .range(from, to)
             .abortSignal(timeout(4000)),
         )
-      : Promise.resolve([] as Array<{ slug: string }>);
+      : Promise.resolve([]);
   const head = candidate.slice(0, candidate.lastIndexOf("-"));
   const headPromise = head.length >= 4 ? gameBy("slug", head) : Promise.resolve({ data: null });
 
   const [exact, aliasRows, slugRows, headMatch] = await Promise.all([
     exactPromise,
-    aliasRowsPromise,
-    slugsPromise,
+    index ? index.aliases : loadAliasRows(),
+    index ? index.slugs.map((slug) => ({ slug })) : loadSlugRows(),
     headPromise,
   ]);
 
   if (exact.data?.slug) return exact.data.slug as string;
 
   const aliasCandidates = new Set<string>();
-  for (const row of aliasRows as Array<{ alias: string; games: { slug: string } | { slug: string }[] | null }>) {
-    const games = Array.isArray(row.games) ? row.games : row.games ? [row.games] : [];
+  for (const row of aliasRows) {
     const aliasSlugForm = row.alias.trim().toLowerCase().replace(/\s+/g, "-");
     // Compact form drops separators entirely: "mysweetpets" and
     // "footbillionquiz" arrive with no spaces or hyphens at all.
@@ -115,7 +137,7 @@ async function resolveCleanedSlug(candidate: string): Promise<string | null> {
       (aliasSlugForm.length >= 3 && candidate.includes(aliasSlugForm)) ||
       (candidate.length >= 3 && aliasSlugForm.includes(candidate)) ||
       (aliasCompact.length >= 3 && aliasCompact === cleanedCompact);
-    if (hits) for (const game of games) aliasCandidates.add(game.slug);
+    if (hits) aliasCandidates.add(row.slug);
   }
   if (aliasCandidates.size === 1) return [...aliasCandidates][0];
 
@@ -123,7 +145,7 @@ async function resolveCleanedSlug(candidate: string): Promise<string | null> {
   // suffix — "footbillion-quiz" → footbillion via the head token. The cleaned
   // paste carries no ILIKE wildcards (cleanPastedSlug strips % and _), so
   // JS startsWith is equivalent to the SQL like it replaces.
-  const publishedSlugs = (slugRows as Array<{ slug: string }>).map((row) => row.slug);
+  const publishedSlugs = slugRows.map((row) => row.slug);
   const prefixSlugs = publishedSlugs.filter((slug) => slug.startsWith(candidate));
   if (prefixSlugs.length === 1) return prefixSlugs[0];
 
@@ -135,7 +157,7 @@ async function resolveCleanedSlug(candidate: string): Promise<string | null> {
   return null;
 }
 
-export async function resolvePastedGameSlug(raw: string): Promise<string | null> {
+export async function resolvePastedGameSlug(raw: string, index?: SlugIndex): Promise<string | null> {
   const cleaned = cleanPastedSlug(raw);
   if (cleaned.length < 3) return null;
 
@@ -151,7 +173,7 @@ export async function resolvePastedGameSlug(raw: string): Promise<string | null>
   const asciiHead = asciiSlugHead(decoded);
   const candidates = asciiHead.length >= 3 && asciiHead !== cleaned ? [cleaned, asciiHead] : [cleaned];
   for (const candidate of candidates) {
-    const resolved = await resolveCleanedSlug(candidate);
+    const resolved = await resolveCleanedSlug(candidate, index);
     if (resolved) return resolved;
   }
   return null;

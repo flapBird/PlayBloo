@@ -11,7 +11,10 @@ function invalidateCategory(before: CategoryIdentity | null, after: CategoryIden
   for (const slug of new Set([before?.slug, after?.slug])) {
     if (!slug) continue;
     revalidateTag(`category:${slug}`, { expire: 0 });
-    revalidatePath(`/category/${slug}`, "layout");
+    // The concrete path, with no type: Next 16 tags a page with its own
+    // pathname, while the "/layout" suffix only matches routes nested under a
+    // layout at that exact path — a dynamic [slug] page never carries it.
+    revalidatePath(`/category/${slug}`);
   }
   if (before?.slug !== after?.slug || before?.name !== after?.name) {
     revalidateTag("public-category-catalog", { expire: 0 });

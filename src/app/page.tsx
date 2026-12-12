@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { ContinuePlayingRow } from "@/components/home/ContinuePlayingRow";
 import { GuidesRow } from "@/components/home/GuidesRow";
 import { HomePicks } from "@/components/home/HomePicks";
 import { HomeRow } from "@/components/home/HomeRows";
 import { HomeTopBar } from "@/components/home/HomeTopBar";
-import { getCachedHomePickGames, getHomeContent } from "@/lib/home-feeds";
+import { getHomeContent, getHomePickGames } from "@/lib/home-feeds";
 
 export const revalidate = 7200;
 
@@ -13,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const [{ feeds, topBar, spotlights }, pickGames] = await Promise.all([getHomeContent(), getCachedHomePickGames()]);
+  const [{ feeds, topBar, spotlights }, pickGames] = await Promise.all([getHomeContent(), getHomePickGames()]);
 
   const visiblePicks = new Set(topBar.games.slice(0, 10).map(game => game.id));
   const remainingTrending = feeds.trending.games.filter(game => !visiblePicks.has(game.id));
@@ -42,7 +41,6 @@ export default async function HomePage() {
     <div className="home-page pb-8">
       <div className="container mx-auto px-4 pt-5 md:pt-3">
         <h1 className="sr-only">Discover browser games</h1>
-        <ContinuePlayingRow />
         <HomeTopBar games={topBar.games} />
         <div className="home-rows">
           <HomeRow title="Trending now" browseHref="/trending" games={trending} failed={feeds.trending.failed} />

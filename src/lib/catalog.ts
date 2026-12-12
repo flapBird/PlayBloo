@@ -213,5 +213,7 @@ export const getCachedCatalog = unstable_cache(
       order: { column: "created_at", ascending: false },
     }),
   ["public-catalog-v1"],
-  { revalidate: 3600, tags: ["public-recommendations", "public-category-catalog"] },
+  // Same floor as every public data cache: never below the 86400s page TTL of
+  // the routes that read it, or the route silently adopts the shorter TTL.
+  { revalidate: 86400, tags: ["public-recommendations", "public-category-catalog"] },
 );
