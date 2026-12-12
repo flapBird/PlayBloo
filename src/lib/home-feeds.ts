@@ -215,7 +215,13 @@ const loadHomePickGames = unstable_cache(async (): Promise<GameCardGame[]> => {
   const games = await readStaticPickGames(supabase);
   if (!games) throw new Error("Could not load the static home picks");
   return staticPicks(games);
-}, ["home-picks-db-v1"], { revalidate: 7200, tags: ["home-picks", "public-recommendations"] });
+  // The key names the shape of what this returns. The cache key is made of
+  // this function's own source and the key parts, so changing what the pick
+  // readers above return does not change the key: a running server keeps
+  // serving the old shape until the entry expires (the dev server keeps its
+  // entries on disk across restarts). 2026-12-13: v1 entries held
+  // `{ game, editorial }` wrappers and the strip rendered empty cards.
+}, ["home-picks-db-v2"], { revalidate: 7200, tags: ["home-picks", "public-recommendations"] });
 
 export async function getHomePickGames(): Promise<GameCardGame[]> {
   try {

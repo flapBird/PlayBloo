@@ -55,6 +55,7 @@ farflung 特例（2026-12-10 上架）：首款“第三方商业网站整站镜
 
 - **数据缓存的 TTL 不得短于会读到它的页面的 TTL。** Next 把整条路由的有效期压到渲染时读到的最短数据缓存上：根布局读的 Guides 目录缓存是 1 小时，于是全站所有页面（不论声明 6 小时还是 24 小时）实际都每小时重渲染，2026-11-20 与 12-06 两次上调页面 TTL 基本落空。新增或调整 `unstable_cache` 前先查谁在读它；内容新鲜度靠标签失效保证，不靠短 TTL。
 - **查询失败不得被缓存。** 缓存函数内失败要抛出，兜底值放在调用方（`getHomePickGames`、`getCachedLandingPage`、`getSlugIndex`、`getCategoryNav` 都是这个写法）。在缓存函数里 `catch` 后返回空列表，会让一次数据库抖动被缓存整个 TTL。
+- **改了缓存函数所调用函数的返回形状，要同步升键名里的版本号**（`home-picks-db-v1` → `v2`）。缓存键 = 被缓存函数自身的源码文本 + 键名 + 参数（`next/dist/server/web/spec-extension/unstable-cache.js`），辅助函数变了键也不变。开发服务把这些条目落盘在 `.next/dev/cache/fetch-cache`，重启不清、TTL 内一直有效，于是新代码读到旧形状的值——2026-12-13 首页精选因此渲染成 12 张空卡片（`/game/undefined`，`CoverFallback` 读 `title.trim()` 报错），只改辅助函数、被缓存的那个函数源码没变是原因。线上每次部署用独立的构建 ID 命名空间，不受影响。排查开发环境时直接看 `.next/dev/logs/next-development.log` 和 `.next/dev/server/chunks/ssr/` 里实际编译出的函数，不要凭推测下结论。
 - **后台写操作必须失效对应缓存。** 新增后台写接口时照 `src/lib/game-cache.ts`、`src/lib/taxonomy-cache.ts`、`src/lib/level-cache.ts` 的写法补上；此前标签、系列、关卡、首页精选的写接口完全没有失效。用不带类型参数的 `revalidatePath(path)`——`revalidatePath(path, "layout")` 对本站路由匹配不到任何页面，旧代码因此一直是空操作。
 - **绕过后台直写数据库后必须运行 `node scripts/revalidate-site.mjs --games <slug,…>`**（itch 导入、投稿审核、任何脚本；guides 用 `--guides`）。数据缓存现在是 24 小时，不调用则新内容最多一天后才出现在首页、分类页和 sitemap。两个 skill 的收尾步骤已包含这一步，不要删。
 - **已删除游戏由 410 名单应答。** 删除游戏后运行 `node scripts/build-removed-games.mjs --add <slug>`，把变更后的 `src/lib/removed-game-slugs.json` 与 `scripts/removed-games.extra.json` 一并提交。名单只增不减（以已提交名单为基线）：不要手工删名单里的 slug，游戏恢复时构建会自动剔除。
