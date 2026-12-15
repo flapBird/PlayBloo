@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { getAuthenticatedAdmin } from "@/lib/admin-auth";
-import { revalidateCatalogChange, type RevalidateMode } from "@/lib/game-cache";
+import { revalidateCatalogChange, revalidateGameMemberships, type RevalidateMode } from "@/lib/game-cache";
 
 export const dynamic = "force-dynamic";
 
@@ -101,6 +101,13 @@ export async function POST(request: NextRequest) {
   if (games.length) {
     for (const slug of games) pagePaths.add(`/game/${slug}`);
     revalidateCatalogChange(mode);
+    // Category and tag pages cache their own lists; a new game stays out of
+    // them until those tags are dropped too.
+    try {
+      await revalidateGameMemberships(games, mode);
+    } catch (error) {
+      console.error(`Revalidate: could not refresh category tags for ${games.join(",")}: ${(error as Error).message}`);
+    }
   }
   if (guides.length) {
     dataTags.add("guides-content");

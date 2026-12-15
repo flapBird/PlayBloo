@@ -115,3 +115,35 @@ export function revalidateCatalogChange(mode: RevalidateMode = "now") {
   for (const tag of [...CATALOG_TAGS, ...EXISTENCE_TAGS]) revalidateTag(tag, profileFor(mode));
   for (const path of CATALOG_PATHS) revalidatePath(path);
 }
+
+/**
+ * The category and tag pages keep their own 86400s lists (`category:<slug>`,
+ * `tag:<slug>`), and `revalidateCatalogChange` cannot guess those names. A
+ * direct import that only calls it leaves a new game out of its category page
+ * for a day, so the caller passes the written slugs and this looks their
+ * memberships up.
+ */
+export async function revalidateGameMemberships(gameSlugs: string[], mode: RevalidateMode = "now") {
+  if (!gameSlugs.length) return [];
+  const { data, error } = await createAdminClient().from("games")
+    .select("slug, categories:game_categories(categories(slug)), tags:game_tags(tags(slug))")
+    .in("slug", gameSlugs);
+  if (error) throw new Error(`Could not read game memberships: ${error.message}`);
+
+  const categorySlugs = new Set<string>();
+  const tagSlugs = new Set<string>();
+  for (const game of (data || []) as Array<{ categories?: { categories: Relation }[] | null; tags?: { tags: Relation }[] | null }>) {
+    for (const slug of slugs((game.categories || []).map((row) => row.categories))) categorySlugs.add(slug);
+    for (const slug of slugs((game.tags || []).map((row) => row.tags))) tagSlugs.add(slug);
+  }
+
+  for (const slug of categorySlugs) {
+    revalidateTag(`category:${slug}`, profileFor(mode));
+    revalidatePath(`/category/${slug}`);
+  }
+  for (const slug of tagSlugs) {
+    revalidateTag(`tag:${slug}`, profileFor(mode));
+    revalidatePath(`/tag/${slug}`);
+  }
+  return [...categorySlugs];
+}
