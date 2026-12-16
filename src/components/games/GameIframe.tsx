@@ -2,7 +2,7 @@
 
 import { useRef, useState, useEffect, useCallback, type ReactNode } from "react";
 import Image from "next/image";
-import { Play, Maximize2, Minimize2, ExternalLink, Gamepad2, Loader2, RotateCcw } from "lucide-react";
+import { Play, Maximize2, Minimize2, ExternalLink, Gamepad2, Loader2, RotateCcw, Expand, Shrink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { recordGameLaunch, trackExternalGameClick } from "@/lib/play-history";
 import { shouldBypassImageOptimization } from "@/lib/game-utils";
@@ -21,6 +21,11 @@ interface GameIframeProps {
 
 export function GameIframe({ src, title, gameId, slug, thumbnailUrl, externalUrl, children }: GameIframeProps) {
   const [isFullscreen, setIsFullscreen] = useState(false);
+  // "Fill window": the player breaks out of the page column and takes the whole
+  // content canvas below the header. Unlike native fullscreen the page keeps
+  // scrolling, so the description stays readable — the player simply scrolls
+  // away with it instead of being pinned over the page.
+  const [isTheater, setIsTheater] = useState(false);
   const [iframeLoading, setIframeLoading] = useState(true);
   const [showWakeHint, setShowWakeHint] = useState(false);
   const [showRecovery, setShowRecovery] = useState(false);
@@ -61,10 +66,24 @@ export function GameIframe({ src, title, gameId, slug, thumbnailUrl, externalUrl
       if (document.fullscreenElement === playerRef.current) await document.exitFullscreen().catch(() => {});
       setIsFullscreen(false);
     } else {
+      // Native fullscreen covers the whole window and the page cannot scroll, so
+      // the two modes are mutually exclusive.
+      setIsTheater(false);
       setIsFullscreen(true);
       // Keep the same iframe mounted so entering fullscreen preserves the game.
       await playerRef.current?.requestFullscreen?.().catch(() => {});
     }
+    showHint();
+  };
+
+  const toggleTheater = async () => {
+    if (!isTheater) {
+      // Leaving native fullscreen first: the breakout layout is meaningless
+      // while the browser paints only the player's subtree.
+      if (document.fullscreenElement === playerRef.current) await document.exitFullscreen().catch(() => {});
+      setIsFullscreen(false);
+    }
+    setIsTheater((value) => !value);
     showHint();
   };
 
@@ -74,18 +93,19 @@ export function GameIframe({ src, title, gameId, slug, thumbnailUrl, externalUrl
     return () => document.removeEventListener("fullscreenchange", onFullscreenChange);
   }, []);
 
-  // ESC key to exit
+  // ESC exits whichever of the two player modes is active
   useEffect(() => {
-    if (!isFullscreen) return;
+    if (!isFullscreen && !isTheater) return;
     const handler = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         if (document.fullscreenElement === playerRef.current) void document.exitFullscreen().catch(() => {});
         setIsFullscreen(false);
+        setIsTheater(false);
       }
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
-  }, [isFullscreen]);
+  }, [isFullscreen, isTheater]);
 
   // Lock body scroll when fullscreen
   useEffect(() => {
@@ -98,6 +118,25 @@ export function GameIframe({ src, title, gameId, slug, thumbnailUrl, externalUrl
       document.body.classList.remove("game-fullscreen");
     };
   }, [isFullscreen]);
+
+  // Reserving the filled player's space reflows the page, and the browser's
+  // scroll anchoring answers that by jumping down. The player sits at the top of
+  // the page, so the filled layout is only in the right place from there.
+  const wasTheater = useRef(false);
+  useEffect(() => {
+    if (isTheater) {
+      wasTheater.current = true;
+      if (!isFullscreen) window.scrollTo({ top: 0, behavior: "auto" });
+      return;
+    }
+    if (wasTheater.current) {
+      wasTheater.current = false;
+      // Back to the in-page layout: keep the player in view instead of leaving
+      // the visitor scrolled past a page that just got shorter.
+      const player = playerRef.current;
+      if (player) window.scrollTo({ top: Math.max(0, player.getBoundingClientRect().top + window.scrollY - 64), behavior: "auto" });
+    }
+  }, [isTheater, isFullscreen]);
 
   useEffect(() => {
     if (!src?.trim()) return;
@@ -178,93 +217,136 @@ export function GameIframe({ src, title, gameId, slug, thumbnailUrl, externalUrl
     );
   }
 
+  // The header is 4rem tall (plus its 1px border) and sticky; below it the
+  // player owns the rest of the window. `100dvh` keeps mobile browser chrome
+  // from clipping the toolbar.
+  const theaterHeight = "calc(100dvh - 4rem - 1px)";
+
   return (
-    <div className={isFullscreen ? "" : "overflow-hidden rounded-xl border bg-black"}>
+    // The wrapper stays in flow and reserves the filled player's space, so the
+    // rest of the page keeps scrolling below it.
+    <div
+      className={isTheater && !isFullscreen ? "w-full" : undefined}
+      style={isTheater && !isFullscreen ? { height: theaterHeight } : undefined}
+    >
       <div
-        ref={playerRef}
-        className={isFullscreen ? "fixed inset-0 z-50 bg-black" : "relative bg-black"}
+        className={
+          isFullscreen
+            ? ""
+            : isTheater
+              // `absolute` against the page container (position: relative) lets the
+              // player reach both edges of the content canvas.
+              ? "absolute inset-x-0 top-0 z-30 flex flex-col bg-black"
+              : "overflow-hidden rounded-xl border bg-black"
+        }
+        style={isTheater && !isFullscreen ? { height: theaterHeight } : undefined}
       >
-        {isFullscreen && (
-          <div className="absolute top-3 right-3 z-20">
-            <Button
-              variant="secondary"
-              size="icon"
-              aria-label="Exit fullscreen"
-              title="Exit fullscreen"
-              onClick={toggleFullscreen}
-              className="h-11 w-11 bg-black/80 hover:bg-black/80 text-white border-0"
-            >
-              <Minimize2 className="h-4 w-4" />
-            </Button>
-          </div>
-        )}
-
-        {iframeLoading && (
-          <div className="absolute inset-0 z-10 flex items-center justify-center bg-black/60">
-            <div role="status" className="text-center text-white"><Loader2 className="mx-auto h-8 w-8 animate-spin" /><p className="mt-3 text-sm">Loading game…</p></div>
-          </div>
-        )}
-
-        {showWakeHint && (
-          <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
-            <div className="bg-black/70 text-white text-sm px-4 py-2 rounded-full animate-pulse">
-              Click the game to continue
-            </div>
-          </div>
-        )}
-
-        <iframe
-          key={reloadKey}
-          ref={iframeRef}
-          src={src || undefined}
+        <div
+          ref={playerRef}
           className={
             isFullscreen
-              ? "absolute inset-0 h-full w-full"
-              : "block aspect-video min-h-[420px] w-full"
+              ? "fixed inset-0 z-50 bg-black"
+              : isTheater
+                ? "relative min-h-0 flex-1 bg-black"
+                : "relative bg-black"
           }
-          allow="autoplay; fullscreen; gamepad; microphone; camera; clipboard-read; clipboard-write; web-share; accelerometer; gyroscope; xr-spatial-tracking"
-          allowFullScreen
-          title={title}
-          onLoad={() => { iframeLoaded.current = true; setIframeLoading(false); }}
-          onError={() => { setIframeLoading(false); setShowRecovery(true); }}
-        />
-      </div>
-      {!isFullscreen && (
-        <div className="space-y-2 border-t bg-card p-3">
-          <div className="flex flex-wrap items-center gap-2">
-            {children && <div className="min-w-0 flex-1">{children}</div>}
-            <div className="flex shrink-0 items-center gap-1.5">
+        >
+          {isFullscreen && (
+            <div className="absolute top-3 right-3 z-20">
               <Button
-                variant="outline"
+                variant="secondary"
                 size="icon"
-                aria-label="Reload game"
-                title="Reload game"
-                onClick={reload}
-              >
-                <RotateCcw className="h-4 w-4" />
-              </Button>
-              <FavoriteButton gameId={gameId} gameTitle={title} compact className="h-9 w-9 rounded-md border border-input bg-background shadow-sm hover:text-primary" />
-              <ShareButton gameTitle={title} slug={slug} compact className="h-9 w-9 rounded-md border border-input bg-background shadow-sm hover:text-primary" />
-              {/* Fullscreen sits last, where player controls conventionally live. */}
-              <Button
-                variant="outline"
-                size="icon"
-                aria-label="Enter fullscreen"
-                title="Enter fullscreen"
+                aria-label="Exit fullscreen"
+                title="Exit fullscreen"
                 onClick={toggleFullscreen}
+                className="h-11 w-11 bg-black/80 hover:bg-black/80 text-white border-0"
               >
-                <Maximize2 className="h-4 w-4" />
+                <Minimize2 className="h-4 w-4" />
               </Button>
-            </div>
-          </div>
-          {showRecovery && (
-            <div className="flex flex-wrap items-center gap-2">
-              <p role="status" className="text-sm text-muted-foreground">Still not seeing a playable game? Try reloading the page or open the game site.</p>
-              {externalUrl && <a href={externalUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackExternalGameClick(gameId)} className="inline-flex min-h-11 items-center gap-2 px-3 text-sm font-bold text-primary">Open game site<ExternalLink className="h-4 w-4" /></a>}
             </div>
           )}
+
+          {iframeLoading && (
+            <div className="absolute inset-0 z-10 flex items-center justify-center bg-black/60">
+              <div role="status" className="text-center text-white"><Loader2 className="mx-auto h-8 w-8 animate-spin" /><p className="mt-3 text-sm">Loading game…</p></div>
+            </div>
+          )}
+
+          {showWakeHint && (
+            <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
+              <div className="bg-black/70 text-white text-sm px-4 py-2 rounded-full animate-pulse">
+                Click the game to continue
+              </div>
+            </div>
+          )}
+
+          <iframe
+            key={reloadKey}
+            ref={iframeRef}
+            src={src || undefined}
+            className={
+              isFullscreen
+                ? "absolute inset-0 h-full w-full"
+                : isTheater
+                  ? "block h-full w-full"
+                  : "block aspect-video min-h-[420px] w-full"
+            }
+            allow="autoplay; fullscreen; gamepad; microphone; camera; clipboard-read; clipboard-write; web-share; accelerometer; gyroscope; xr-spatial-tracking"
+            allowFullScreen
+            title={title}
+            onLoad={() => { iframeLoaded.current = true; setIframeLoading(false); }}
+            onError={() => { setIframeLoading(false); setShowRecovery(true); }}
+          />
         </div>
-      )}
+        {!isFullscreen && (
+          <div className={isTheater ? "shrink-0 space-y-2 border-t bg-card px-3 py-2" : "space-y-2 border-t bg-card p-3"}>
+            <div className="flex flex-wrap items-center gap-2">
+              {children && <div className="min-w-0 flex-1">{children}</div>}
+              <div className="flex shrink-0 items-center gap-1.5">
+                <Button
+                  variant="outline"
+                  size="icon"
+                  aria-label="Reload game"
+                  title="Reload game"
+                  onClick={reload}
+                >
+                  <RotateCcw className="h-4 w-4" />
+                </Button>
+                <FavoriteButton gameId={gameId} gameTitle={title} compact className="h-9 w-9 rounded-md border border-input bg-background shadow-sm hover:text-primary" />
+                <ShareButton gameTitle={title} slug={slug} compact className="h-9 w-9 rounded-md border border-input bg-background shadow-sm hover:text-primary" />
+                {/* Fills the window without leaving the page: the rest of the page
+                    stays scrollable below the player. */}
+                <Button
+                  variant={isTheater ? "default" : "outline"}
+                  size="icon"
+                  aria-label={isTheater ? "Exit window view" : "Fill window"}
+                  aria-pressed={isTheater}
+                  title={isTheater ? "Exit window view (Esc)" : "Fill window"}
+                  onClick={toggleTheater}
+                >
+                  {isTheater ? <Shrink className="h-4 w-4" /> : <Expand className="h-4 w-4" />}
+                </Button>
+                {/* Fullscreen sits last, where player controls conventionally live. */}
+                <Button
+                  variant="outline"
+                  size="icon"
+                  aria-label="Enter fullscreen"
+                  title="Enter fullscreen"
+                  onClick={toggleFullscreen}
+                >
+                  <Maximize2 className="h-4 w-4" />
+                </Button>
+              </div>
+            </div>
+            {showRecovery && (
+              <div className="flex flex-wrap items-center gap-2">
+                <p role="status" className="text-sm text-muted-foreground">Still not seeing a playable game? Try reloading the page or open the game site.</p>
+                {externalUrl && <a href={externalUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackExternalGameClick(gameId)} className="inline-flex min-h-11 items-center gap-2 px-3 text-sm font-bold text-primary">Open game site<ExternalLink className="h-4 w-4" /></a>}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

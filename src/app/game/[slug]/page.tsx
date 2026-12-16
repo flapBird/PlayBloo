@@ -188,7 +188,9 @@ export default async function GamePage({ params }: Props) {
   // only the games that earn Search Console exposure get the block.
   const guideLinks = GAME_GUIDE_LINKS[game.slug];
   return (
-    <div className="container mx-auto grid grid-cols-1 items-start gap-8 px-4 py-6 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_360px]">
+    // `relative` anchors the player's "fill window" layout: it breaks out of the
+    // left column and spans the whole content canvas.
+    <div className="container relative mx-auto grid grid-cols-1 items-start gap-8 px-4 py-6 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_360px]">
       <GameViewTracker gameId={game.id} />
       <BreadcrumbJsonLd
         items={[
