@@ -899,6 +899,21 @@ body.game-fullscreen .site-main {
   z-index: 60;
 }
 
+/* Window-fill player on the game detail page (GameIframe's "Fill window"): the
+   player takes the whole content canvas, so the header block spans both columns
+   and the right column (ad + Play next) drops below it instead of being covered
+   by a full-width player. Mobile is single-column already, so nothing to reflow. */
+@media (width >= 1024px) {
+  .game-page:has([data-player-fill]) > .game-header {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .game-page:has([data-player-fill]) > .game-aside {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
 
 /* Discovery: calmer typography, compact cards, and a clear light-surface hierarchy. */
 .home-feed-panel:focus-visible,

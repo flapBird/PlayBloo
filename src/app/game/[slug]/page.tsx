@@ -188,9 +188,7 @@ export default async function GamePage({ params }: Props) {
   // only the games that earn Search Console exposure get the block.
   const guideLinks = GAME_GUIDE_LINKS[game.slug];
   return (
-    // `relative` anchors the player's "fill window" layout: it breaks out of the
-    // left column and spans the whole content canvas.
-    <div className="container relative mx-auto grid grid-cols-1 items-start gap-8 px-4 py-6 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_360px]">
+    <div className="container game-page mx-auto grid grid-cols-1 items-start gap-8 px-4 py-6 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_360px]">
       <GameViewTracker gameId={game.id} />
       <BreadcrumbJsonLd
         items={[
@@ -207,7 +205,7 @@ export default async function GamePage({ params }: Props) {
       />
 
       {/* Game Header */}
-      <div className="min-w-0 space-y-3 px-2 sm:px-8 lg:col-start-1 lg:row-start-1">
+      <div className="game-header min-w-0 space-y-3 px-2 sm:px-8 lg:col-start-1 lg:row-start-1">
         <div className="space-y-3">
           <GameIframe
             key={game.id}
@@ -307,7 +305,7 @@ export default async function GamePage({ params }: Props) {
         </div>
       </div>
 
-      <aside className="min-w-0 space-y-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+      <aside className="game-aside min-w-0 space-y-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <NativeBannerAd />
           {relatedGames.length > 0 && (
             <section>

@@ -217,16 +217,20 @@ export function GameIframe({ src, title, gameId, slug, thumbnailUrl, externalUrl
     );
   }
 
-  // The header is 4rem tall (plus its 1px border) and sticky; below it the
-  // player owns the rest of the window. `100dvh` keeps mobile browser chrome
-  // from clipping the toolbar.
-  const theaterHeight = "calc(100dvh - 4rem - 1px)";
+  // The header is 4rem tall (plus its 1px border) and sticky, and the page adds
+  // 1.5rem of top padding; below those the player owns the rest of the window.
+  // `100dvh` keeps mobile browser chrome from clipping the toolbar.
+  const theaterHeight = "calc(100dvh - 4rem - 1px - 1.5rem)";
 
   return (
-    // The wrapper stays in flow and reserves the filled player's space, so the
-    // rest of the page keeps scrolling below it.
+    // `data-player-fill` reflows the page grid (see globals.css): the player spans
+    // the whole content canvas and the right column drops below it instead of
+    // being covered. The negative margins cancel the column's padding so the
+    // player runs edge to edge, and the height reserves the filled player's space
+    // in flow, which keeps the rest of the page scrollable below it.
     <div
-      className={isTheater && !isFullscreen ? "w-full" : undefined}
+      data-player-fill={isTheater && !isFullscreen ? "" : undefined}
+      className={isTheater && !isFullscreen ? "-mx-6 sm:-mx-12" : undefined}
       style={isTheater && !isFullscreen ? { height: theaterHeight } : undefined}
     >
       <div
@@ -234,12 +238,9 @@ export function GameIframe({ src, title, gameId, slug, thumbnailUrl, externalUrl
           isFullscreen
             ? ""
             : isTheater
-              // `absolute` against the page container (position: relative) lets the
-              // player reach both edges of the content canvas.
-              ? "absolute inset-x-0 top-0 z-30 flex flex-col bg-black"
+              ? "flex h-full flex-col bg-black"
               : "overflow-hidden rounded-xl border bg-black"
         }
-        style={isTheater && !isFullscreen ? { height: theaterHeight } : undefined}
       >
         <div
           ref={playerRef}
