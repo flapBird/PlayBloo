@@ -388,28 +388,7 @@ export default async function GamePage({ params }: Props) {
               <p className="mt-1.5 text-sm leading-6 text-muted-foreground">Detailed gameplay claims are hidden until they have been checked against an official or trusted source. Play availability and catalogue metadata remain visible.</p>
             </section>
           )}
-          <GameFaq entries={faq} />
-          {relatedGames.length > 0 && (
-            <section className="border-t pt-6">
-              <h2 className="text-xl font-bold mb-2">Related games</h2>
-              <p className="mb-3 text-sm text-muted-foreground">
-                More{categories[0] ? ` ${categories[0].name.toLowerCase()}` : ""} games to try after {game.title}:
-              </p>
-              <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
-                {/* Relevance order (series → category → tag), unlike the
-                    playable-first sort in the sidebar: these are contextual
-                    in-body links, so a same-genre game beats an unrelated one
-                    that merely happens to be embedded. */}
-                {relatedGames.map((relatedGame) => (
-                  <li key={relatedGame.id}>
-                    <Link href={`/game/${relatedGame.slug}`} className="font-semibold text-primary hover:underline">
-                      {relatedGame.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
+          <GameFaq entries={faq} title={game.title} />
           <GameUpdates updates={updates} />
       </div>
 
