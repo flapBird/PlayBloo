@@ -17,7 +17,7 @@ import { resolvePastedGameSlug } from "@/lib/slug-rescue";
 import { getSlugIndex } from "@/lib/slug-index";
 import { RelatedGameCard } from "@/components/games/RelatedGameCard";
 import { Badge } from "@/components/ui/badge";
-import { GameJsonLd, BreadcrumbJsonLd } from "@/components/seo/JsonLd";
+import { GameJsonLd, BreadcrumbJsonLd, FaqJsonLd } from "@/components/seo/JsonLd";
 import { SITE_NAME, SITE_URL } from "@/lib/constants";
 import { Play, Eye, Calendar, Grid3X3, ArrowRight, ExternalLink, ShieldAlert } from "lucide-react";
 import { GameIframe } from "@/components/games/GameIframe";
@@ -27,6 +27,8 @@ import { cdnCoverUrl, getExternalGameUrl, getGamePlayMode } from "@/lib/game-uti
 import { GameInfo } from "@/components/games/GameInfo";
 import { NativeBannerAd } from "@/components/games/NativeBannerAd";
 import { GameUpdates } from "@/components/games/GameUpdates";
+import { GameFaq } from "@/components/games/GameFaq";
+import { GAME_FAQS } from "@/lib/game-faqs";
 import { GameNeighbors } from "@/components/games/GameNeighbors";
 import { GameViewTracker } from "@/components/analytics/GameViewTracker";
 import { GAME_GUIDE_LINKS } from "@/lib/priority-pages";
@@ -187,6 +189,9 @@ export default async function GamePage({ params }: Props) {
   // Audience-adjacent guide reads for this game (curated in priority-pages);
   // only the games that earn Search Console exposure get the block.
   const guideLinks = GAME_GUIDE_LINKS[game.slug];
+  // Curated FAQ for the pages chasing long-tail "is it free / where to play"
+  // queries; absent for everything else so the page stays as it was.
+  const faq = GAME_FAQS[game.slug] || [];
   return (
     <div className="container game-page mx-auto grid grid-cols-1 items-start gap-8 px-4 py-6 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_360px]">
       <GameViewTracker gameId={game.id} />
@@ -203,6 +208,7 @@ export default async function GamePage({ params }: Props) {
         image={cdnCoverUrl(game.thumbnail_url) || game.thumbnail_url}
         isPaid={game.monetization === "paid"}
       />
+      {faq.length > 0 && <FaqJsonLd entries={faq} />}
 
       {/* Game Header */}
       <div className="game-header min-w-0 space-y-3 px-2 sm:px-8 lg:col-start-1 lg:row-start-1">
@@ -380,6 +386,28 @@ export default async function GamePage({ params }: Props) {
             <section className="rounded-xl border border-dashed bg-muted/35 p-4">
               <h2 className="flex items-center gap-2 text-sm font-bold"><ShieldAlert className="h-4 w-4 text-amber-700 dark:text-amber-300" />Editorial verification in progress</h2>
               <p className="mt-1.5 text-sm leading-6 text-muted-foreground">Detailed gameplay claims are hidden until they have been checked against an official or trusted source. Play availability and catalogue metadata remain visible.</p>
+            </section>
+          )}
+          <GameFaq entries={faq} />
+          {relatedGames.length > 0 && (
+            <section className="border-t pt-6">
+              <h2 className="text-xl font-bold mb-2">Related games</h2>
+              <p className="mb-3 text-sm text-muted-foreground">
+                More{categories[0] ? ` ${categories[0].name.toLowerCase()}` : ""} games to try after {game.title}:
+              </p>
+              <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                {/* Relevance order (series → category → tag), unlike the
+                    playable-first sort in the sidebar: these are contextual
+                    in-body links, so a same-genre game beats an unrelated one
+                    that merely happens to be embedded. */}
+                {relatedGames.map((relatedGame) => (
+                  <li key={relatedGame.id}>
+                    <Link href={`/game/${relatedGame.slug}`} className="font-semibold text-primary hover:underline">
+                      {relatedGame.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </section>
           )}
           <GameUpdates updates={updates} />

@@ -22,6 +22,8 @@ export function RelatedGameCard({ game }: RelatedGameCardProps) {
         {game.thumbnail_url ? (
           <GameCover
             src={game.thumbnail_url}
+            width={640}
+            height={320}
             className="transition-transform duration-200 group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:transform-none"
             sizes="(max-width: 1024px) 45vw, 180px"
           />

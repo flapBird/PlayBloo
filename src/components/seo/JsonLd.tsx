@@ -1,7 +1,7 @@
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/constants";
 
 interface JsonLdProps {
-  type?: "WebSite" | "BreadcrumbList" | "Game" | "Series" | "CollectionPage";
+  type?: "WebSite" | "BreadcrumbList" | "Game" | "Series" | "CollectionPage" | "FAQPage";
   data?: Record<string, unknown>;
 }
 
@@ -49,6 +49,14 @@ export function JsonLd({ type = "WebSite", data = {} }: JsonLdProps) {
       schema = {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
+        ...data,
+      };
+      break;
+
+    case "FAQPage":
+      schema = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
         ...data,
       };
       break;
@@ -126,6 +134,26 @@ export function BreadcrumbJsonLd({
           position: index + 1,
           name: item.name,
           item: item.url,
+        })),
+      }}
+    />
+  );
+}
+
+export function FaqJsonLd({
+  entries,
+}: {
+  entries: { question: string; answer: string }[];
+}) {
+  if (!entries.length) return null;
+  return (
+    <JsonLd
+      type="FAQPage"
+      data={{
+        mainEntity: entries.map((entry) => ({
+          "@type": "Question",
+          name: entry.question,
+          acceptedAnswer: { "@type": "Answer", text: entry.answer },
         })),
       }}
     />
