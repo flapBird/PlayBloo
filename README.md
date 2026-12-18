@@ -75,7 +75,7 @@ src/
 │   ├── games/               — GameCard, GameIframe
 │   ├── home/                — ContinuePlaying
 │   ├── layout/              — Header, Footer
-│   ├── levels/              — LevelEpisodes, LevelSearch
+│   ├── levels/              — LevelEpisodes, LevelJump
 │   ├── seo/                 — JsonLd helpers (WebSite, Game, BreadcrumbList)
 │   └── ui/                  — Button, Card, Dialog, Select, Tabs, etc.
 ├── lib/

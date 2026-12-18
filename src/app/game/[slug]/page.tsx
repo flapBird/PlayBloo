@@ -19,10 +19,11 @@ import { RelatedGameCard } from "@/components/games/RelatedGameCard";
 import { Badge } from "@/components/ui/badge";
 import { GameJsonLd, BreadcrumbJsonLd, FaqJsonLd } from "@/components/seo/JsonLd";
 import { SITE_NAME, SITE_URL } from "@/lib/constants";
-import { Play, Eye, Calendar, Grid3X3, ArrowRight, ExternalLink, ShieldAlert } from "lucide-react";
+import { Play, Eye, Calendar, ArrowRight, ExternalLink, ShieldAlert } from "lucide-react";
 import { GameIframe } from "@/components/games/GameIframe";
 import type { Category, Game, GameFaqEntry, Series, Tag } from "@/lib/types";
-import { LevelSearch } from "@/components/levels/LevelSearch";
+import { LevelJump } from "@/components/levels/LevelJump";
+import { getPublishedLevels, type GameLevelLink } from "@/lib/levels";
 import { cdnCoverUrl, getExternalGameUrl, getGamePlayMode } from "@/lib/game-utils";
 import { GameInfo } from "@/components/games/GameInfo";
 import { NativeBannerAd } from "@/components/games/NativeBannerAd";
@@ -97,17 +98,6 @@ type RawGameRelations = Omit<Game, "categories" | "tags" | "series"> & {
   series?: Array<{ series_id: string; series: SeriesSummary | null }>;
 };
 
-async function gameHasLevels(gameId: string) {
-  const supabase = createAdminClient();
-  const { count } = await supabase
-    .from("game_levels")
-    .select("id", { count: "exact", head: true })
-    .eq("game_id", gameId)
-    .eq("is_published", true)
-    .abortSignal(AbortSignal.timeout(queryTimeout(2000)));
-  return (count || 0) > 0;
-}
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const gameRow = await getGame(slug);
@@ -166,12 +156,17 @@ export default async function GamePage({ params }: Props) {
   const tags = gameRow.tags?.map((membership) => membership.tags).filter((tag): tag is TagSummary => Boolean(tag)) || [];
   const rawSeriesList = gameRow.series?.map((membership) => membership.series).filter((series): series is SeriesSummary => Boolean(series)) || [];
 
-  const [recommendationPool, hasLevels] = await Promise.all([
+  const [recommendationPool, levels] = await Promise.all([
     getRecommendationPool().catch((error: unknown) => {
       console.error("Recommendation data unavailable:", error instanceof Error ? error.message : "Unknown error");
       return [] as RecommendationCandidate[];
     }),
-    gameHasLevels(game.id),
+    // The level strip is secondary: a failed read hides it for this render
+    // rather than failing a game page that is otherwise fine.
+    getPublishedLevels(game.id).catch((error: unknown) => {
+      console.error("Level list unavailable:", error instanceof Error ? error.message : "Unknown error");
+      return [] as GameLevelLink[];
+    }),
   ]);
   recordMetric("game_render_ms", elapsed(), slug);
   const neighbors = getNeighbors(game, recommendationPool);
@@ -227,21 +222,7 @@ export default async function GamePage({ params }: Props) {
               {game.title}
             </h1>
           </GameIframe>
-          {hasLevels && (
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="w-full sm:w-64">
-                <LevelSearch gameId={game.id} gameSlug={game.slug} />
-              </div>
-              <Link
-                href={`/game/${game.slug}/level`}
-                className="shrink-0 inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-lg border bg-card text-foreground hover:bg-muted transition-all active:scale-95"
-              >
-                <Grid3X3 className="h-3.5 w-3.5" />
-                Walkthroughs
-                <ArrowRight className="h-3 w-3" />
-              </Link>
-            </div>
-          )}
+          <LevelJump gameSlug={game.slug} levels={levels} />
 
           <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
             {/* Zero counters read as "nobody plays this" — surface them only once there is something to show. */}

@@ -1,16 +1,10 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-
-interface LevelSummary {
-  id: string;
-  level_number: number;
-  title: string;
-  slug: string;
-}
+import type { GameLevelLink } from "@/lib/levels";
 
 interface Props {
   gameSlug: string;
-  levels: LevelSummary[];
+  levels: GameLevelLink[];
 }
 
 // Rendered on the server from the page's own read: every level is a real link

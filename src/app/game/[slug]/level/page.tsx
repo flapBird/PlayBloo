@@ -3,10 +3,10 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { cache } from "react";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { queryTimeout } from "@/lib/query-timeout";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { SITE_NAME, SITE_URL } from "@/lib/constants";
 import { LevelEpisodes } from "@/components/levels/LevelEpisodes";
+import { getPublishedLevels } from "@/lib/levels";
 import { getRelatedGamesBySlug } from "@/lib/related-games";
 import { RelatedGameItem } from "@/components/games/RelatedGameItem";
 
@@ -29,19 +29,6 @@ const getGame = cache(async (slug: string) => {
 // cut here to keep the rendered <title> within 60 and the description within 160.
 const TITLE_SUFFIX = " Walkthroughs";
 const fit = (text: string, room: number) => (text.length > room ? `${text.slice(0, room - 1).trimEnd()}…` : text);
-
-const getLevels = cache(async (gameId: string) => {
-  const { data, error } = await createAdminClient()
-    .from("game_levels")
-    .select("id, level_number, title, slug")
-    .eq("game_id", gameId)
-    .eq("is_published", true)
-    .order("level_number", { ascending: true })
-    .abortSignal(AbortSignal.timeout(queryTimeout(4000)));
-  // A failed read must not be cached as an empty index for the whole page TTL.
-  if (error) throw new Error(`Could not load levels: ${error.message}`);
-  return data || [];
-});
 
 export async function generateStaticParams() {
   const { data } = await createAdminClient()
@@ -72,7 +59,7 @@ export default async function LevelIndexPage({ params }: Props) {
   const { slug } = await params;
   const game = await getGame(slug);
   if (!game) notFound();
-  const [levels, relatedGames] = await Promise.all([getLevels(game.id), getRelatedGamesBySlug(slug)]);
+  const [levels, relatedGames] = await Promise.all([getPublishedLevels(game.id), getRelatedGamesBySlug(slug)]);
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-4xl">

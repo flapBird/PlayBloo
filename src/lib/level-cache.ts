@@ -22,8 +22,8 @@ export async function getLevelCacheSnapshot(id: string): Promise<LevelCacheSnaps
 
 /**
  * A walkthrough write moves three pages: the level itself, its game's
- * walkthrough index and the game page (which only links to the index once a
- * published level exists). The sitemap keeps its own cached level read.
+ * walkthrough index and the game page (whose level strip lists every
+ * published level). The sitemap keeps its own cached level read.
  */
 export function revalidateLevelChange(before: LevelCacheSnapshot | null, after: LevelCacheSnapshot | null) {
   revalidateTag("sitemap-levels", { expire: 0 });
