@@ -1,8 +1,5 @@
-"use client";
-
-import { useState, useEffect } from "react";
 import Link from "next/link";
-import { ChevronRight, Loader2 } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 
 interface LevelSummary {
   id: string;
@@ -13,34 +10,12 @@ interface LevelSummary {
 
 interface Props {
   gameSlug: string;
+  levels: LevelSummary[];
 }
 
-export function LevelEpisodes({ gameSlug }: Props) {
-  const [levels, setLevels] = useState<LevelSummary[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
-  const [attempt, setAttempt] = useState(0);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    fetch(`/api/levels/summary?game_slug=${encodeURIComponent(gameSlug)}`, { signal: controller.signal })
-      .then(response => { if (!response.ok) throw new Error("load"); return response.json(); })
-      .then(data => { if (!controller.signal.aborted) { setLevels(data.levels || []); setError(false); } })
-      .catch(() => { if (!controller.signal.aborted) setError(true); })
-      .finally(() => { if (!controller.signal.aborted) setLoading(false); });
-    return () => controller.abort();
-  }, [gameSlug, attempt]);
-
-  if (error) return <div role="alert" className="rounded-xl border p-4"><p>Walkthroughs could not be loaded.</p><button className="min-h-11 font-bold text-primary" onClick={() => { setError(false); setLoading(true); setAttempt(value => value + 1); }}>Try again</button></div>;
-
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center py-20">
-        <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
-      </div>
-    );
-  }
-
+// Rendered on the server from the page's own read: every level is a real link
+// in the HTML, so crawlers see the whole set without running a fetch.
+export function LevelEpisodes({ gameSlug, levels }: Props) {
   if (levels.length === 0) {
     return (
       <p className="text-muted-foreground text-sm py-12 text-center">

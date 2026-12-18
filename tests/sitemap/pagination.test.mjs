@@ -13,28 +13,40 @@ const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.Modu
  * sitemap does with that catalogue; the paging itself is covered by
  * tests/catalog/paging.test.mjs.
  */
-function loadSitemap(catalog) {
+function loadSitemap(catalog, levels = [], { levelError = null } = {}) {
   const exports = {};
+  // A thenable stand-in for the PostgREST query builder: it records the range
+  // it was limited to and resolves with the matching slice when awaited.
+  const paged = (rows, error, hooks = {}) => {
+    let start, end;
+    const query = {
+      select() { return query; },
+      eq() { return query; },
+      order() { return query; },
+      or(filter) {
+        assert.ok(filter.includes('view_count.gte.3'));
+        assert.ok(filter.includes('iframe_url.like.http*'));
+        return query;
+      },
+      range(first, last) { start = first; end = last; return query; },
+      abortSignal() { return query; },
+      then(resolve, reject) {
+        return Promise.resolve({ data: rows.slice(start, end + 1), count: rows.length, error }).then(resolve, reject);
+      },
+      ...hooks,
+    };
+    return query;
+  };
+  const levelFilters = [];
   const client = {
     from(table) {
+      if (table === 'game_levels') {
+        return paged(levels, levelError, {
+          eq(column, value) { levelFilters.push([column, value]); return this; },
+        });
+      }
       assert.equal(table, 'games');
-      let start, end;
-      const query = {
-        select() { return query; },
-        eq() { return query; },
-        order() { return query; },
-        or(filter) {
-          assert.ok(filter.includes('view_count.gte.3'));
-          assert.ok(filter.includes('iframe_url.like.http*'));
-          return query;
-        },
-        range(first, last) { start = first; end = last; return query; },
-        abortSignal() { return query; },
-        then(resolve, reject) {
-          const featured = catalog.games.filter(game => game.view_count >= 3);
-          return Promise.resolve({ data: featured.slice(start, end + 1), count: featured.length, error: null }).then(resolve, reject);
-        },
-      };
+      const query = paged(catalog.games.filter(game => game.view_count >= 3), null);
       return query;
     },
   };
@@ -48,6 +60,7 @@ function loadSitemap(catalog) {
     if (name === '@/lib/constants') return { SITE_URL: 'https://playbloo.net', MIN_INDEXABLE_CATEGORY_GAMES: 3, MIN_INDEXABLE_TAG_GAMES: 3, MIN_INDEXABLE_SERIES_GAMES: 3 };
     throw new Error(`Unexpected import ${name}`);
   } });
+  exports.default.levelFilters = levelFilters;
   return exports.default;
 }
 
@@ -107,9 +120,39 @@ test('handles an empty catalogue', async () => {
   assert.ok(entries.some(entry => entry.url === 'https://playbloo.net/'));
 });
 
-test('game entries use canonical detail URLs and omit internal pagination and level URLs', async () => {
+test('game entries use canonical detail URLs and omit internal pagination', async () => {
   const entries = await loadSitemap(catalogOf([game(0)]))();
   assert.deepEqual(Array.from(entries.filter(entry => entry.url.includes('/game/')), entry => entry.url),
     ['https://playbloo.net/game/game-0']);
   assert.ok(entries.every(entry => !entry.url.includes('?page=') && !entry.url.includes('/page/')));
+});
+
+test('lists each walkthrough page under its game with the level\'s own lastmod', async () => {
+  const levels = [
+    { slug: 'block-puzzle-torture-level-1', updated_at: '2026-12-18T15:58:42Z', games: { slug: 'block-puzzle-torture' } },
+    { slug: 'block-puzzle-torture-level-2', updated_at: '2026-12-19T09:00:00Z', games: [{ slug: 'block-puzzle-torture' }] },
+  ];
+  const sitemap = loadSitemap(catalogOf([game(0)]), levels);
+  const entries = await sitemap();
+  const levelEntries = entries.filter(entry => entry.url.includes('/level/'));
+  assert.deepEqual(Array.from(levelEntries, entry => entry.url), [
+    'https://playbloo.net/game/block-puzzle-torture/level/block-puzzle-torture-level-1',
+    'https://playbloo.net/game/block-puzzle-torture/level/block-puzzle-torture-level-2',
+  ]);
+  assert.equal(levelEntries[0].lastModified.toISOString(), '2026-12-18T15:58:42.000Z');
+  assert.equal(levelEntries[1].lastModified.toISOString(), '2026-12-19T09:00:00.000Z');
+  // Unpublishing a level or its game has to drop the URL: both are filtered in the query.
+  assert.deepEqual(sitemap.levelFilters, [['is_published', true], ['games.is_published', true]]);
+});
+
+test('reads walkthrough pages across database pages', async () => {
+  const levels = Array.from({ length: 1003 }, (_, index) => ({ slug: `level-${index}`, updated_at: '2026-01-01T00:00:00Z', games: { slug: 'game-0' } }));
+  const sitemap = loadSitemap(catalogOf([game(0)]), levels);
+  const entries = await sitemap();
+  assert.equal(entries.filter(entry => entry.url.includes('/level/level-')).length, 1003);
+});
+
+test('a failed walkthrough read fails the sitemap instead of caching a list without levels', async () => {
+  const sitemap = loadSitemap(catalogOf([]), [], { levelError: { message: 'timeout' } });
+  await assert.rejects(sitemap(), /Could not load sitemap levels: timeout/);
 });

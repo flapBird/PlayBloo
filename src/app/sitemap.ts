@@ -12,6 +12,8 @@ import { MIN_INDEXABLE_CATEGORY_GAMES, MIN_INDEXABLE_SERIES_GAMES, SITE_URL } fr
 export const revalidate = 86400;
 
 type SitemapGame = { slug: string; updated_at: string };
+type SitemapLevel = { slug: string; updated_at: string; game_slug: string };
+type RawSitemapLevel = { slug: string; updated_at: string; games: unknown };
 
 // Sitemap coverage (2026-12-07). The 2026-11-12 curation kept only the
 // Search-Console-indexed games plus games with view_count >= 3 (and, since
@@ -20,9 +22,12 @@ type SitemapGame = { slug: string; updated_at: string };
 // since accumulated: 318 of the 320 published games clear that threshold,
 // so the traffic filter withheld just 2 pages. The sitemap now lists every
 // published game, every indexable category page, series pages, every guides
-// hub / topic / article and the static pages. /gacha, /tools/*, /submit-game,
-// tag pages and level pages stay out even though they remain live and
-// crawlable via internal links.
+// hub / topic / article and the static pages. /gacha, /tools/*, /submit-game
+// and tag pages stay out even though they remain live and crawlable via
+// internal links. Walkthrough pages (/game/<slug>/level/<level>) are listed
+// again since 2026-12-19: they are added by hand in the admin, so the table
+// holds curated guides rather than the bulk that once crowded it, and for a
+// game people search for by level they are the pages that answer.
 
 // games hits the same 1000-row PostgREST cap as every other response, so page
 // through it the way the catalogue does: one counted first page, then the
@@ -55,6 +60,33 @@ const getCachedSitemapGames = unstable_cache(async (): Promise<SitemapGame[]> =>
   return [first.rows, ...remaining.map((page) => page.rows)].flat();
 }, ["public-sitemap-games-v2"], { revalidate: 86400, tags: ["sitemap-games"] });
 
+// Only levels published under a published game are listed, so unpublishing
+// either one drops the URL. The table is small, so its pages are read in
+// sequence; the tag is the one the walkthrough write path already invalidates.
+const getCachedSitemapLevels = unstable_cache(async (): Promise<SitemapLevel[]> => {
+  const supabase = createAdminClient();
+  const levels: SitemapLevel[] = [];
+  for (let offset = 0; ; offset += PAGE_SIZE) {
+    const { data, error } = await supabase
+      .from("game_levels")
+      .select("slug, updated_at, games!inner(slug)")
+      .eq("is_published", true)
+      .eq("games.is_published", true)
+      .order("id", { ascending: true })
+      .range(offset, offset + PAGE_SIZE - 1)
+      .abortSignal(AbortSignal.timeout(queryTimeout(5000)));
+    if (error) throw new Error("Could not load sitemap levels: " + error.message);
+    const rows = (data || []) as unknown as RawSitemapLevel[];
+    levels.push(...rows.map((level) => ({
+      slug: level.slug,
+      updated_at: level.updated_at,
+      game_slug: (Array.isArray(level.games) ? level.games[0] : level.games as { slug: string }).slug,
+    })));
+    if (rows.length < PAGE_SIZE) break;
+  }
+  return levels;
+}, ["public-sitemap-levels-v1"], { revalidate: 86400, tags: ["sitemap-levels"] });
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const elapsed = startTimer();
 
@@ -63,7 +95,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // the daily TTL — the thing a crawler is most likely to catch — replays
   // cached data instead of re-reading every game and membership from
   // Supabase.
-  const [catalog, sitemapGames] = await Promise.all([getCachedCatalog(), getCachedSitemapGames()]);
+  const [catalog, sitemapGames, sitemapLevels] = await Promise.all([getCachedCatalog(), getCachedSitemapGames(), getCachedSitemapLevels()]);
 
   const staticPages: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/`, lastModified: new Date(), changeFrequency: "daily" as const, priority: 1.0 },
@@ -91,6 +123,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: new Date(game.updated_at),
     changeFrequency: "weekly" as const,
     priority: 0.9,
+  }));
+
+  const levelPages: MetadataRoute.Sitemap = sitemapLevels.map((level) => ({
+    url: `${SITE_URL}/game/${level.game_slug}/level/${level.slug}`,
+    lastModified: new Date(level.updated_at),
+    changeFrequency: "weekly" as const,
+    priority: 0.6,
   }));
 
   // Each category inherits the most recent change among the games it holds,
@@ -131,7 +170,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .filter((item) => (seriesCounts.get(item.id) || 0) >= MIN_INDEXABLE_SERIES_GAMES)
     .map((item) => ({ url: `${SITE_URL}/series/${item.slug}`, lastModified: new Date(item.updated_at), changeFrequency: "weekly" as const, priority: 0.6 }));
 
-  const entries = [...staticPages, ...gamePages, ...categoryPages, ...seriesPages, ...(await getGuidesSitemap())];
+  const entries = [...staticPages, ...gamePages, ...levelPages, ...categoryPages, ...seriesPages, ...(await getGuidesSitemap())];
   recordMetric("sitemap_generate_ms", elapsed());
   recordMetric("sitemap_urls", entries.length);
   return entries;
