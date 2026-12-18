@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getGameCacheSnapshot, revalidateGameChange } from "@/lib/game-cache";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getAuthenticatedAdmin } from "@/lib/admin-auth";
+import type { GameFaqEntry } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
@@ -9,7 +10,7 @@ type SourceRecord = { type?: unknown; url?: unknown };
 
 const GAME_MUTABLE_FIELDS = [
   "title", "slug", "thumbnail_url", "cover_url", "iframe_url", "external_url", "description",
-  "short_description", "how_to_play", "controls", "tips", "features", "editorial_take",
+  "short_description", "how_to_play", "controls", "tips", "features", "editorial_take", "faq",
   "meta_title", "meta_description", "developer", "publisher",
   "source_url", "source_type", "original_game_url", "developer_url", "steam_url", "itch_url",
   "official_website_url", "steam_app_id", "itch_project_slug", "release_date", "added_at",
@@ -35,7 +36,22 @@ function pickMutableGameFields(body: Record<string, unknown>): Record<string, un
   for (const field of ["editorial_take", "meta_title", "meta_description"] as const) {
     if (typeof fields[field] === "string") fields[field] = (fields[field] as string).trim() || null;
   }
+  if (fields.faq !== undefined) fields.faq = normalizeFaq(fields.faq);
   return fields;
+}
+
+// Only complete question/answer pairs are stored. An emptied list becomes
+// NULL, which the game page treats as "no FAQ block".
+function normalizeFaq(value: unknown): GameFaqEntry[] | null {
+  if (!Array.isArray(value)) return null;
+  const entries: GameFaqEntry[] = [];
+  for (const entry of value) {
+    if (!isRecord(entry)) continue;
+    const question = typeof entry.question === "string" ? entry.question.trim() : "";
+    const answer = typeof entry.answer === "string" ? entry.answer.trim() : "";
+    if (question && answer) entries.push({ question, answer });
+  }
+  return entries.length ? entries : null;
 }
 
 async function gameWriteError(

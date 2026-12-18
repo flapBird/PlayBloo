@@ -1,4 +1,4 @@
-import type { GameFaqEntry } from "@/lib/game-faqs";
+import type { GameFaqEntry } from "@/lib/types";
 
 // Rendered inline with the other game-page sections (no card): one heading
 // followed by divider-separated question/answer pairs, matching the plain

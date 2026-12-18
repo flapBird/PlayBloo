@@ -21,14 +21,13 @@ import { GameJsonLd, BreadcrumbJsonLd, FaqJsonLd } from "@/components/seo/JsonLd
 import { SITE_NAME, SITE_URL } from "@/lib/constants";
 import { Play, Eye, Calendar, Grid3X3, ArrowRight, ExternalLink, ShieldAlert } from "lucide-react";
 import { GameIframe } from "@/components/games/GameIframe";
-import type { Category, Game, Series, Tag } from "@/lib/types";
+import type { Category, Game, GameFaqEntry, Series, Tag } from "@/lib/types";
 import { LevelSearch } from "@/components/levels/LevelSearch";
 import { cdnCoverUrl, getExternalGameUrl, getGamePlayMode } from "@/lib/game-utils";
 import { GameInfo } from "@/components/games/GameInfo";
 import { NativeBannerAd } from "@/components/games/NativeBannerAd";
 import { GameFaq } from "@/components/games/GameFaq";
 
-import { GAME_FAQS } from "@/lib/game-faqs";
 import { GameNeighbors } from "@/components/games/GameNeighbors";
 import { GameViewTracker } from "@/components/analytics/GameViewTracker";
 import { GAME_GUIDE_LINKS } from "@/lib/priority-pages";
@@ -183,9 +182,11 @@ export default async function GamePage({ params }: Props) {
   // Audience-adjacent guide reads for this game (curated in priority-pages);
   // only the games that earn Search Console exposure get the block.
   const guideLinks = GAME_GUIDE_LINKS[game.slug];
-  // Curated FAQ for the pages chasing long-tail "is it free / where to play"
-  // queries; absent for everything else so the page stays as it was.
-  const faq = GAME_FAQS[game.slug] || [];
+  // The FAQ is edited in the admin (games.faq). Only complete pairs render,
+  // so a half-filled row never reaches the page or its JSON-LD.
+  const faq = (game.faq || []).filter(
+    (entry): entry is GameFaqEntry => Boolean(entry?.question?.trim() && entry?.answer?.trim()),
+  );
   return (
     <div className="container game-page mx-auto grid grid-cols-1 items-start gap-8 px-4 py-6 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_360px]">
       <GameViewTracker gameId={game.id} />

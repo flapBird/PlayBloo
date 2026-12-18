@@ -8,9 +8,10 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Edit, Trash2, Check, X, Eye, EyeOff, History, Braces, ClipboardCopy, RefreshCw, Save } from "lucide-react";
+import { Edit, Trash2, Check, X, Eye, EyeOff, History, Braces, ClipboardCopy, RefreshCw, Save, Plus } from "lucide-react";
 import Link from "next/link";
 import { formatSourcesText, parseSourcesText } from "@/lib/game-utils";
+import type { GameFaqEntry } from "@/lib/types";
 import {
   createGameBulkDocument,
   EMPTY_GAME_FORM,
@@ -54,6 +55,16 @@ function selectedSlugs(ids: string[], options: TaxonomyOption[]): string[] {
   return options.filter((option) => selected.has(option.id)).map((option) => option.slug);
 }
 
+function toFaqRows(value: unknown): GameFaqEntry[] {
+  if (!Array.isArray(value)) return [];
+  return value
+    .filter((row): row is Record<string, unknown> => Boolean(row) && typeof row === "object" && !Array.isArray(row))
+    .map((row) => ({
+      question: typeof row.question === "string" ? row.question : "",
+      answer: typeof row.answer === "string" ? row.answer : "",
+    }));
+}
+
 function resolveTaxonomyValues(values: string[], options: TaxonomyOption[], label: string): string[] {
   const resolved = values.map((value) => {
     const normalized = value.trim().toLowerCase();
@@ -86,6 +97,9 @@ export default function EditGame() {
   const [bulkText, setBulkText] = useState("");
   const [bulkError, setBulkError] = useState("");
   const [bulkMessage, setBulkMessage] = useState("");
+  // Kept outside the bulk document: the FAQ is edited as rows and saved with
+  // the rest of the form, so pasting an older document cannot erase it.
+  const [faqRows, setFaqRows] = useState<GameFaqEntry[]>([]);
 
   // Levels state
   const [activeTab, setActiveTab] = useState("info");
@@ -113,9 +127,9 @@ export default function EditGame() {
   // Auto-save to localStorage
   useEffect(() => {
     if (!dirty) return;
-    const data = { form, selectedCategoryIds, selectedTagIds, selectedSeriesIds };
+    const data = { form, selectedCategoryIds, selectedTagIds, selectedSeriesIds, faq: faqRows };
     try { localStorage.setItem("playbloo_edit_game_" + params.id, JSON.stringify(data)); } catch {}
-  }, [form, selectedCategoryIds, selectedTagIds, selectedSeriesIds, dirty, params.id]);
+  }, [form, selectedCategoryIds, selectedTagIds, selectedSeriesIds, faqRows, dirty, params.id]);
 
   function clearDraft() {
     try { localStorage.removeItem("playbloo_edit_game_" + params.id); } catch {}
@@ -147,6 +161,7 @@ export default function EditGame() {
       let nextTagIds: string[] = data?.tags?.map((membership: { tag_id: string }) => membership.tag_id) || [];
       let nextSeriesIds: string[] = data?.series?.map((membership: { series_id: string }) => membership.series_id) || [];
       let nextReadOnly = { ...EMPTY_READ_ONLY };
+      let nextFaq: GameFaqEntry[] = toFaqRows(data?.faq);
 
       if (data) {
         nextForm = {
@@ -205,15 +220,18 @@ export default function EditGame() {
             selectedCategoryIds?: string[];
             selectedTagIds?: string[];
             selectedSeriesIds?: string[];
+            faq?: GameFaqEntry[];
           };
           if (draft.form) nextForm = { ...nextForm, ...draft.form };
           if (draft.selectedCategoryIds) nextCategoryIds = draft.selectedCategoryIds;
           if (draft.selectedTagIds) nextTagIds = draft.selectedTagIds;
           if (draft.selectedSeriesIds) nextSeriesIds = draft.selectedSeriesIds;
+          if (draft.faq) nextFaq = toFaqRows(draft.faq);
         }
       } catch {}
 
       setForm(nextForm);
+      setFaqRows(nextFaq);
       setSelectedCategoryIds(nextCategoryIds);
       setSelectedTagIds(nextTagIds);
       setSelectedSeriesIds(nextSeriesIds);
@@ -324,6 +342,30 @@ export default function EditGame() {
     setDirty(true);
   }
 
+  // --- FAQ ---
+  function updateFaqRow(index: number, field: "question" | "answer", value: string) {
+    setFaqRows((rows) => rows.map((row, at) => (at === index ? { ...row, [field]: value } : row)));
+    setDirty(true);
+  }
+  function addFaqRow() {
+    setFaqRows((rows) => [...rows, { question: "", answer: "" }]);
+    setDirty(true);
+  }
+  function removeFaqRow(index: number) {
+    setFaqRows((rows) => rows.filter((_, at) => at !== index));
+    setDirty(true);
+  }
+  function moveFaqRow(index: number, offset: number) {
+    setFaqRows((rows) => {
+      const target = index + offset;
+      if (target < 0 || target >= rows.length) return rows;
+      const next = rows.slice();
+      [next[index], next[target]] = [next[target], next[index]];
+      return next;
+    });
+    setDirty(true);
+  }
+
   function createCurrentBulkText(
     nextForm = form,
     categoryIds = selectedCategoryIds,
@@ -421,6 +463,7 @@ export default function EditGame() {
           monetization: nextForm.monetization || null,
           development_status: nextForm.development_status || null,
           last_verified_at: nextForm.last_verified_at || null,
+          faq: faqRows,
           category_ids: categoryIds,
           tag_ids: tagIds,
           series_ids: seriesIds,
@@ -479,6 +522,7 @@ export default function EditGame() {
           <TabsTrigger value="info">Game Info</TabsTrigger>
           <TabsTrigger value="bulk"><Braces className="mr-1.5 h-4 w-4" />Bulk JSON</TabsTrigger>
           <TabsTrigger value="levels" onClick={loadLevels}>Levels / Walkthrough</TabsTrigger>
+          <TabsTrigger value="faq">FAQ</TabsTrigger>
         </TabsList>
 
         <TabsContent value="info">
@@ -808,6 +852,38 @@ export default function EditGame() {
                 )}
               </TableBody>
             </Table>
+          </div>
+        </TabsContent>
+
+        <TabsContent value="faq" className="mt-4 space-y-4">
+          <div className="rounded-xl border bg-card p-4 space-y-4">
+            <div className="space-y-1">
+              <h3 className="text-sm font-semibold">Frequently asked questions</h3>
+              <p className="text-sm text-muted-foreground">
+                Each row becomes one question and its answer at the bottom of the game page, in this order. A row needs both halves to be saved.
+              </p>
+            </div>
+            {faqRows.length === 0 && <p className="text-sm text-muted-foreground">No questions yet.</p>}
+            {faqRows.map((row, index) => (
+              <div key={index} className="space-y-2 rounded-lg border border-border/60 p-3">
+                <div className="flex items-center justify-between gap-3">
+                  <Label htmlFor={`faq-question-${index}`} className="text-xs">Question {index + 1}</Label>
+                  <Button type="button" size="icon" variant="ghost" aria-label={`Remove question ${index + 1}`} onClick={() => removeFaqRow(index)}>
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                </div>
+                <Input id={`faq-question-${index}`} value={row.question} onChange={(event) => updateFaqRow(index, "question", event.target.value)} placeholder="Is this game free to play?" />
+                <Textarea id={`faq-answer-${index}`} value={row.answer} onChange={(event) => updateFaqRow(index, "answer", event.target.value)} rows={3} placeholder="Two or three complete sentences that answer it." />
+                <div className="flex gap-2">
+                  <Button type="button" size="sm" variant="outline" disabled={index === 0} onClick={() => moveFaqRow(index, -1)}>Move up</Button>
+                  <Button type="button" size="sm" variant="outline" disabled={index === faqRows.length - 1} onClick={() => moveFaqRow(index, 1)}>Move down</Button>
+                </div>
+              </div>
+            ))}
+            <Button type="button" size="sm" variant="outline" onClick={addFaqRow}><Plus className="mr-1.5 h-4 w-4" />Add question</Button>
+          </div>
+          <div className="flex gap-3">
+            <Button type="button" disabled={saving} onClick={() => saveGame(form, selectedCategoryIds, selectedTagIds, selectedSeriesIds)}>{saving ? "Saving..." : "Save Changes"}</Button>
           </div>
         </TabsContent>
       </Tabs>

@@ -12,6 +12,7 @@ export interface Game {
   tips: string | null;
   features: string | null;
   editorial_take?: string | null;
+  faq?: GameFaqEntry[] | null;
   meta_title?: string | null;
   meta_description?: string | null;
   developer: string | null;
@@ -69,6 +70,13 @@ export interface GameSource {
   type: string;
   url: string;
   verifiedAt: string | null;
+}
+
+// One question/answer pair of a game's FAQ (games.faq). A row missing either
+// half is dropped before it is stored or rendered.
+export interface GameFaqEntry {
+  question: string;
+  answer: string;
 }
 
 export type GamePlayMode = "embedded" | "external" | "unavailable";
