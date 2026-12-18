@@ -21,13 +21,13 @@ import { GameJsonLd, BreadcrumbJsonLd, FaqJsonLd } from "@/components/seo/JsonLd
 import { SITE_NAME, SITE_URL } from "@/lib/constants";
 import { Play, Eye, Calendar, Grid3X3, ArrowRight, ExternalLink, ShieldAlert } from "lucide-react";
 import { GameIframe } from "@/components/games/GameIframe";
-import type { Category, Game, GameUpdate, Series, Tag } from "@/lib/types";
+import type { Category, Game, Series, Tag } from "@/lib/types";
 import { LevelSearch } from "@/components/levels/LevelSearch";
 import { cdnCoverUrl, getExternalGameUrl, getGamePlayMode } from "@/lib/game-utils";
 import { GameInfo } from "@/components/games/GameInfo";
 import { NativeBannerAd } from "@/components/games/NativeBannerAd";
-import { GameUpdates } from "@/components/games/GameUpdates";
 import { GameFaq } from "@/components/games/GameFaq";
+
 import { GAME_FAQS } from "@/lib/game-faqs";
 import { GameNeighbors } from "@/components/games/GameNeighbors";
 import { GameViewTracker } from "@/components/analytics/GameViewTracker";
@@ -109,11 +109,6 @@ async function gameHasLevels(gameId: string) {
   return (count || 0) > 0;
 }
 
-async function getUpdates(gameId: string): Promise<GameUpdate[]> {
-  const { data } = await createAdminClient().from("game_updates").select("*").eq("game_id", gameId).lte("published_at", new Date().toISOString()).order("published_at", { ascending: false }).limit(20).abortSignal(AbortSignal.timeout(queryTimeout(2000)));
-  return (data || []) as GameUpdate[];
-}
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const gameRow = await getGame(slug);
@@ -172,12 +167,11 @@ export default async function GamePage({ params }: Props) {
   const tags = gameRow.tags?.map((membership) => membership.tags).filter((tag): tag is TagSummary => Boolean(tag)) || [];
   const rawSeriesList = gameRow.series?.map((membership) => membership.series).filter((series): series is SeriesSummary => Boolean(series)) || [];
 
-  const [recommendationPool, updates, hasLevels] = await Promise.all([
+  const [recommendationPool, hasLevels] = await Promise.all([
     getRecommendationPool().catch((error: unknown) => {
       console.error("Recommendation data unavailable:", error instanceof Error ? error.message : "Unknown error");
       return [] as RecommendationCandidate[];
     }),
-    getUpdates(game.id),
     gameHasLevels(game.id),
   ]);
   recordMetric("game_render_ms", elapsed(), slug);
@@ -389,8 +383,7 @@ export default async function GamePage({ params }: Props) {
             </section>
           )}
           <GameFaq entries={faq} />
-          <GameUpdates updates={updates} />
-      </div>
+        </div>
 
       {/* Sequential browsing lives at the end of the page, like article pagination. */}
       {(neighbors.previous || neighbors.next) && (
