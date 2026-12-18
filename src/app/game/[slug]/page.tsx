@@ -388,7 +388,7 @@ export default async function GamePage({ params }: Props) {
               <p className="mt-1.5 text-sm leading-6 text-muted-foreground">Detailed gameplay claims are hidden until they have been checked against an official or trusted source. Play availability and catalogue metadata remain visible.</p>
             </section>
           )}
-          <GameFaq entries={faq} title={game.title} />
+          <GameFaq entries={faq} />
           <GameUpdates updates={updates} />
       </div>
 
