@@ -202,7 +202,10 @@ export function validateGuideArticle(errors: Errors, raw: unknown): Record<strin
   return {
     slug: str(errors, value.slug, "slug", { required: true, slug: true }),
     title,
-    shortTitle: str(errors, value.shortTitle, "shortTitle", { required: true, max: 60 }),
+    // Output keys are guide_articles columns; the form sends this one as
+    // shortTitle, and the camelCase key used to reach PostgREST, which
+    // rejected every article write with PGRST204 (no "shortTitle" column).
+    short_title: str(errors, value.shortTitle, "shortTitle", { required: true, max: 60 }),
     description,
     cover: validateGuideCover(errors, value.cover, "cover") ?? null,
     category: str(errors, value.category, "category", { required: true }),

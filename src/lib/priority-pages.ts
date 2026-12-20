@@ -108,12 +108,18 @@ export const HOME_PICKS: HomePick[] = [
 
 /**
  * Game-page → guide links for the games that earn Search Console exposure.
- * None of the current guides literally cover these games (they are
- * audience-adjacent reads — web-game walkthroughs, free-game roundups and
- * PvP tips), so the block on the game page says "From the PlayBloo guides"
- * and picks the closest read for that game's audience.
+ * Most of these guides do not literally cover the game next to which they
+ * appear (they are audience-adjacent reads — web-game walkthroughs, free-game
+ * roundups and PvP tips), so the block on the game page says "From the
+ * PlayBloo guides" and picks the closest read for that game's audience.
+ * The exception is Strada Passo Sera: the first guide written for a game that
+ * is playable on PlayBloo, so its links go to that game's own two articles.
  */
 export const GAME_GUIDE_LINKS: Record<string, PriorityLink[]> = {
+  "strada-passo-sera": [
+    { href: "/guides/strada-passo-sera/controls", label: "Strada Passo Sera: controls and settings" },
+    { href: "/guides/strada-passo-sera/route", label: "Strada Passo Sera: the route, sector by sector" },
+  ],
   "last-flag-standing": [
     { href: "/guides/unstable-smp-ffa/pvp-tips", label: "Unstable SMP FFA: PvP tips" },
     { href: "/guides/steam-free-games-2026", label: "Free Steam games this week" },

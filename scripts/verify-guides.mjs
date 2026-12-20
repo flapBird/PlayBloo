@@ -373,7 +373,7 @@ console.log("PASS visual novel Demo status, official entries, covers and Latest 
 
 const hubSection = listing.split('aria-label="Game guide hubs"')[1]?.split("</section>")[0] ?? "";
 const firstHub = hubSection.match(/href="(\/guides\/[^"?#]+)"/)?.[1];
-assert.equal(firstHub, "/guides/fortnite-infinite", "Guide hubs list leads with the newest published topic (Fortnite Infinite, 2026-12-02)");
+assert.equal(firstHub, "/guides/strada-passo-sera", "Guide hubs list leads with the newest published topic (Strada Passo Sera, 2026-12-20)");
 console.log("PASS guide hubs list is newest-first");
 
 const voxFruitNames = ["Divide", "Kilo", "Boom", "Elastic", "Dust", "Blaze", "Shine", "Frozen", "Zen", "Mirror", "Vulcanic", "Eclipse", "Orbit", "Poison"];
@@ -896,3 +896,65 @@ for (const path of fiPages) {
   assert.ok(loc[1].startsWith("2026-12-02"), `${path}: sitemap lastmod is the PlayBloo update date`);
 }
 console.log("PASS Fortnite Infinite routes, launch facts, fan-report cues, covers and sitemap dates");
+
+// Strada Passo Sera — the first guide for a game that is playable on PlayBloo
+// (third-party iframe embed). Published 2026-12-20 from the game build and
+// hands-on play in the embedded player: a hub plus two articles (controls,
+// route). The route figures come from the game's fixed road geometry, so the
+// assertions pin the headline numbers and the link back to the game page.
+const spsHub = "/guides/strada-passo-sera";
+const spsPages = [spsHub, `${spsHub}/controls`, `${spsHub}/route`];
+for (const path of spsPages) {
+  const response = await get(path);
+  assert.equal(response.status, 200, `${path}: HTTP status`);
+  const html = await response.text();
+  const titleText = html.match(/<title>(.*?)<\/title>/s)?.[1] ?? "";
+  assert.ok(titleText.includes("PlayBloo") && titleText.length <= 60, `${path}: rendered title within 60 chars (${titleText.length})`);
+  const desc = attr(html, "meta", 'name="description"', "content") ?? "";
+  assert.ok(desc.length > 0 && desc.length <= 160, `${path}: meta description within 160 chars (${desc.length})`);
+  assert.equal(attr(html, "link", 'rel="canonical"', "href"), `${canonicalOrigin}${path}`, `${path}: canonical`);
+  assert.equal((html.match(/<h1\b/g) || []).length, 1, `${path}: one H1`);
+  assert.ok(!html.includes("/_next/image"), `${path}: direct precompressed images`);
+  assert.ok(html.includes(`href="/game/strada-passo-sera"`), `${path}: links back to the playable game page`);
+  const ids = [...html.matchAll(/<section[^>]*\bid="([^"]+)"/g)].map((match) => match[1]);
+  assert.equal(new Set(ids).size, ids.length, `${path}: unique section IDs`);
+  for (const [, target] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(target), `${path}: contents target ${target} exists`);
+}
+const spsHubHtml = await (await get(spsHub)).text();
+assert.ok(spsHubHtml.includes("24 km") && spsHubHtml.includes("about 150 bends"), "Strada hub states the route length and bend count");
+assert.ok(spsHubHtml.includes("14:08.700"), "Strada hub states the pace car reference time");
+const spsControls = await (await get(`${spsHub}/controls`)).text();
+for (const camera of ["Chase", "Wide", "Hood", "Bumper", "Cockpit"]) assert.ok(spsControls.includes(camera), `Strada controls article names the ${camera} camera`);
+for (const power of ["518 hp", "702 hp", "362 hp"]) assert.ok(spsControls.includes(power), `Strada controls article carries the ${power} car figure`);
+assert.ok(spsControls.includes("G. Serra") && spsControls.includes("N. Bellini"), "Strada controls article lists the race rivals by their in-game names");
+assert.ok(spsControls.includes("Critical crash") && spsControls.includes("8 seconds") && spsControls.includes("3 seconds"), "Strada controls article carries the time trial penalty tiers");
+assert.ok(spsControls.includes("have not completed a full two-car session"), "Strada controls article states the limit of the Private drive check");
+const spsRoute = await (await get(`${spsHub}/route`)).text();
+assert.ok(spsRoute.includes("about 57 m") && spsRoute.includes("355 m"), "Strada route article carries the tightest radius and the summit");
+assert.ok(spsRoute.includes("2:18.779") && spsRoute.includes("14:08.700"), "Strada route article carries the pace car sector times");
+const spsBendRows = [...spsRoute.matchAll(/<th scope="row">[\d.]+\u2013[\d.]+<\/th><td>(?:Left|Right) \d+\u00b0<\/td><td>\d+ m<\/td>/g)];
+assert.equal(spsBendRows.length, 74, "Strada route article lists the 74 bends of 45 degrees or more");
+assert.equal((spsRoute.match(/<table>/g) || []).length, 11, "Strada route article has the six sector tables plus overview, scenic starts, pace car, tunnels and bridges");
+assert.ok(spsRoute.includes("Scenic starts and sector starts only begin a free drive"), "Strada route article says events always start at Lago di Sera");
+for (const [path, cover] of [
+  [spsHub, "https://cdn.playbloo.net/guides/strada-passo-sera.webp"],
+  [`${spsHub}/controls`, "https://cdn.playbloo.net/guides/strada-passo-sera-controls.webp"],
+  [`${spsHub}/route`, "https://cdn.playbloo.net/guides/strada-passo-sera-route.webp"],
+]) {
+  const html = await (await get(path)).text();
+  assert.equal(attr(html, "meta", 'property="og:image"', "content"), cover, `${path}: cover is the OG image`);
+  assert.equal(attr(html, "meta", 'name="twitter:image"', "content"), cover, `${path}: cover is the Twitter image`);
+  const articleSchema = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(([, value]) => JSON.parse(value)).find((schema) => schema["@type"] === "Article");
+  assert.equal(articleSchema?.image, cover, `${path}: cover is the Article schema image`);
+  const coverResponse = await get(cover);
+  assert.equal(coverResponse.status, 200, `${cover}: cover loads`);
+  assert.ok(coverResponse.headers.get("content-type")?.includes("image/webp"), `${cover}: precompressed WebP`);
+}
+const spsSitemap = await (await get("/sitemap.xml")).text();
+for (const path of spsPages) {
+  const loc = spsSitemap.match(new RegExp(`<loc>${canonicalOrigin}${path.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</loc>\\s*<lastmod>([^<]+)<\\/lastmod>`));
+  assert.ok(loc, `${path}: in sitemap`);
+  assert.ok(loc[1].startsWith("2026-12-20"), `${path}: sitemap lastmod is the PlayBloo publication date`);
+}
+assert.equal((await get(`${spsHub}/walkthrough`)).status, 404, "Strada Passo Sera has no invented walkthrough route");
+console.log("PASS Strada Passo Sera routes, facts, covers and sitemap dates");
