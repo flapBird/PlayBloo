@@ -70,6 +70,7 @@ gatefront 特例（2026-12-15 上架，《枪火军团 · GATEFRONT》，作者 
 
 # 游戏页 FAQ 与关卡解答（2026-12-19 起）
 
+- **默认不给游戏写 FAQ（2026-12-22 用户明确）。** 绝大多数游戏不需要 FAQ，新建/导入游戏时 `faq` 留空（`NULL`），不要为了「丰富详情」而给每款都批量生成。只有当这款游戏确实有值得用问答说清的玩法（复杂机制、常见卡点、模式/结局差异等）时才少量添加，判定标准是「这条问答能解决玩家真实疑问」，而不是凑数。
 - **游戏页 FAQ 存数据库，不放代码。** `games.faq`（JSONB 数组，元素为 `{"question","answer"}`，迁移 `00015_game_faq.sql`）在后台游戏编辑页的「FAQ」标签里逐条编辑，随表单一起经 `/api/admin/games` 保存并即时失效游戏页缓存，改 FAQ 不需要部署。服务端只存两栏都填的行，清空全部问题存 `NULL`；页面只渲染完整的行，并同时输出 FAQPage JSON-LD。FAQ 不在 Bulk JSON 文档里（粘贴旧文档不会覆盖它）。Google 自 2023 年起只给政府和健康类网站展示 FAQ 富结果，PlayBloo 拿不到，FAQ 的价值在正文，不要为它调 JSON-LD。
 - **Block Puzzle Torture 的关卡解答由脚本生成，不要手工改那 18 个关卡页**（改了下次发布会被覆盖）。`node scripts/block-puzzle-torture-levels.mjs` 下载作者当前构建，复算第 1–18 关（`--levels N` 可扩大）并与库里已发布的行比对：默认只报告，`--publish` 才写入并自动执行 `revalidate-site.mjs --games block-puzzle-torture --now`，`--show N` 打印某一关的标题、描述和 HTML。作者一天发好几个版本，**每次动这个游戏页之前先跑一遍检查**：棋盘变了的关卡会被报出来并重新生成。
 - 生成器的安全闸门：游戏脚本里解谜要用的那一段代码、四个随机数辅助函数、调色板和 `createLevelCast` 的文本一起算 SHA-256，与 `scripts/block-puzzle-torture-levels.state.json` 记录的不一致就停下并打印 diff（上一版副本在系统临时目录 `playbloo-block-puzzle-torture/logic.js`），人工读过确认无害后用 `--accept-logic` 放行。那段代码只在禁用了代码生成的 `vm` 上下文里运行，接触不到 Node；关卡页上的文字和 SVG 全部由脚本从数据生成。每一关发布前必须通过校验——按预期摆位能严丝合缝铺满托盘、备用品数量正确、需要剪刀的关卡不剪就铺不满；任何一关不过，整个脚本不写库。
