@@ -7,7 +7,7 @@ export function GameFaq({ entries }: { entries: GameFaqEntry[] }) {
   if (!entries.length) return null;
   return (
     <section aria-labelledby="game-faq">
-      <h2 id="game-faq" className="text-xl font-bold mb-3">
+      <h2 id="game-faq" className="scroll-mt-20 text-xl font-bold mb-3">
         Frequently asked questions
       </h2>
       <div className="divide-y divide-border/60">

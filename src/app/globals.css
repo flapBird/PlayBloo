@@ -988,8 +988,9 @@ body.game-fullscreen .site-main {
 .home-row-track { isolation: isolate; display: flex; gap: .85rem; overflow-x: auto; padding-bottom: .45rem; scrollbar-width: thin; scrollbar-color: var(--border) transparent; overscroll-behavior-x: contain; }
 .home-row-item { width: var(--home-card-width); flex-shrink: 0; scroll-snap-align: start; }
 @media (width >= 1024px) {
+  /* Only homepage rails bleed into the gutter. Game recommendations stay inside the sidebar. */
+  .home-page .home-rail { margin-inline-end: -1rem; }
   .home-rail {
-    margin-inline-end: -1rem;
     container-type: inline-size;
     --home-columns: 5;
     --home-rail-gap: .5rem;

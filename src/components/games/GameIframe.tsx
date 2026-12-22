@@ -206,11 +206,9 @@ export function GameIframe({ src, title, gameId, slug, thumbnailUrl, externalUrl
             </button>
           </div>
         </section>
-        {/* Title and actions share one row, matching the embedded player's
-            toolbar; stacked separate rows read as a layout break. */}
         <div className="flex flex-wrap items-center gap-2 border-t bg-card p-3">
-          {children && <div className="min-w-0 flex-1">{children}</div>}
-          <div className="ml-auto flex shrink-0 items-center gap-1.5">
+          {children && <div className="min-w-0 basis-full sm:flex-1">{children}</div>}
+          <div className="flex shrink-0 items-center gap-2 sm:ml-auto">
             <FavoriteButton gameId={gameId} gameTitle={title} compact className="h-9 w-9 rounded-md border border-input bg-background shadow-sm hover:text-primary" />
             <ShareButton gameTitle={title} slug={slug} compact className="h-9 w-9 rounded-md border border-input bg-background shadow-sm hover:text-primary" />
           </div>
@@ -232,7 +230,7 @@ export function GameIframe({ src, title, gameId, slug, thumbnailUrl, externalUrl
     // in flow, which keeps the rest of the page scrollable below it.
     <div
       data-player-fill={isTheater && !isFullscreen ? "" : undefined}
-      className={isTheater && !isFullscreen ? "-mx-6 sm:-mx-12" : undefined}
+      className={isTheater && !isFullscreen ? "-mx-4 sm:-mx-8" : undefined}
       style={isTheater && !isFullscreen ? { height: theaterHeight } : undefined}
     >
       <div
@@ -307,7 +305,7 @@ export function GameIframe({ src, title, gameId, slug, thumbnailUrl, externalUrl
               onClick={() => setStarted(true)}
               aria-label={`Play ${title}`}
               className={`group relative flex w-full cursor-pointer items-center justify-center focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white ${
-                isFullscreen || isTheater ? "h-full" : "aspect-video min-h-[420px]"
+                isFullscreen || isTheater ? "h-full" : "aspect-video sm:min-h-[420px]"
               }`}
             >
               {thumbnailUrl && (
@@ -322,8 +320,8 @@ export function GameIframe({ src, title, gameId, slug, thumbnailUrl, externalUrl
         {!isFullscreen && (
           <div className={isTheater ? "shrink-0 space-y-2 border-t bg-card px-3 py-2" : "space-y-2 border-t bg-card p-3"}>
             <div className="flex flex-wrap items-center gap-2">
-              {children && <div className="min-w-0 flex-1">{children}</div>}
-              <div className="flex shrink-0 items-center gap-1.5">
+              {children && <div className="min-w-0 basis-full sm:flex-1">{children}</div>}
+              <div className="flex shrink-0 items-center gap-2 sm:gap-1.5">
                 <Button
                   variant="outline"
                   size="icon"

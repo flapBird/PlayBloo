@@ -6,8 +6,25 @@ import { useRef, useState } from "react";
 
 interface GameArticleProps {
   title: string;
-  sections: { heading: string; text: string | null }[];
+  sections: { id: string; heading: string; text: string | null }[];
   screenshots: string[];
+}
+
+// Only style unambiguous key bindings. Free-form instructions stay intact.
+const keyName = /^(?:[a-z0-9]|F\d{1,2}|Space(?:bar)?|Shift|Enter|Esc(?:ape)?|Tab|Ctrl|Alt|Backspace|Arrow keys|[←↑→↓])$/i;
+
+function ControlLine({ line }: { line: string }) {
+  const match = line.match(/^(.+?)(\s+[–—-]\s+|:\s+)(.+)$/);
+  if (!match) return <p>{line}</p>;
+  const [, left, separator, right] = match;
+  const parts = (value: string) => value.split(/(\s*[/+,]\s*)/);
+  const isBinding = (value: string) => parts(value).every((part, i) => i % 2 || keyName.test(part));
+  const binding = isBinding(right) ? right : isBinding(left) ? left : null;
+  if (!binding) return <p>{line}</p>;
+  const keys = parts(binding).map((part, i) => i % 2 ? part : (
+    <kbd key={i} className="inline-block min-w-6 rounded-md border border-b-2 bg-muted px-1.5 text-center font-mono text-sm font-semibold text-foreground">{part}</kbd>
+  ));
+  return <p>{binding === right ? left : keys}{separator}{binding === right ? keys : right}</p>;
 }
 
 export function GameArticle({ title, sections, screenshots }: GameArticleProps) {
@@ -64,18 +81,32 @@ export function GameArticle({ title, sections, screenshots }: GameArticleProps) 
 
   return (
     <>
-      {sections.map(({ heading, text }, i) => {
+      {sections.map(({ id, heading, text }, i) => {
         const slot = previews.get(i);
-        const [lead, ...rest] = (text ?? "").trim().split(/\n\s*\n/);
+        const copy = (text ?? "").trim();
+        const lines = copy.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+        const [lead, ...rest] = copy.split(/\n\s*\n/);
         return (
-          <section key={heading} className="@container">
+          <section key={id} id={id} className="@container scroll-mt-20">
             <h2 className="mb-3 text-xl font-bold">{heading}</h2>
             <div className="flex flex-col leading-relaxed whitespace-pre-wrap text-muted-foreground wrap-anywhere @[34rem]:flow-root">
               {slot !== undefined && preview(slot)}
-              <p className="order-first">{lead}</p>
-              {rest.map((paragraph, j) => (
-                <p key={j} className="mt-4">{paragraph}</p>
-              ))}
+              {id === "features" && lines.length > 1 ? (
+                <ul className="order-first flow-root list-disc space-y-1.5 pl-5 marker:text-primary">
+                  {lines.map((line, j) => <li key={j}>{line.replace(/^[-*•]\s+/, "")}</li>)}
+                </ul>
+              ) : id === "controls" ? (
+                <div className="order-first flow-root space-y-2">
+                  {lines.map((line, j) => <ControlLine key={j} line={line} />)}
+                </div>
+              ) : (
+                <>
+                  <p className="order-first">{lead}</p>
+                  {rest.map((paragraph, j) => (
+                    <p key={j} className="mt-4">{paragraph}</p>
+                  ))}
+                </>
+              )}
             </div>
           </section>
         );

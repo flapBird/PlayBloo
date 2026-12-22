@@ -33,6 +33,7 @@
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { isDeepStrictEqual } from "node:util";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -559,8 +560,16 @@ for (const entry of moved) {
   console.log(`  Level ${entry.level}: the board changed since the last run and was regenerated.`);
 }
 
+const nextState = {
+  logicHash,
+  build: build.lastModified || "",
+  levels: Object.fromEntries(levels.map((entry) => [entry.level, entry.fingerprint])),
+};
 if (!toWrite.length) {
-  writeState({ logicHash, build: build.lastModified || "", levels: Object.fromEntries(levels.map((entry) => [entry.level, entry.fingerprint])) });
+  // A new Last-Modified header alone does not change the reviewed baseline.
+  if (state.logicHash !== logicHash || !isDeepStrictEqual(state.levels, nextState.levels)) {
+    writeState(nextState);
+  }
   process.exit(0);
 }
 if (!options.publish) {
@@ -569,11 +578,7 @@ if (!options.publish) {
 }
 
 await saveRows(db, game.id, toWrite.map((entry) => ({ ...entry.row, updated_at: new Date().toISOString() })));
-writeState({
-  logicHash,
-  build: build.lastModified || "",
-  levels: Object.fromEntries(levels.map((entry) => [entry.level, entry.fingerprint])),
-});
+writeState(nextState);
 console.log(`Wrote ${count(toWrite.length, "level")} to game_levels.`);
 if (options.revalidate) {
   execFileSync(process.execPath, [fileURLToPath(new URL("revalidate-site.mjs", import.meta.url)), "--games", GAME_SLUG, "--now"], { stdio: "inherit" });

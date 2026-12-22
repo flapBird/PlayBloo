@@ -28,6 +28,7 @@ import { cdnCoverUrl, getExternalGameUrl, getGamePlayMode } from "@/lib/game-uti
 import { GameInfo } from "@/components/games/GameInfo";
 import { NativeBannerAd } from "@/components/games/NativeBannerAd";
 import { GameFaq } from "@/components/games/GameFaq";
+import { HomeRail } from "@/components/home/HomeRail";
 import { GameArticle } from "@/components/games/GameArticle";
 
 import { GameNeighbors } from "@/components/games/GameNeighbors";
@@ -184,16 +185,16 @@ export default async function GamePage({ params }: Props) {
     (entry): entry is GameFaqEntry => Boolean(entry?.question?.trim() && entry?.answer?.trim()),
   );
   const sections = game.content_verified ? [
-    { heading: `About ${game.title}`, text: game.description },
-    { heading: "How to Play", text: game.how_to_play },
-    { heading: "Controls", text: game.controls },
-    { heading: "Tips & Tricks", text: game.tips },
-    { heading: "Features", text: game.features },
+    { id: "about", heading: `About ${game.title}`, text: game.description },
+    { id: "how-to-play", heading: "How to Play", text: game.how_to_play },
+    { id: "controls", heading: "Controls", text: game.controls },
+    { id: "tips", heading: "Tips & Tricks", text: game.tips },
+    { id: "features", heading: "Features", text: game.features },
   ].filter((section) => section.text?.trim()) : [];
   const screenshots = [...new Set((game.screenshots ?? [])
     .map((url) => url?.trim()).filter((url) => /^https?:\/\//i.test(url)))];
   return (
-    <div className="container game-page mx-auto grid grid-cols-1 items-start gap-8 px-4 py-6 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_360px]">
+    <div className="container game-page mx-auto grid grid-cols-1 items-start gap-x-6 gap-y-5 px-4 py-4 sm:py-6 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_360px]">
       <GameViewTracker gameId={game.id} />
       <BreadcrumbJsonLd
         items={[
@@ -211,7 +212,7 @@ export default async function GamePage({ params }: Props) {
       {faq.length > 0 && <FaqJsonLd entries={faq} />}
 
       {/* Game Header */}
-      <div className="game-header min-w-0 space-y-3 px-2 sm:px-8 lg:col-start-1 lg:row-start-1">
+      <div className="game-header min-w-0 space-y-3 sm:px-4 lg:col-start-1 lg:row-start-1">
         <div className="space-y-3">
           <GameIframe
             key={game.id}
@@ -222,11 +223,8 @@ export default async function GamePage({ params }: Props) {
             thumbnailUrl={cdnCoverUrl(game.thumbnail_url) || game.thumbnail_url}
             externalUrl={externalGameUrl}
           >
-            {/* Long titles are capped to one line in every play-mode layout so
-                they never dominate the header or push the toolbar buttons onto
-                a second row. Hovering reveals the full name. */}
             <h1
-              className="min-w-0 max-w-2xl truncate text-xl font-black tracking-tight md:text-2xl"
+              className="min-w-0 max-w-2xl wrap-anywhere text-xl font-black tracking-tight md:text-2xl"
               title={game.title}
             >
               {game.title}
@@ -234,7 +232,7 @@ export default async function GamePage({ params }: Props) {
           </GameIframe>
           <LevelJump gameSlug={game.slug} levels={levels} />
 
-          <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
             {/* Zero counters read as "nobody plays this" — surface them only once there is something to show. */}
             {game.view_count > 0 && (
               <span className="flex items-center gap-1">
@@ -261,7 +259,7 @@ export default async function GamePage({ params }: Props) {
           </div>
 
           {(categories.length > 0 || tags.length > 0 || seriesList.length > 0) && (
-            <div className="flex flex-wrap items-center gap-2 pt-1.5">
+            <div className="flex flex-wrap items-center gap-2">
               {categories.map((cat) => (
                 <Link key={cat.id} href={`/category/${cat.slug}`}>
                   <Badge variant="secondary">{cat.name}</Badge>
@@ -297,12 +295,12 @@ export default async function GamePage({ params }: Props) {
         </div>
       </div>
 
-      <div className="min-w-0 space-y-8 px-2 sm:px-8 lg:col-start-1 lg:row-start-2">
+      <div className="min-w-0 space-y-8 sm:px-4 lg:col-start-1 lg:row-start-2">
         {/* Editorial voice: the one block that is ours, not the source page's. */}
         {game.editorial_take?.trim() && (
-          <section className="rounded-xl border border-primary/25 bg-primary/5 p-4">
-            <h2 className="text-xl font-bold mb-3">Why we&apos;re featuring {game.title}</h2>
-            <div className="text-muted-foreground leading-relaxed whitespace-pre-wrap">
+          <section className="border-l-2 border-primary/60 pl-4">
+            <h2 className="mb-1 text-sm font-bold text-primary">Our take</h2>
+            <div className="text-[0.9375rem] leading-relaxed whitespace-pre-wrap wrap-anywhere">
               {game.editorial_take}
             </div>
           </section>
@@ -318,19 +316,30 @@ export default async function GamePage({ params }: Props) {
         <GameFaq entries={faq} />
       </div>
 
-      <aside className="game-aside min-w-0 space-y-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+      <aside className="game-aside min-w-0 space-y-6 lg:self-stretch lg:col-start-2 lg:row-span-2 lg:row-start-1">
         <NativeBannerAd />
         {relatedGames.length > 0 && (
           <section>
             <h3 className="mb-3 text-lg font-bold tracking-tight">Play next</h3>
-            <div className="grid grid-cols-2 gap-3">
+            <HomeRail label="related games" className="grid snap-x grid-flow-col auto-cols-[min(46%,12rem)] gap-3 overflow-x-auto pb-2 max-lg:[&>a]:snap-start lg:grid-flow-row lg:grid-cols-2 lg:overflow-visible">
               {[...relatedGames]
                 .sort((a, b) => Number(Boolean(b.iframe_url?.trim())) - Number(Boolean(a.iframe_url?.trim())))
                 .map((relatedGame) => (
                   <RelatedGameCard key={relatedGame.id} game={relatedGame} />
                 ))}
-            </div>
+            </HomeRail>
           </section>
+        )}
+        {sections.length >= 3 && (
+          <nav aria-label="On this page" className="sticky top-20 hidden border-l pl-4 lg:block">
+            <h3 className="mb-2 font-bold">On this page</h3>
+            {sections.map(({ id, heading }) => (
+              <a key={id} href={`#${id}`} className="block py-1.5 text-sm text-muted-foreground hover:text-primary">
+                {id === "about" ? "About" : heading}
+              </a>
+            ))}
+            {faq.length > 0 && <a href="#game-faq" className="block py-1.5 text-sm text-muted-foreground hover:text-primary">FAQ</a>}
+          </nav>
         )}
       </aside>
 
