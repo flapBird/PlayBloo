@@ -31,7 +31,8 @@ function buildQuery(sort: LandingSort, fields: string, count: boolean) {
     return request.order("play_count", { ascending: false }).order("view_count", { ascending: false });
   }
   if (sort === "trending") {
-    return request.order("hot_score", { ascending: false }).order("play_count", { ascending: false });
+    // Match the homepage chart positions even when score and plays tie.
+    return request.order("hot_score", { ascending: false }).order("play_count", { ascending: false }).order("id");
   }
   if (sort === "released") {
     // Same ranking as the search page's sort=released and the home feed: games
@@ -71,7 +72,7 @@ export const getCachedLandingPage = (sort: LandingSort, page: number) =>
     // Thrown, not returned: a failed query must not be kept for the hour.
     if (result.error) throw result.error;
     return { games: normalizePublicGameCards(result.data), total: result.count || 0, failed: false };
-  }, ["landing-page-v2", sort, String(page)], { revalidate: LANDING_REVALIDATE[sort], tags: ["public-recommendations"] })()
+  }, ["landing-page-v3", sort, String(page)], { revalidate: LANDING_REVALIDATE[sort], tags: ["public-recommendations"] })()
     .catch((error: unknown): LandingFeed => {
       console.error(`Could not load ${sort} landing page ${page}:`, error);
       return FAILED_FEED;

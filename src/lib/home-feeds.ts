@@ -12,24 +12,12 @@ export type HomeFeedSort = "newest" | "trending" | "released" | "instant";
 export interface HomeFeed { games: GameCardGame[]; failed: boolean }
 export type HomeFeeds = Record<HomeFeedSort, HomeFeed>;
 
-/** Homepage rows show a horizontal strip of ~12 cards per ranking. */
-const ROW_LIMIT = 12;
-/**
- * The playable row is the full in-place collection — small enough to live
- * entirely in one strip (39 games as of 2026-11-22). Like the sitemap's
- * featured query, match real embed URLs with a http prefix: neq."" lets
- * placeholder values through and would surface unplayable cards.
- */
-const PLAYABLE_ROW_LIMIT = 60;
-/** Trending fetches deeper than its row: the top-bar fallback queue draws from it. */
-const TRENDING_LIMIT = 40;
-
+// These are candidate pools. Only the deduplicated rows reach the browser.
 const FEED_LIMITS: Record<HomeFeedSort, number> = {
-  // Spare games for the ones the top bar already shows (see composeHomeRows).
-  newest: ROW_LIMIT + 10,
-  trending: TRENDING_LIMIT,
-  released: ROW_LIMIT,
-  instant: PLAYABLE_ROW_LIMIT,
+  newest: 32,
+  trending: 54,
+  released: 48,
+  instant: 60,
 };
 
 async function getFeed(sort: HomeFeedSort): Promise<HomeFeed> {
@@ -68,21 +56,13 @@ async function getFeed(sort: HomeFeedSort): Promise<HomeFeed> {
   }
 }
 
-export interface HomeTopBarContent {
-  /** Thirty cards for the top bar: 6 groups of 1 big + 4 small covers. */
-  games: GameCardGame[];
-}
-
-/**
- * The homepage top bar honours hand-picked positions from /admin/featured:
- * 30 positions in six groups of 1 big + 4 small covers, and every unset slot
- * falls back to the trending feed so the bar never shrinks or repeats a game.
- */
+// Fill three groups by default. Honour explicit positions in all six
+// groups supported by the admin, without filling unused trailing groups.
+const DEFAULT_SLOTS = 15;
 const TOPBAR_SLOTS = 30;
-/** Six groups of one big tile + four small covers per top-bar group. */
 const GROUP_SIZE = 5;
 
-async function getTopBarGames(trending: GameCardGame[]): Promise<HomeTopBarContent> {
+async function getTopBarGames(trending: GameCardGame[]): Promise<{ games: GameCardGame[] }> {
   try {
     const supabase = createAdminClient();
     const { data, error } = await supabase
@@ -92,19 +72,20 @@ async function getTopBarGames(trending: GameCardGame[]): Promise<HomeTopBarConte
       .order("position", { ascending: true });
     if (error) throw error;
 
-    const slots: (GameCardGame | null)[] = new Array(TOPBAR_SLOTS).fill(null);
+    const slots: (GameCardGame | null)[] = new Array(DEFAULT_SLOTS).fill(null);
     const used = new Set<string>();
     for (const row of data || []) {
       const position = Number(row?.position);
       const game = Array.isArray(row?.games) ? row.games[0] : row?.games;
       if (!Number.isInteger(position) || position < 1 || position > TOPBAR_SLOTS || !game) continue;
+      while (slots.length < position) slots.push(...Array(GROUP_SIZE).fill(null));
       slots[position - 1] = normalizePublicGameCards([game])[0];
       used.add(slots[position - 1]!.id);
     }
-    const fallbackQueue = trending.filter((game) => !used.has(game.id));
-    // Fill unset slots with the trending ranking, but unset BIG tiles draw
-    // first: the largest surfaces should own the hottest remaining games
-    // instead of whichever game happens to land on position 6, 11, 16…
+    // Reserve a full row after excluding hand-picked games. Otherwise a
+    // pinned #1 would push the last Trending card far down the chart.
+    const available = trending.filter((game) => !used.has(game.id));
+    const fallbackQueue = [...available.slice(12), ...available.slice(0, 12)];
     const unset = [...slots.keys()].filter((index) => !slots[index]);
     const fillOrder = [
       ...unset.filter((index) => index % GROUP_SIZE === 0),
@@ -116,7 +97,7 @@ async function getTopBarGames(trending: GameCardGame[]): Promise<HomeTopBarConte
     return { games: slots.filter((game): game is GameCardGame => Boolean(game)) };
   } catch (error) {
     console.error("Could not load curated home featured slots:", error);
-    return { games: trending };
+    return { games: trending.slice(0, DEFAULT_SLOTS) };
   }
 }
 

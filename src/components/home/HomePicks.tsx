@@ -15,14 +15,14 @@ export function HomePicks({ games }: { games: GameCardGame[] }) {
     <section aria-labelledby="home-picks-heading" className="home-row">
       <div className="home-row-head">
         <h2 id="home-picks-heading" className="home-row-title">
-          <Sparkles className="home-row-title-icon" aria-hidden="true" />
+          <Sparkles className="home-row-title-icon text-primary" aria-hidden="true" />
           Featured games
         </h2>
       </div>
       <HomeRail label="featured games">
         {games.map((game) => (
           <div className="home-row-item" key={game.id}>
-            <GameCard game={game} overlayMeta />
+            <GameCard game={game} overlayMeta hideStatus />
           </div>
         ))}
       </HomeRail>

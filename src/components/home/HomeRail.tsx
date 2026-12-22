@@ -34,12 +34,10 @@ export function HomeRail({ label, className = "home-row-track", children }: {
   function advance(direction: number) {
     const el = track.current;
     if (!el) return;
-    const first = el.firstElementChild;
-    if (!first) return;
-    // A mobile mosaic group contains five side-by-side cards. Page by card
-    // in that layout, and by group in the desktop mosaic.
-    const items = first.getBoundingClientRect().width > el.clientWidth
-      ? first.querySelectorAll("a")
+    // The mosaic snaps at each large tile, every 3 cards on phones
+    // and every 5 on desktop. Other rows advance by whole cards.
+    const items = className === "home-topbar-track"
+      ? Array.from(el.children).filter((item) => getComputedStyle(item).scrollSnapAlign === "start")
       : el.children;
     const stride = items.length > 1
       ? items[1].getBoundingClientRect().left - items[0].getBoundingClientRect().left

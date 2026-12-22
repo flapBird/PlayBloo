@@ -947,18 +947,78 @@ body.game-fullscreen .site-main {
 .site-brand-icon { filter: saturate(2.4) brightness(.9); }
 .home-discovery-toolbar { margin-top: 1rem; border: 0; border-bottom: 1px solid var(--border); background: transparent; border-radius: 0; box-shadow: none; padding: 0 0 .75rem; }
 
-.home-topbar-track { display: flex; gap: .5rem; overflow-x: auto; overscroll-behavior-x: contain; --tb-gap: .5rem; }
-.home-topbar-group { width: 68%; flex-shrink: 0; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--tb-gap); }
-.home-topbar-big { grid-column: 1; grid-row: 1 / span 2; min-width: 0; }
-.home-topbar-smalls { grid-column: 2 / span 2; grid-row: 1 / span 2; display: grid; grid-template-columns: 1fr 1fr; gap: var(--tb-gap); min-width: 0; }
-.home-topbar-small { min-width: 0; aspect-ratio: 16 / 9; }
-.home-topbar-big, .home-topbar-small { position: relative; border-radius: .95rem; }
-@media (width < 640px) {
-  .home-topbar-group { display: flex; width: auto; }
-  .home-topbar-smalls { display: contents; }
-  .home-topbar-big, .home-topbar-small { width: 58vw; aspect-ratio: 16 / 9; }
+/* A single set of anchors reflows from five-cover groups to trios.
+   Each large tile spans two columns and both rows. */
+.home-topbar-track {
+  isolation: isolate;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(calc((100% - 3rem) / 6), 14.5rem);
+  grid-template-rows: repeat(2, 1fr);
+  gap: .5rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
 }
-
+.home-topbar-track > a { aspect-ratio: 16 / 9; border-radius: .9rem; }
+.home-topbar-name { padding: 0 .65rem .45rem; font-size: .78rem; }
+@media (width >= 640px) {
+  .home-topbar-track > a:nth-child(5n+1) {
+    grid-area: span 2 / span 2;
+    aspect-ratio: auto;
+    scroll-snap-align: start;
+  }
+  .home-topbar-track > a:nth-child(5n+1) .home-topbar-name { font-size: 1rem; }
+}
+@media (width < 640px) {
+  .home-topbar-track { grid-auto-columns: calc((100% - .875rem) / 3); gap: .4375rem; }
+  .home-topbar-track > a { border-radius: .7rem; }
+  .home-topbar-track > a:nth-child(3n+1) {
+    grid-area: span 2 / span 2;
+    aspect-ratio: auto;
+    scroll-snap-align: start;
+  }
+  .home-topbar-name { font-size: .7rem; padding: 0 .4rem .3rem; }
+  .home-topbar-track > a:nth-child(3n+1) .home-topbar-name { font-size: .9rem; padding: 0 .6rem .5rem; }
+}
+.home-chart-position {
+  position: absolute;
+  top: .45rem;
+  left: .45rem;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: .15rem;
+  padding: .2rem .48rem;
+  border-radius: .45rem;
+  background: #11121cec;
+  color: #ffca77;
+  font-weight: 850;
+  font-size: .84rem;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.home-topbar-track .home-chart-position { left: auto; right: .5rem; }
+.home-topbar-track > a:only-child { aspect-ratio: 16 / 9; }
+.home-categories, .home-categories > div, .home-categories a {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.home-categories { margin-top: 1rem; font-size: .85rem; font-weight: 650; }
+.home-categories > div { min-width: 0; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.home-categories a {
+  flex: none;
+  padding: .5rem .85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  white-space: nowrap;
+}
+.home-categories a:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+.home-categories a:hover { background: var(--accent); border-color: var(--primary); }
+.home-categories svg { color: var(--primary); }
+.home-categories > a { gap: .15rem; color: var(--primary); }
 .home-rail { position: relative; min-width: 0; --home-card-width: clamp(148px, 16.5vw, 196px); }
 .home-rail-arrow { display: none; }
 @media (hover: hover) and (pointer: fine) {
@@ -997,7 +1057,6 @@ body.game-fullscreen .site-main {
     /* Leave the first 32px of the next cover in view at each page stop. */
     --home-card-width: calc((100cqi - 2rem) / var(--home-columns) - var(--home-rail-gap));
   }
-  .home-topbar-group { max-width: 58rem; }
   .home-rows { gap: 1rem; margin-top: 1.25rem; }
   .home-row-head { margin-bottom: .625rem; }
   .home-row-track { gap: var(--home-rail-gap); padding-bottom: .2rem; }
@@ -1085,6 +1144,36 @@ body.game-fullscreen .site-main {
   @media (prefers-reduced-motion: no-preference) {
     .game-card-media > .game-card-meta { transition: opacity 150ms ease; }
   }
+}
+
+@media (width < 1024px) {
+  .home-rows { gap: 1.1rem; margin-top: 1rem; }
+  .home-row-head { margin-bottom: .55rem; }
+  .home-row-title { font-size: 1.17rem; }
+  .home-row-track { gap: .625rem; padding-bottom: .15rem; scroll-snap-type: x proximity; }
+  .home-row-item .game-card .game-card-copy { padding: .4rem .1rem .1rem; }
+  .home-row-item .game-card .game-card-title { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .85rem; }
+  .home-row-item .game-card-media { border-radius: .7rem; }
+  .home-categories { margin-top: .75rem; font-size: .78rem; }
+  .home-categories a { padding: .45rem .65rem; gap: .35rem; }
+}
+@media (width < 640px) {
+  .home-page .home-rail { --home-card-width: clamp(120px, 35vw, 156px); }
+  .home-chart-position { top: .3rem; left: .3rem; font-size: .75rem; padding: .12rem .38rem; }
+}
+
+/* Touch cards are too narrow for genre and destination text together.
+   The link still carries both in its accessible description. */
+@media (hover: none) and (width < 1024px) {
+  .home-row-item .game-card-media > .game-card-meta {
+    inset: auto .35rem .35rem auto;
+    background: #10111ad9;
+    border-radius: 50%;
+    padding: .3rem;
+  }
+  .home-row-item .game-card-meta > :first-child { display: none; }
+  .home-row-item .game-card-mode:has(svg) { font-size: 0; gap: 0; }
+  .home-row-item .game-card-meta:not(:has(svg)) { border-radius: .35rem; padding: .15rem .4rem; }
 }
 
 /* Shimmer skeleton behind lazy cover images (see GameCover.tsx). The overlay

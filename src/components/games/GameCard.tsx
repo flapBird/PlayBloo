@@ -14,9 +14,10 @@ interface GameCardProps {
   badges?: string[];
   eagerImage?: boolean;
   overlayMeta?: boolean;
+  hideStatus?: boolean;
 }
 
-export function GameCard({ game, badges = [], eagerImage = false, overlayMeta = false }: GameCardProps) {
+export function GameCard({ game, badges = [], eagerImage = false, overlayMeta = false, hideStatus = false }: GameCardProps) {
   const playMode = getGamePlayMode({
     iframe_url: game.iframe_url || null,
     external_url: game.external_url || null,
@@ -24,7 +25,7 @@ export function GameCard({ game, badges = [], eagerImage = false, overlayMeta = 
     official_website_url: game.official_website_url || null,
   });
   const statusBadge = getDiscoveryStatusBadge(game);
-  const visibleBadge = badges[0] || statusBadge;
+  const visibleBadge = hideStatus ? null : badges[0] || statusBadge;
   const primaryCategory = game.categories?.[0];
 
   const genre = primaryCategory?.name || "Browser game";

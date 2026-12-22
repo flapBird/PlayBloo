@@ -20,7 +20,7 @@ const PICKS = [{ slug: 'b', blurb: 'B first' }, { slug: 'a', blurb: 'A second' }
  * tell a cached read from one that went back to the database.
  */
 function setup() {
-  const state = { failing: new Set(), homePicks: { data: [], error: null } };
+  const state = { failing: new Set(), slots: [], ranking: null, homePicks: { data: [], error: null } };
   const calls = [];
   const errors = [];
   const cacheOptions = [];
@@ -44,13 +44,15 @@ function setup() {
         then(resolve, reject) {
           let rows;
           if (table === 'home_picks') rows = run('home_picks', state.homePicks);
+          else if (table === 'home_featured_slots') rows = run('slots', { data: state.slots, error: null });
+          else if (table === 'games' && state.ranking) rows = run('ranking', { data: state.ranking, error: null });
           else if (table === 'games' && slugs) rows = run('pick-games', { data: CATALOGUE.filter(game => slugs.includes(game.slug) && game.slug !== 'hidden'), error: null });
           else rows = run(`games:${columns}:${range?.[0]}`, { data: [card('new-1'), card('new-2')], error: null, count: 2 });
           return Promise.resolve(rows).then(resolve, reject);
         },
       };
       // The chainable builders that never change what the mock returns.
-      for (const name of ['not', 'lte', 'gte', 'limit']) query[name] = () => query;
+      for (const name of ['not', 'lte', 'gte', 'limit', 'like']) query[name] = () => query;
       return query;
     },
   };
@@ -199,4 +201,21 @@ test('when even the static list cannot be read the strip is empty for one render
   app.state.failing.clear();
   app.state.homePicks = { data: [{ position: 1, blurb: 'Curated', game: card('new-1') }], error: null };
   assert.equal((await app.home.getHomePickGames()).length, 1);
+});
+
+test('homepage reserves twelve unpinned chart entries and honours later admin slots', async () => {
+  const { state, home } = setup();
+  state.ranking = Array.from({ length: 54 }, (_, i) => card('rank-' + (i + 1)));
+  state.slots = [{ position: 1, games: card('rank-1') }, { position: 30, games: null }];
+  const { topBar } = await home.getHomeContent();
+  assert.equal(topBar.games.length, 15);
+  assert.equal(topBar.games[0].slug, 'rank-1');
+  const slugs = new Set(topBar.games.map(game => game.slug));
+  assert.equal(slugs.size, 15);
+  assert.ok(state.ranking.slice(1, 13).every(game => !slugs.has(game.slug)));
+  state.slots.push({ position: 17, games: card('rank-15') });
+  const extended = (await home.getHomeContent()).topBar.games;
+  assert.equal(extended.length, 20);
+  assert.equal(extended[16].slug, 'rank-15');
+  assert.equal(new Set(extended.map(game => game.slug)).size, 20);
 });

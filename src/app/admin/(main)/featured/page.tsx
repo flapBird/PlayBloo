@@ -118,8 +118,8 @@ export default function AdminHomeFeatured() {
       <div>
         <h1 className="flex items-center gap-2 text-2xl font-bold"><LayoutGrid className="h-6 w-6" /> Home Featured</h1>
         <p className="text-sm text-muted-foreground">
-          Curate the homepage top bar: 30 positions in six groups of one big tile + four small covers.
-          Unset positions fall back to the trending ranking, and unpublished games never render publicly.
+          The homepage shows 15 positions by default. Placing a game in groups 4–6 extends the row through that group.
+          Each desktop group has one large and four small covers. Mobile groups show one large and two small covers. Empty positions use trending games.
         </p>
       </div>
 
