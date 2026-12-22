@@ -91,7 +91,7 @@ gatefront 特例（2026-12-15 上架，《枪火军团 · GATEFRONT》，作者 
 
 # 首页各排约定（2026-12-23）
 
-- 顺序：顶部推荐 → 分类快捷入口 → New games → Trending now → Featured games → 分类排 → Playable right here → Recently released → Guides。
+- 顺序：顶部推荐 → 分类快捷入口（仅小于 1024px，桌面使用左侧分类栏）→ New games → Trending now → Featured games → 分类排 → Playable right here → Recently released → Guides。
 - 顶部推荐默认 15 个，桌面每组一大四小、手机一大两小。后台仍可指定第 16–30 位，按最末指定位置补齐桌面组。手选位优先，自动补位时为 Trending now 预留未被手选的前 12 款。热门数字沿用去重前榜单名次。
 - 首页所有游戏卡片按 slug 去重，包含横滑后才可见的卡片。分排规则集中在 `src/lib/home-layout.ts` 的 `composeHomeRows`，修改后跑 `tests/catalog/home-layout.test.mjs`。普通排最多 12 款，分类排需至少 8 款有封面且未出现的游戏，最多 10 款。未展示的排不占用游戏。
 - Featured games 保留编辑顺序，重复项由可站内游玩的游戏按游玩量补位。标题下不放文字，标题旁不放说明，推荐语只作为后台 `/admin/picks` 备注。

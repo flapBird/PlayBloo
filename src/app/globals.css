@@ -1005,18 +1005,39 @@ body.game-fullscreen .site-main {
   align-items: center;
   gap: .5rem;
 }
-.home-categories { margin-top: 1rem; font-size: .85rem; font-weight: 650; }
-.home-categories > div { min-width: 0; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.home-categories { margin-top: .5rem; font-size: .8125rem; font-weight: 600; }
+@media (width >= 1024px) {
+  .home-categories { display: none; }
+}
+.home-categories > div {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 1rem) / 3);
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+}
+.home-categories > div a { justify-content: center; padding-inline: 0; scroll-snap-align: start; }
+@media (width < 420px) {
+  .home-categories > div svg { display: none; }
+}
+@media (width >= 640px) {
+  .home-categories > div { grid-auto-columns: calc((100% - 2rem) / 5); }
+}
 .home-categories a {
   flex: none;
-  padding: .5rem .85rem;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--card);
+  min-height: 2.5rem;
+  padding-inline: .35rem;
+  gap: .35rem;
+  border-radius: .375rem;
+  color: var(--muted-foreground);
   white-space: nowrap;
 }
 .home-categories a:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
-.home-categories a:hover { background: var(--accent); border-color: var(--primary); }
+.home-categories a:hover { color: var(--foreground); }
 .home-categories svg { color: var(--primary); }
 .home-categories > a { gap: .15rem; color: var(--primary); }
 .home-rail { position: relative; min-width: 0; --home-card-width: clamp(148px, 16.5vw, 196px); }
@@ -1154,8 +1175,7 @@ body.game-fullscreen .site-main {
   .home-row-item .game-card .game-card-copy { padding: .4rem .1rem .1rem; }
   .home-row-item .game-card .game-card-title { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .85rem; }
   .home-row-item .game-card-media { border-radius: .7rem; }
-  .home-categories { margin-top: .75rem; font-size: .78rem; }
-  .home-categories a { padding: .45rem .65rem; gap: .35rem; }
+  .home-categories + .home-rows { margin-top: .5rem; }
 }
 @media (width < 640px) {
   .home-page .home-rail { --home-card-width: clamp(120px, 35vw, 156px); }
