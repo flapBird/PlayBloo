@@ -10,7 +10,7 @@ import { HomeTopBar } from "@/components/home/HomeTopBar";
 import { getHomeContent, getHomePickGames } from "@/lib/home-feeds";
 import { composeHomeRows } from "@/lib/home-layout";
 
-export const revalidate = 7200;
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -22,7 +22,7 @@ export default async function HomePage() {
   const [{ feeds, topBar, spotlights }, picks, categories] = await Promise.all([
     getHomeContent(), getHomePickGames(), getCategoryNav(),
   ]);
-  // The row order and the "never on screen twice" rule are in composeHomeRows.
+  // Reserve the chart before allocating the other rows.
   const { newest, trending, featured, categoryRows, instant, released, ranks } = composeHomeRows({ topBar: topBar.games, feeds, spotlights, picks });
 
   return (

@@ -51,7 +51,7 @@ interface MetricsListResult {
   cursor?: string;
 }
 
-interface MetricsBucket {
+export interface MetricsBucket {
   put(
     key: string,
     value: string,
@@ -98,7 +98,7 @@ const MAX_RECENT = 50;
 /** How many attempts a conditional write gets before the sample is dropped. */
 const WRITE_ATTEMPTS = 5;
 
-function getMetricsBucket() {
+export function getMetricsBucket() {
   // Build-time prerendering must not write metrics: the build has no real
   // request context, and 1000+ pre-rendered pages would flood the store.
   // (The existing `queryTimeout` in the game page uses the same guard.)

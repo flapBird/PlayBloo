@@ -107,7 +107,7 @@ export default function AdminHomeFeatured() {
     if (!res.ok) {
       setNotice({ kind: "error", text: json.error || "Save failed" });
     } else {
-      setNotice({ kind: "ok", text: "Saved. The homepage mosaic refreshes right away (unset slots fall back to trending)." });
+      setNotice({ kind: "ok", text: "Saved. Empty slots are filled automatically." });
       await loadSlots();
     }
     setSaving(false);
@@ -118,8 +118,8 @@ export default function AdminHomeFeatured() {
       <div>
         <h1 className="flex items-center gap-2 text-2xl font-bold"><LayoutGrid className="h-6 w-6" /> Home Featured</h1>
         <p className="text-sm text-muted-foreground">
-          The homepage shows 15 positions by default. Placing a game in groups 4–6 extends the row through that group.
-          Each desktop group has one large and four small covers. Mobile groups show one large and two small covers. Empty positions use trending games.
+          Pin games in any of the 30 positions. Empty slots mix popular games, trending titles, new arrivals and discoveries.
+          Each desktop group has one large and four small covers. Mobile groups show one large and two small covers.
         </p>
       </div>
 
@@ -152,7 +152,7 @@ export default function AdminHomeFeatured() {
                     </div>
                   </div>
                 ) : (
-                  <div className="flex-1 text-sm text-muted-foreground">Empty — auto from trending</div>
+                  <div className="flex-1 text-sm text-muted-foreground">Automatic pick</div>
                 )}
                 <div className="flex shrink-0 items-center gap-2">
                   {slot.game && (

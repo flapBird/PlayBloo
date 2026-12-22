@@ -1,4 +1,6 @@
 import { createAdminClient } from "@/lib/supabase/admin";
+import { currentChart } from "@/lib/trending-feed";
+import { HOUR } from "@/lib/trending";
 import { readMetric, readRecentMetric, summarize } from "@/lib/metrics";
 import {
   MONITORING_HISTORY_DAYS,
@@ -10,12 +12,13 @@ export const dynamic = "force-dynamic";
 
 async function getMonitoringData(): Promise<MonitoringData> {
   const supabase = createAdminClient();
-  const [renderSamples, sitemapSamples, urlSamples, slowestRenders, publishedGames] = await Promise.all([
+  const [renderSamples, sitemapSamples, urlSamples, slowestRenders, publishedGames, chart] = await Promise.all([
     readMetric("game_render_ms", MONITORING_HISTORY_DAYS),
     readMetric("sitemap_generate_ms", MONITORING_HISTORY_DAYS),
     readMetric("sitemap_urls", MONITORING_HISTORY_DAYS),
     readRecentMetric("game_render_ms", 1),
     supabase.from("games").select("id", { count: "exact", head: true }).eq("is_published", true),
+    currentChart(),
   ]);
 
   const render = summarize(renderSamples);
@@ -24,6 +27,11 @@ async function getMonitoringData(): Promise<MonitoringData> {
   const published = publishedGames.count || 0;
 
   return {
+    trending: chart && {
+      at: new Date(chart.hour * HOUR).toISOString(),
+      windows: chart.windows,
+      active: chart.ids.length,
+    },
     publishedGames: published,
     sitemapUrls: urls.latest || 0,
     shardThreshold: SITEMAP_SHARD_THRESHOLD,
@@ -62,7 +70,7 @@ export default async function AdminMonitoring() {
       <div>
         <h1 className="text-2xl font-bold">Monitoring</h1>
         <p className="text-sm text-muted-foreground">
-          Crawl readiness: cache hit rate, cold render cost and sitemap generation time
+          Cache hits, render times, sitemap generation and trending activity
         </p>
       </div>
 

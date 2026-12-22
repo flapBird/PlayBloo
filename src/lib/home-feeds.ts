@@ -5,6 +5,8 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { getCategory, getCategoryGames } from "@/lib/category-data";
 import { queryTimeout } from "@/lib/query-timeout";
 import { HOME_GAME_CARD_FIELDS, LEGACY_GAME_CARD_FIELDS, normalizePublicGameCards } from "@/lib/discovery-data";
+import { topPicks } from "@/lib/top-picks";
+import { trendingPage } from "@/lib/trending-feed";
 import { HOME_PICKS } from "@/lib/priority-pages";
 import type { GameCardGame } from "@/components/games/GameCard";
 
@@ -12,18 +14,20 @@ export type HomeFeedSort = "newest" | "trending" | "released" | "instant";
 export interface HomeFeed { games: GameCardGame[]; failed: boolean }
 export type HomeFeeds = Record<HomeFeedSort, HomeFeed>;
 
-// These are candidate pools. Only the deduplicated rows reach the browser.
-const FEED_LIMITS: Record<HomeFeedSort, number> = {
-  newest: 32,
+// These are candidate pools. Only the chosen cards reach the browser.
+const FEED_LIMITS: Record<HomeFeedSort | "popular", number> = {
+  newest: 54,
+  popular: 48,
   trending: 54,
   released: 48,
   instant: 60,
 };
 
-async function getFeed(sort: HomeFeedSort): Promise<HomeFeed> {
+async function getFeed(sort: HomeFeedSort | "popular"): Promise<HomeFeed> {
   try {
     const supabase = createAdminClient();
     const query = (fields: string) => {
+      if (sort === "trending") return trendingPage(fields, 0, FEED_LIMITS.trending);
       let request = supabase.from("games").select(fields).eq("is_published", true);
 
       // Rank the entire published catalog, using the same order as Search.
@@ -31,8 +35,8 @@ async function getFeed(sort: HomeFeedSort): Promise<HomeFeed> {
         request = request.not("release_date", "is", null)
           .lte("release_date", new Date().toISOString().slice(0, 10))
           .order("release_date", { ascending: false });
-      } else if (sort === "trending") {
-        request = request.order("hot_score", { ascending: false }).order("play_count", { ascending: false });
+      } else if (sort === "popular") {
+        request = request.order("play_count", { ascending: false }).order("view_count", { ascending: false });
       } else if (sort === "instant") {
         // "instant" is Popular restricted to games playable right on PlayBloo,
         // matched the same way as the sitemap (real http embed URLs only).
@@ -56,13 +60,8 @@ async function getFeed(sort: HomeFeedSort): Promise<HomeFeed> {
   }
 }
 
-// Fill three groups by default. Honour explicit positions in all six
-// groups supported by the admin, without filling unused trailing groups.
-const DEFAULT_SLOTS = 15;
-const TOPBAR_SLOTS = 30;
-const GROUP_SIZE = 5;
-
-async function getTopBarGames(trending: GameCardGame[]): Promise<{ games: GameCardGame[] }> {
+async function getPinnedGames() {
+  const pins = new Map<number, GameCardGame>();
   try {
     const supabase = createAdminClient();
     const { data, error } = await supabase
@@ -72,40 +71,30 @@ async function getTopBarGames(trending: GameCardGame[]): Promise<{ games: GameCa
       .order("position", { ascending: true });
     if (error) throw error;
 
-    const slots: (GameCardGame | null)[] = new Array(DEFAULT_SLOTS).fill(null);
     const used = new Set<string>();
     for (const row of data || []) {
       const position = Number(row?.position);
       const game = Array.isArray(row?.games) ? row.games[0] : row?.games;
-      if (!Number.isInteger(position) || position < 1 || position > TOPBAR_SLOTS || !game) continue;
-      while (slots.length < position) slots.push(...Array(GROUP_SIZE).fill(null));
-      slots[position - 1] = normalizePublicGameCards([game])[0];
-      used.add(slots[position - 1]!.id);
+      if (!Number.isInteger(position) || position < 1 || position > 30 || !game || used.has(game.id)) continue;
+      pins.set(position, normalizePublicGameCards([game])[0]);
+      used.add(game.id);
     }
-    // Reserve a full row after excluding hand-picked games. Otherwise a
-    // pinned #1 would push the last Trending card far down the chart.
-    const available = trending.filter((game) => !used.has(game.id));
-    const fallbackQueue = [...available.slice(12), ...available.slice(0, 12)];
-    const unset = [...slots.keys()].filter((index) => !slots[index]);
-    const fillOrder = [
-      ...unset.filter((index) => index % GROUP_SIZE === 0),
-      ...unset.filter((index) => index % GROUP_SIZE !== 0),
-    ];
-    for (const index of fillOrder) {
-      slots[index] = fallbackQueue.shift() ?? null;
-    }
-    return { games: slots.filter((game): game is GameCardGame => Boolean(game)) };
   } catch (error) {
     console.error("Could not load curated home featured slots:", error);
-    return { games: trending.slice(0, DEFAULT_SLOTS) };
   }
+  return pins;
 }
 
 async function getSpotlightCategory(slug: string) {
   try {
     const category = await getCategory(slug);
     if (!category) return null;
-    const { games } = await getCategoryGames(category.id, category.slug, 1);
+    const { games, total } = await getCategoryGames(category.id, category.slug, 1);
+    // Thirty picks can use up most of a category's first 24 covers.
+    if (total > games.length) {
+      const next = await getCategoryGames(category.id, category.slug, 2);
+      return { category, games: [...games, ...next.games] };
+    }
     return { category, games };
   } catch (error) {
     console.warn(`Could not load homepage category ${slug}`, error);
@@ -114,12 +103,13 @@ async function getSpotlightCategory(slug: string) {
 }
 
 export async function getHomeContent() {
-  const [newest, trending, released, instant, spotlights] = await Promise.all([
+  const [newest, trending, released, instant, popular, pins, spotlights] = await Promise.all([
     getFeed("newest"), getFeed("trending"), getFeed("released"), getFeed("instant"),
+    getFeed("popular"), getPinnedGames(),
     Promise.all(["simulation", "horror"].map(getSpotlightCategory)),
   ]);
-  const topBar = await getTopBarGames(trending.games);
-  return { feeds: { newest, trending, released, instant } satisfies HomeFeeds, topBar, spotlights };
+  const feeds = { newest, trending, released, instant };
+  return { feeds, topBar: { games: topPicks(feeds, popular.games, pins) }, spotlights };
 }
 
 /**

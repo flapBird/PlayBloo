@@ -43,7 +43,7 @@ function rowsFor({ topBar = numbered('tb', 12), newest = numbered('new', 22), tr
   });
 }
 
-test('the rows are New games, Trending now and Featured games, and no game is on screen twice', () => {
+test('the chart can repeat Top Picks, while New games and Featured avoid both', () => {
   const topBar = numbered('tb', 12);
   const rows = rowsFor({
     topBar,
@@ -52,11 +52,11 @@ test('the rows are New games, Trending now and Featured games, and no game is on
     picks: [playable('trend-01'), playable('trend-02'), playable('new-01'), playable('tb-01'), ...numbered('pick', 8, playable)],
     instant: [playable('pick-01'), playable('trend-03'), ...numbered('play', 28, playable)],
   });
-  equal(slugs(rows.newest), slugs(numbered('new', 12)));
-  equal(slugs(rows.trending), slugs(numbered('trend', 12)));
+  equal(slugs(rows.newest), slugs(numbered('new', 13).filter(g => g.slug !== 'new-02')));
+  equal(slugs(rows.trending), ['tb-05', 'new-02', ...slugs(numbered('trend', 10))]);
   equal(slugs(rows.featured), [...slugs(numbered('pick', 8, playable)), ...slugs(numbered('play', 4, playable))]);
   const onScreen = [...slugs(topBar), ...slugs(rows.newest), ...slugs(rows.trending), ...slugs(rows.featured)];
-  assert.equal(new Set(onScreen).size, onScreen.length);
+  assert.equal(new Set(onScreen).size, onScreen.length - 1);
 });
 
 test('a cover anywhere on the top bar is not repeated, and the row still has twelve', () => {
@@ -113,9 +113,9 @@ test('category rows keep their own rule: nothing from the top bar or trending, a
   equal(slugs(rows.categoryRows[1].games), slugs(numbered('n', 9)));
 });
 
-test('the chart keeps original ranks after deduplication', () => {
+test('the chart always starts at one, even when the winner is pinned', () => {
   const rows = rowsFor({ trending: [game('tb-01'), game('new-02'), game('third')] });
-  equal(slugs(rows.trending), ['third']);
+  equal(slugs(rows.trending), ['tb-01', 'new-02', 'third']);
   assert.equal(rows.ranks.get('third'), 3);
   assert.equal(rows.ranks.get('tb-01'), 1);
 });

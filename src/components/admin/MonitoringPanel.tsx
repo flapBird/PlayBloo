@@ -14,6 +14,7 @@ export interface MetricTrend {
 }
 
 export interface MonitoringData {
+  trending: { at: string; windows: number[]; active: number } | null;
   publishedGames: number;
   sitemapUrls: number;
   shardThreshold: number;
@@ -252,6 +253,18 @@ export function MonitoringPanel({ initial }: { initial: MonitoringData }) {
           </div>
         </div>
       </div>
+
+      <section className="rounded-xl border bg-card p-6">
+        <h2 className="font-semibold">Trending games</h2>
+        <p className="mt-1 text-sm text-muted-foreground">
+          {data.trending
+            ? <>Last snapshot {data.trending.at.slice(0, 16).replace("T", " ")} UTC · {data.trending.active} active games · {" "}
+              {data.trending.windows.length
+                ? data.trending.windows.map((hours) => hours === 24 ? "24 hours" : hours === 168 ? "7 days" : "weekly growth").join(" / ")
+                : "Collecting the first 24 hours of data"}</>
+            : "No recent snapshot. The chart uses lifetime plays."}
+        </p>
+      </section>
 
       {data.slowestRenders.length > 0 && (
         <div className="rounded-xl border bg-card p-6">

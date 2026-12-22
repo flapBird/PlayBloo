@@ -19,7 +19,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     "trending",
     pageNumber((await searchParams).page),
     "Trending Browser Games This Week",
-    "Browser games trending on PlayBloo right now, ranked by a recency-weighted play and view score. Catch new releases and revivals climbing the chart.",
+    "See which browser games are gaining players on PlayBloo. Explore recent favourites, new releases and older games making a comeback.",
   );
 }
 
@@ -37,16 +37,16 @@ export default async function TrendingPage({ searchParams }: Props) {
   const about = {
     heading: "How the trending chart works",
     paragraphs: [
-      <>Trending is where new arrivals prove themselves — a fresh import that gets played in its first days climbs fast, then settles into its long-term position once the wave passes. Seasonal revivals and older games getting a second wind resurface here the same way.</>,
-      <>The score re-sorts continuously as sessions come in, so positions shift during the day rather than on a schedule — refreshing genuinely helps.{" "}
+      <>We compare game launches over the last 24 hours and the last seven days. Games that gained more launches this week than last week get a boost. For games that open on another site, we count clicks to play there.</>,
+      <>The chart is calculated hourly. While we collect enough history, we use the available time periods and fill any gaps with the most played games.{" "}
       {additions.weekCount > 0
-        ? <><strong>{additions.weekCount} games</strong> were added in the last seven days, and several cards on page one did not exist on the site a week ago.</>
+        ? <><strong>{additions.weekCount} games</strong> joined PlayBloo in the last seven days.</>
         : null}</>,
     ],
     facts: [
-      { title: "Recency-weighted", text: "Recent sessions count far more than lifetime totals in the score." },
-      { title: "Continuously live", text: "No fixed refresh schedule — the chart moves as plays arrive." },
-      { title: "Read it beside the others", text: "New lists by arrival date, Most Played is all-time; trending is the overlap." },
+      { title: "Last 24 hours", text: "Half the score comes from launches in the past day." },
+      { title: "Last seven days", text: "Weekly launches account for 30% of the score." },
+      { title: "Weekly growth", text: "The remaining 20% rewards gains over the previous week." },
     ],
   };
 

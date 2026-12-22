@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { unstable_cache } from "next/cache";
 import { ArrowRight, BookOpen, LayoutGrid, List, SlidersHorizontal } from "lucide-react";
+import { publishedGames, trendingPage } from "@/lib/trending-feed";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getGuideSearchIndex } from "@/lib/guides";
 import { getCachedCategoryCatalog, normalizePublicGameCards, PUBLIC_GAME_CARD_FIELDS } from "@/lib/discovery-data";
@@ -53,21 +54,26 @@ async function searchGames(filters: PublicSearchFilters): Promise<{ games: GameC
   if (ids && !ids.size) return { games: [], total: 0 };
   // Dynamic search results only need list/card fields. Selecting the full game
   // row also transferred long editorial copy, screenshots and source JSON.
-  let query = supabase.from("games").select(PUBLIC_GAME_CARD_FIELDS, { count: "exact" }).eq("is_published", true);
-  if (ids) query = query.in("id", [...ids]);
-  if (filters.playMode === "embedded") query = query.not("iframe_url", "is", null).neq("iframe_url", "");
-  if (filters.platform) query = query.contains("platforms", [filters.platform]);
-  if (filters.price === "free") query = query.in("monetization", ["free", "free-with-ads", "freemium"]);
-  if (filters.price === "paid") query = query.eq("monetization", "paid");
-  if (filters.status) query = query.eq("development_status", filters.status);
+  const filter = (query: ReturnType<typeof publishedGames>) => {
+    if (ids) query = query.in("id", [...ids]);
+    if (filters.playMode === "embedded") query = query.not("iframe_url", "is", null).neq("iframe_url", "");
+    if (filters.platform) query = query.contains("platforms", [filters.platform]);
+    if (filters.price === "free") query = query.in("monetization", ["free", "free-with-ads", "freemium"]);
+    if (filters.price === "paid") query = query.eq("monetization", "paid");
+    if (filters.status) query = query.eq("development_status", filters.status);
+    return query;
+  };
+  let query = filter(publishedGames(PUBLIC_GAME_CARD_FIELDS));
   if (filters.sort === "released") query = query.not("release_date", "is", null).lte("release_date", new Date().toISOString().slice(0, 10)).order("release_date", { ascending: false });
   else if (filters.sort === "recently-updated") query = query.not("last_updated_at", "is", null).order("last_updated_at", { ascending: false });
-  else if (filters.sort === "trending") query = query.order("hot_score", { ascending: false }).order("play_count", { ascending: false });
   else if (filters.sort === "popular") query = query.order("play_count", { ascending: false }).order("view_count", { ascending: false });
   // created_at remains the compatibility-safe "added" timestamp until the
   // optional editorial-date migration has been applied in every environment.
   else query = query.order("created_at", { ascending: false });
-  const from = (filters.page - 1) * PAGE_SIZE; const { data, count, error, status } = await query.range(from, from + PAGE_SIZE - 1);
+  const from = (filters.page - 1) * PAGE_SIZE;
+  const { data, count, error, status } = filters.sort === "trending"
+    ? await trendingPage(PUBLIC_GAME_CARD_FIELDS, from, PAGE_SIZE, filter)
+    : await query.range(from, from + PAGE_SIZE - 1);
   if (error && status === 416 && filters.page > 1) {
     const firstPage = await searchGames({ ...filters, page: 1 });
     return { games: [], total: firstPage.total, failed: firstPage.failed };

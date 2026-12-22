@@ -46,7 +46,7 @@ export async function GET() {
 }
 
 // PUT /api/admin/home-featured — replace the whole curated set (unset
-// positions fall back to the trending feed on the homepage).
+// positions are filled by the homepage recommendation mix).
 export async function PUT(request: NextRequest) {
   if (!await getAuthenticatedAdmin()) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const body = await request.json().catch(() => null);

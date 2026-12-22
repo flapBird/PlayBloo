@@ -12,7 +12,7 @@ const ROW_SIZE = 12;
 const CATEGORY_ROW_SIZE = 10;
 const CATEGORY_ROW_MINIMUM = 8;
 
-/** Allocate in reading order, including off-screen cards. A row that cannot
+/** Reserve the chart first, including off-screen cards. A row that cannot
  * reach its minimum must not reserve any games from the following rows. */
 export function composeHomeRows({ topBar, feeds, spotlights, picks }: {
   topBar: GameCardGame[];
@@ -34,8 +34,10 @@ export function composeHomeRows({ topBar, feeds, spotlights, picks }: {
     return [...row.values()];
   }
 
+  // Only Top Picks can repeat a chart entry. Keep #1 through #12 intact.
+  const trending = feeds.trending.games.slice(0, ROW_SIZE);
+  for (const game of trending) shown.add(game.slug);
   const newest = take(feeds.newest.games);
-  const trending = take(feeds.trending.games);
   const playable = feeds.instant.games.filter((game) =>
     getGamePlayMode({ iframe_url: game.iframe_url || null, external_url: game.external_url || null }) === "embedded"
   );
@@ -53,8 +55,6 @@ export function composeHomeRows({ topBar, feeds, spotlights, picks }: {
 
   const instant = take(playable);
   const released = take(feeds.released.games);
-  // Preserve actual chart positions even when a higher-ranked title is
-  // already in the mosaic or the new-games strip.
-  const ranks = new Map(feeds.trending.games.map((game, i) => [game.slug, i + 1]));
+  const ranks = new Map(trending.map((game, i) => [game.slug, i + 1]));
   return { newest, trending, featured, categoryRows, instant, released, ranks };
 }
