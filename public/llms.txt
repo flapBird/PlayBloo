@@ -2,7 +2,7 @@
 
 > PlayBloo is a curated free online browser-game platform. Visitors can discover and play games across action, arcade, driving, idle, puzzle, racing, strategy, survival, and other genres without downloading software.
 
-PlayBloo's public content is written in English. Game pages provide researched introductions and available gameplay information. Where available, images appear alongside the text and open in a full-screen gallery. Depending on the game, visitors can play through an embedded player or follow an external play link to the game provider. New titles and editorial collections are added regularly.
+PlayBloo's public content is written in English. Game pages provide researched introductions and available gameplay information. Where available, images appear alongside the text and open in a full-screen gallery. Depending on the game, visitors can play through an embedded player or follow an external play link to the game provider. On [Skittering Pines](https://playbloo.net/game/skittering-pines), select Play to load the game. New titles and editorial collections are added regularly.
 
 ## Main Pages
 

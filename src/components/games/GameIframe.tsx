@@ -26,6 +26,7 @@ export function GameIframe({ src, title, gameId, slug, thumbnailUrl, externalUrl
   // scrolling, so the description stays readable — the player simply scrolls
   // away with it instead of being pinned over the page.
   const [isTheater, setIsTheater] = useState(false);
+  const [started, setStarted] = useState(slug !== "skittering-pines");
   const [iframeLoading, setIframeLoading] = useState(true);
   const [showWakeHint, setShowWakeHint] = useState(false);
   const [showRecovery, setShowRecovery] = useState(false);
@@ -52,10 +53,11 @@ export function GameIframe({ src, title, gameId, slug, thumbnailUrl, externalUrl
   }, []);
 
   useEffect(() => {
-    if (src?.trim()) trackPlay();
-  }, [src, trackPlay]);
+    if (started && src?.trim()) trackPlay();
+  }, [src, started, trackPlay]);
 
   const showHint = () => {
+    if (!started) return;
     setShowWakeHint(true);
     clearTimeout(hintTimer.current);
     hintTimer.current = setTimeout(() => setShowWakeHint(false), 3000);
@@ -139,14 +141,14 @@ export function GameIframe({ src, title, gameId, slug, thumbnailUrl, externalUrl
   }, [isTheater, isFullscreen]);
 
   useEffect(() => {
-    if (!src?.trim()) return;
+    if (!started || !src?.trim()) return;
     // Only flag recovery when the iframe document itself never finished loading;
     // a slow engine (game.zip etc.) loading inside a loaded iframe is not an error.
     const timer = setTimeout(() => {
       if (!iframeLoaded.current) { setShowRecovery(true); setIframeLoading(false); }
     }, 15000);
     return () => clearTimeout(timer);
-  }, [src]);
+  }, [src, started]);
 
   useEffect(() => () => clearTimeout(hintTimer.current), []);
 
@@ -267,7 +269,7 @@ export function GameIframe({ src, title, gameId, slug, thumbnailUrl, externalUrl
             </div>
           )}
 
-          {iframeLoading && (
+          {started && iframeLoading && (
             <div className="absolute inset-0 z-10 flex items-center justify-center bg-black/60">
               <div role="status" className="text-center text-white"><Loader2 className="mx-auto h-8 w-8 animate-spin" /><p className="mt-3 text-sm">Loading game…</p></div>
             </div>
@@ -281,23 +283,41 @@ export function GameIframe({ src, title, gameId, slug, thumbnailUrl, externalUrl
             </div>
           )}
 
-          <iframe
-            key={reloadKey}
-            ref={iframeRef}
-            src={src || undefined}
-            className={
-              isFullscreen
-                ? "absolute inset-0 h-full w-full"
-                : isTheater
-                  ? "block h-full w-full"
-                  : "block aspect-video min-h-[420px] w-full"
-            }
-            allow="autoplay; fullscreen; gamepad; microphone; camera; clipboard-read; clipboard-write; web-share; accelerometer; gyroscope; xr-spatial-tracking"
-            allowFullScreen
-            title={title}
-            onLoad={() => { iframeLoaded.current = true; setIframeLoading(false); }}
-            onError={() => { setIframeLoading(false); setShowRecovery(true); }}
-          />
+          {started ? (
+            <iframe
+              key={reloadKey}
+              ref={iframeRef}
+              src={src || undefined}
+              className={
+                isFullscreen
+                  ? "absolute inset-0 h-full w-full"
+                  : isTheater
+                    ? "block h-full w-full"
+                    : "block aspect-video min-h-[420px] w-full"
+              }
+              allow="autoplay; fullscreen; gamepad; microphone; camera; clipboard-read; clipboard-write; web-share; accelerometer; gyroscope; xr-spatial-tracking"
+              allowFullScreen
+              title={title}
+              onLoad={() => { iframeLoaded.current = true; setIframeLoading(false); }}
+              onError={() => { setIframeLoading(false); setShowRecovery(true); }}
+            />
+          ) : (
+            <button
+              type="button"
+              onClick={() => setStarted(true)}
+              aria-label={`Play ${title}`}
+              className={`group relative flex w-full cursor-pointer items-center justify-center focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white ${
+                isFullscreen || isTheater ? "h-full" : "aspect-video min-h-[420px]"
+              }`}
+            >
+              {thumbnailUrl && (
+                <Image src={thumbnailUrl} alt="" fill unoptimized loading="eager" className="object-cover opacity-65" />
+              )}
+              <span className="relative inline-flex items-center gap-2 rounded-full bg-primary px-8 py-3 text-lg font-bold text-primary-foreground shadow-lg motion-safe:transition-transform motion-safe:group-hover:scale-105">
+                <Play className="size-5 fill-current" /> Play
+              </span>
+            </button>
+          )}
         </div>
         {!isFullscreen && (
           <div className={isTheater ? "shrink-0 space-y-2 border-t bg-card px-3 py-2" : "space-y-2 border-t bg-card p-3"}>
@@ -310,6 +330,7 @@ export function GameIframe({ src, title, gameId, slug, thumbnailUrl, externalUrl
                   aria-label="Reload game"
                   title="Reload game"
                   onClick={reload}
+                  disabled={!started}
                 >
                   <RotateCcw className="h-4 w-4" />
                 </Button>
