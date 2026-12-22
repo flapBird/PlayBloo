@@ -28,6 +28,7 @@ import { cdnCoverUrl, getExternalGameUrl, getGamePlayMode } from "@/lib/game-uti
 import { GameInfo } from "@/components/games/GameInfo";
 import { NativeBannerAd } from "@/components/games/NativeBannerAd";
 import { GameFaq } from "@/components/games/GameFaq";
+import { GameScreenshots } from "@/components/games/GameScreenshots";
 
 import { GameNeighbors } from "@/components/games/GameNeighbors";
 import { GameViewTracker } from "@/components/analytics/GameViewTracker";
@@ -182,6 +183,9 @@ export default async function GamePage({ params }: Props) {
   const faq = (game.faq || []).filter(
     (entry): entry is GameFaqEntry => Boolean(entry?.question?.trim() && entry?.answer?.trim()),
   );
+  // Screenshots are optional metadata; drop blanks so a stray empty string
+  // never renders a broken tile or an empty lightbox.
+  const screenshots = (game.screenshots || []).filter((src): src is string => Boolean(src?.trim()));
   return (
     <div className="container game-page mx-auto grid grid-cols-1 items-start gap-8 px-4 py-6 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_360px]">
       <GameViewTracker gameId={game.id} />
@@ -320,6 +324,13 @@ export default async function GamePage({ params }: Props) {
               <div className="text-muted-foreground leading-relaxed whitespace-pre-wrap">
                 {game.description}
               </div>
+            </section>
+          )}
+
+          {screenshots.length > 0 && (
+            <section>
+              <h2 className="text-xl font-bold mb-3">Screenshots</h2>
+              <GameScreenshots screenshots={screenshots} title={game.title} />
             </section>
           )}
 
