@@ -2,11 +2,11 @@
 
 > PlayBloo is a curated free online browser-game platform. Visitors can discover and play games across action, arcade, driving, idle, puzzle, racing, strategy, survival, and other genres without downloading software.
 
-PlayBloo's public content is written in English. Game pages provide researched introductions and available gameplay information. Depending on the game, visitors can play through an embedded player or follow an external play link to the game provider. New titles and editorial collections are added regularly.
+PlayBloo's public content is written in English. Game pages provide researched introductions and available gameplay information. Where available, images appear alongside the text and open in a full-screen gallery. Depending on the game, visitors can play through an embedded player or follow an external play link to the game provider. New titles and editorial collections are added regularly.
 
 ## Main Pages
 
-- [Home](https://playbloo.net/): Browse curated picks, trending games, and [newly added games](https://playbloo.net/new-games), followed by dedicated [Simulation Games](https://playbloo.net/category/simulation) and [Horror Games](https://playbloo.net/category/horror) rows when available. Further rows highlight guides, editorial recommendations, recent releases, and games playable on PlayBloo.
+- [Home](https://playbloo.net/): Browse curated picks, [newly added games](https://playbloo.net/new-games), trending games, and featured games. Further rows highlight selected categories, recent releases, games playable on PlayBloo, and guides.
 - [Browse All Games](https://playbloo.net/search): Search the published game catalog from the header and browse full-width results with pagination and grid or list views (grid by default).
 - [Newest Games](https://playbloo.net/new-games): Games ordered by the date they were added to PlayBloo, newest first.
 - [Trending Games](https://playbloo.net/search?sort=trending): Games ranked using recent interest and play activity.

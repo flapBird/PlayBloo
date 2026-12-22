@@ -28,7 +28,7 @@ import { cdnCoverUrl, getExternalGameUrl, getGamePlayMode } from "@/lib/game-uti
 import { GameInfo } from "@/components/games/GameInfo";
 import { NativeBannerAd } from "@/components/games/NativeBannerAd";
 import { GameFaq } from "@/components/games/GameFaq";
-import { GameScreenshots } from "@/components/games/GameScreenshots";
+import { GameArticle } from "@/components/games/GameArticle";
 
 import { GameNeighbors } from "@/components/games/GameNeighbors";
 import { GameViewTracker } from "@/components/analytics/GameViewTracker";
@@ -183,9 +183,15 @@ export default async function GamePage({ params }: Props) {
   const faq = (game.faq || []).filter(
     (entry): entry is GameFaqEntry => Boolean(entry?.question?.trim() && entry?.answer?.trim()),
   );
-  // Screenshots are optional metadata; drop blanks so a stray empty string
-  // never renders a broken tile or an empty lightbox.
-  const screenshots = (game.screenshots || []).filter((src): src is string => Boolean(src?.trim()));
+  const sections = game.content_verified ? [
+    { heading: `About ${game.title}`, text: game.description },
+    { heading: "How to Play", text: game.how_to_play },
+    { heading: "Controls", text: game.controls },
+    { heading: "Tips & Tricks", text: game.tips },
+    { heading: "Features", text: game.features },
+  ].filter((section) => section.text?.trim()) : [];
+  const screenshots = [...new Set((game.screenshots ?? [])
+    .map((url) => url?.trim()).filter((url) => /^https?:\/\//i.test(url)))];
   return (
     <div className="container game-page mx-auto grid grid-cols-1 items-start gap-8 px-4 py-6 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_360px]">
       <GameViewTracker gameId={game.id} />
@@ -291,92 +297,42 @@ export default async function GamePage({ params }: Props) {
         </div>
       </div>
 
+      <div className="min-w-0 space-y-8 px-2 sm:px-8 lg:col-start-1 lg:row-start-2">
+        {/* Editorial voice: the one block that is ours, not the source page's. */}
+        {game.editorial_take?.trim() && (
+          <section className="rounded-xl border border-primary/25 bg-primary/5 p-4">
+            <h2 className="text-xl font-bold mb-3">Why we&apos;re featuring {game.title}</h2>
+            <div className="text-muted-foreground leading-relaxed whitespace-pre-wrap">
+              {game.editorial_take}
+            </div>
+          </section>
+        )}
+
+        <GameArticle key={game.id} title={game.title} sections={sections} screenshots={screenshots} />
+        {!game.content_verified && (
+          <section className="rounded-xl border border-dashed bg-muted/35 p-4">
+            <h2 className="flex items-center gap-2 text-sm font-bold"><ShieldAlert className="h-4 w-4 text-amber-700 dark:text-amber-300" />Editorial verification in progress</h2>
+            <p className="mt-1.5 text-sm leading-6 text-muted-foreground">Detailed gameplay claims are hidden until they have been checked against an official or trusted source. Play availability and catalogue metadata remain visible.</p>
+          </section>
+        )}
+        <GameFaq entries={faq} />
+      </div>
+
       <aside className="game-aside min-w-0 space-y-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          <NativeBannerAd />
-          {relatedGames.length > 0 && (
-            <section>
-              <h3 className="mb-3 text-lg font-bold tracking-tight">Play next</h3>
-              <div className="grid grid-cols-2 gap-3">
-                {[...relatedGames]
-                  .sort((a, b) => Number(Boolean(b.iframe_url?.trim())) - Number(Boolean(a.iframe_url?.trim())))
-                  .map((relatedGame) => (
-                    <RelatedGameCard key={relatedGame.id} game={relatedGame} />
-                  ))}
-              </div>
-            </section>
-          )}
-        </aside>
-
-        <div className="min-w-0 space-y-8 px-2 sm:px-8 lg:col-start-1 lg:row-start-2">
-          {/* Editorial voice: the one block that is ours, not the source page's. */}
-          {game.editorial_take?.trim() && (
-            <section className="rounded-xl border border-primary/25 bg-primary/5 p-4">
-              <h2 className="text-xl font-bold mb-3">Why we&apos;re featuring {game.title}</h2>
-              <div className="text-muted-foreground leading-relaxed whitespace-pre-wrap">
-                {game.editorial_take}
-              </div>
-            </section>
-          )}
-
-          {game.content_verified && game.description && (
-            <section>
-              <h2 className="text-xl font-bold mb-3">About {game.title}</h2>
-              <div className="text-muted-foreground leading-relaxed whitespace-pre-wrap">
-                {game.description}
-              </div>
-            </section>
-          )}
-
-          {screenshots.length > 0 && (
-            <section>
-              <h2 className="text-xl font-bold mb-3">Screenshots</h2>
-              <GameScreenshots screenshots={screenshots} title={game.title} />
-            </section>
-          )}
-
-          {game.content_verified && game.how_to_play && (
-            <section>
-              <h2 className="text-xl font-bold mb-3">How to Play</h2>
-              <div className="text-muted-foreground leading-relaxed whitespace-pre-wrap">
-                {game.how_to_play}
-              </div>
-            </section>
-          )}
-
-          {game.content_verified && game.controls && (
-            <section>
-              <h2 className="text-xl font-bold mb-3">Controls</h2>
-              <div className="text-muted-foreground leading-relaxed whitespace-pre-wrap">
-                {game.controls}
-              </div>
-            </section>
-          )}
-
-          {game.content_verified && game.tips && (
-            <section>
-              <h2 className="text-xl font-bold mb-3">Tips & Tricks</h2>
-              <div className="text-muted-foreground leading-relaxed whitespace-pre-wrap">
-                {game.tips}
-              </div>
-            </section>
-          )}
-
-          {game.content_verified && game.features && (
-            <section>
-              <h2 className="text-xl font-bold mb-3">Features</h2>
-              <div className="text-muted-foreground leading-relaxed whitespace-pre-wrap">
-                {game.features}
-              </div>
-            </section>
-          )}
-          {!game.content_verified && (
-            <section className="rounded-xl border border-dashed bg-muted/35 p-4">
-              <h2 className="flex items-center gap-2 text-sm font-bold"><ShieldAlert className="h-4 w-4 text-amber-700 dark:text-amber-300" />Editorial verification in progress</h2>
-              <p className="mt-1.5 text-sm leading-6 text-muted-foreground">Detailed gameplay claims are hidden until they have been checked against an official or trusted source. Play availability and catalogue metadata remain visible.</p>
-            </section>
-          )}
-          <GameFaq entries={faq} />
-        </div>
+        <NativeBannerAd />
+        {relatedGames.length > 0 && (
+          <section>
+            <h3 className="mb-3 text-lg font-bold tracking-tight">Play next</h3>
+            <div className="grid grid-cols-2 gap-3">
+              {[...relatedGames]
+                .sort((a, b) => Number(Boolean(b.iframe_url?.trim())) - Number(Boolean(a.iframe_url?.trim())))
+                .map((relatedGame) => (
+                  <RelatedGameCard key={relatedGame.id} game={relatedGame} />
+                ))}
+            </div>
+          </section>
+        )}
+      </aside>
 
       {/* Sequential browsing lives at the end of the page, like article pagination. */}
       {(neighbors.previous || neighbors.next) && (

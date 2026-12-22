@@ -180,6 +180,10 @@ export default function NewGame() {
             <Textarea id="features" name="features" value={form.features} onChange={handleChange} rows={3} />
           </div>
           <div className="space-y-2 md:col-span-2">
+            <Label htmlFor="screenshots_text">Screenshot URLs</Label>
+            <Textarea id="screenshots_text" name="screenshots_text" value={form.screenshots_text} onChange={handleChange} rows={4} placeholder="One URL per line, in reading order" />
+          </div>
+          <div className="space-y-2 md:col-span-2">
             <Label htmlFor="editorial_take">Editorial Take</Label>
             <Textarea id="editorial_take" name="editorial_take" value={form.editorial_take} onChange={handleChange} rows={3} placeholder="Our own recommendation angle — original content, never copied from the source page." />
           </div>
