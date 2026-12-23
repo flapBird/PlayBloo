@@ -24,8 +24,7 @@ export function GameCard({ game, badges = [], eagerImage = false, overlayMeta = 
     original_game_url: game.original_game_url || null,
     official_website_url: game.official_website_url || null,
   });
-  const statusBadge = getDiscoveryStatusBadge(game);
-  const visibleBadge = hideStatus ? null : badges[0] || statusBadge;
+  const visibleBadge = hideStatus ? null : badges[0] || getDiscoveryStatusBadge(game);
   const primaryCategory = game.categories?.[0];
 
   const genre = primaryCategory?.name || "Browser game";

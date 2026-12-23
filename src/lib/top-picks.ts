@@ -1,6 +1,8 @@
 import type { GameCardGame as Card } from "@/components/games/GameCard";
 import type { HomeFeeds } from "@/lib/home-feeds";
 
+const EMBEDDED_BONUS = 3;
+
 // Six groups of five. Each begins with a favourite or a trending game.
 // 12 long-term favourites, 8 trending, 6 new, 4 discoveries.
 const groups = [
@@ -33,13 +35,17 @@ export function topPicks(feeds: HomeFeeds, popular: Card[], pins: Map<number, Ca
     const previous = result.at(-1)?.categories?.[0]?.slug;
     let best: Card | undefined;
     let bestScore = -Infinity;
-    for (const [index, game] of pool.entries()) {
+    for (let index = 0; index < pool.length; index++) {
+      // The on-site bonus is the largest possible adjustment. Once even
+      // that cannot beat the current best, the rest of this pool can stop.
+      if (EMBEDDED_BONUS - index <= bestScore) break;
+      const game = pool[index];
       if (used.has(game.slug)) continue;
       if (!relaxed && (latest.has(game.slug) || (overlap >= overlapLimit && chart.has(game.slug)))) continue;
       // Keep rank significant but give close neighbours with covers, a
       // different genre and an on-site play button a chance to move up.
       const sameGenre = previous && game.categories?.some((category) => category.slug === previous);
-      const score = -index + (game.iframe_url ? 3 : 0) - (sameGenre ? 6 : 0) - (game.thumbnail_url ? 0 : 1000);
+      const score = -index + (game.iframe_url ? EMBEDDED_BONUS : 0) - (sameGenre ? 6 : 0) - (game.thumbnail_url ? 0 : 1000);
       if (score > bestScore) { best = game; bestScore = score; }
     }
     return best;

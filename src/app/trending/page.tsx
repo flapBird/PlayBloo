@@ -23,7 +23,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   );
 }
 
-export const revalidate = 1800;
+export const revalidate = 7200;
 
 export default async function TrendingPage({ searchParams }: Props) {
   const page = pageNumber((await searchParams).page);
@@ -38,7 +38,7 @@ export default async function TrendingPage({ searchParams }: Props) {
     heading: "How the trending chart works",
     paragraphs: [
       <>We compare game launches over the last 24 hours and the last seven days. Games that gained more launches this week than last week get a boost. For games that open on another site, we count clicks to play there.</>,
-      <>The chart is calculated hourly. While we collect enough history, we use the available time periods and fill any gaps with the most played games.{" "}
+      <>This page refreshes on demand after two hours. Lifetime plays break ties and fill the chart when there are few recent launches.{" "}
       {additions.weekCount > 0
         ? <><strong>{additions.weekCount} games</strong> joined PlayBloo in the last seven days.</>
         : null}</>,

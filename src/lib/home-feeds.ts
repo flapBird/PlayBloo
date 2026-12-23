@@ -6,7 +6,6 @@ import { getCategory, getCategoryGames } from "@/lib/category-data";
 import { queryTimeout } from "@/lib/query-timeout";
 import { HOME_GAME_CARD_FIELDS, LEGACY_GAME_CARD_FIELDS, normalizePublicGameCards } from "@/lib/discovery-data";
 import { topPicks } from "@/lib/top-picks";
-import { trendingPage } from "@/lib/trending-feed";
 import { HOME_PICKS } from "@/lib/priority-pages";
 import type { GameCardGame } from "@/components/games/GameCard";
 
@@ -14,21 +13,15 @@ export type HomeFeedSort = "newest" | "trending" | "released" | "instant";
 export interface HomeFeed { games: GameCardGame[]; failed: boolean }
 export type HomeFeeds = Record<HomeFeedSort, HomeFeed>;
 
-// These are candidate pools. Only the chosen cards reach the browser.
-const FEED_LIMITS: Record<HomeFeedSort | "popular", number> = {
-  newest: 54,
-  popular: 48,
-  trending: 54,
-  released: 48,
-  instant: 60,
-};
+// Match the original four feed reads and 134-card budget. The all-time
+// pool also supplies embedded games after filtering, avoiding a fifth read.
+const FEED_LIMITS = { newest: 24, trending: 24, released: 32, popular: 54 };
 
-async function getFeed(sort: HomeFeedSort | "popular"): Promise<HomeFeed> {
+async function getFeed(sort: keyof typeof FEED_LIMITS): Promise<HomeFeed> {
   try {
     const supabase = createAdminClient();
     const query = (fields: string) => {
-      if (sort === "trending") return trendingPage(fields, 0, FEED_LIMITS.trending);
-      let request = supabase.from("games").select(fields).eq("is_published", true);
+      let request = supabase.from(sort === "trending" ? "trending_games" : "games").select(fields).eq("is_published", true);
 
       // Rank the entire published catalog, using the same order as Search.
       if (sort === "released") {
@@ -37,11 +30,8 @@ async function getFeed(sort: HomeFeedSort | "popular"): Promise<HomeFeed> {
           .order("release_date", { ascending: false });
       } else if (sort === "popular") {
         request = request.order("play_count", { ascending: false }).order("view_count", { ascending: false });
-      } else if (sort === "instant") {
-        // "instant" is Popular restricted to games playable right on PlayBloo,
-        // matched the same way as the sitemap (real http embed URLs only).
-        request = request.like("iframe_url", "http%")
-          .order("play_count", { ascending: false }).order("view_count", { ascending: false });
+      } else if (sort === "trending") {
+        request = request.order("trend_rank");
       } else {
         request = request.order("created_at", { ascending: false });
       }
@@ -85,16 +75,11 @@ async function getPinnedGames() {
   return pins;
 }
 
-async function getSpotlightCategory(slug: string) {
+async function getSpotlightCategory(slug: string, page: number) {
   try {
     const category = await getCategory(slug);
     if (!category) return null;
-    const { games, total } = await getCategoryGames(category.id, category.slug, 1);
-    // Thirty picks can use up most of a category's first 24 covers.
-    if (total > games.length) {
-      const next = await getCategoryGames(category.id, category.slug, 2);
-      return { category, games: [...games, ...next.games] };
-    }
+    const { games } = await getCategoryGames(category.id, category.slug, page);
     return { category, games };
   } catch (error) {
     console.warn(`Could not load homepage category ${slug}`, error);
@@ -103,13 +88,15 @@ async function getSpotlightCategory(slug: string) {
 }
 
 export async function getHomeContent() {
-  const [newest, trending, released, instant, popular, pins, spotlights] = await Promise.all([
-    getFeed("newest"), getFeed("trending"), getFeed("released"), getFeed("instant"),
-    getFeed("popular"), getPinnedGames(),
-    Promise.all(["simulation", "horror"].map(getSpotlightCategory)),
+  const [newest, trending, released, popular, pins, spotlights] = await Promise.all([
+    getFeed("newest"), getFeed("trending"), getFeed("released"), getFeed("popular"), getPinnedGames(),
+    // New games already features most horror titles on the first page.
+    Promise.all([getSpotlightCategory("simulation", 1), getSpotlightCategory("horror", 2)]),
   ]);
+  const instant = { ...popular, games: popular.games.filter(game => game.iframe_url?.startsWith("http")) };
   const feeds = { newest, trending, released, instant };
-  return { feeds, topBar: { games: topPicks(feeds, popular.games, pins) }, spotlights };
+  const topBar = { games: topPicks(feeds, popular.games, pins) };
+  return { feeds, topBar, spotlights };
 }
 
 /**

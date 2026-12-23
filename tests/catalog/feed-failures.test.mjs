@@ -11,7 +11,6 @@ const compile = async (path) => ts.transpileModule(
 const landingCode = await compile('lib/landing-feeds');
 const homeCode = await compile('lib/home-feeds');
 const topCode = await compile('lib/top-picks');
-const trendingCode = await compile('lib/trending-feed');
 
 const card = (slug) => ({ id: slug, slug, title: slug.toUpperCase(), thumbnail_url: `/${slug}.webp` });
 const CATALOGUE = [card('a'), card('b'), card('hidden')];
@@ -24,6 +23,7 @@ const PICKS = [{ slug: 'b', blurb: 'B first' }, { slug: 'a', blurb: 'A second' }
 function setup() {
   const state = { failing: new Set(), slots: [], ranking: null, homePicks: { data: [], error: null } };
   const calls = [];
+  const reads = [];
   const errors = [];
   const cacheOptions = [];
   const store = new Map();
@@ -36,40 +36,34 @@ function setup() {
   const client = {
     from(table) {
       let columns = '', slugs = null, range = null;
+      const read = { table, order: [] };
       const query = {
         select(value) { columns = value; return query; },
         eq() { return query; },
         in(_column, values) { slugs = values; return query; },
-        order() { return query; },
+        order(key) { read.order.push(key); return query; },
+        limit(n) { read.limit = n; return query; },
         range(from, to) { range = [from, to]; return query; },
         abortSignal() { return query; },
         then(resolve, reject) {
+          reads.push({ ...read, range });
           let rows;
           if (table === 'home_picks') rows = run('home_picks', state.homePicks);
           else if (table === 'home_featured_slots') rows = run('slots', { data: state.slots, error: null });
-          else if (table === 'games' && state.chart) {
-            const filtered = state.ranking.filter(row => row.published && (!slugs || slugs.includes(row.id)));
-            rows = run('chart', {
-              data: range ? filtered.slice(range[0], range[1] + 1) : filtered, count: filtered.length, error: null,
-            });
-          }
-          else if (table === 'games' && state.ranking) rows = run('ranking', { data: state.ranking, error: null });
+          else if ((table === 'games' || table === 'trending_games') && state.ranking) rows = run('ranking', { data: state.ranking.slice(0, read.limit), error: null });
           else if (table === 'games' && slugs) rows = run('pick-games', { data: CATALOGUE.filter(game => slugs.includes(game.slug) && game.slug !== 'hidden'), error: null });
           else rows = run(`games:${columns}:${range?.[0]}`, { data: [card('new-1'), card('new-2')], error: null, count: 2 });
           return Promise.resolve(rows).then(resolve, reject);
         },
       };
       // The chainable builders that never change what the mock returns.
-      for (const name of ['not', 'lte', 'gte', 'limit', 'like']) query[name] = () => query;
+      for (const name of ['not', 'lte', 'gte', 'like']) query[name] = () => query;
       return query;
     },
   };
   const require = (name) => {
     if (name === 'server-only') return {};
     if (name === '@/lib/top-picks') return load(topCode);
-    if (name === '@/lib/trending-feed') return load(trendingCode);
-    if (name === '@/lib/metrics') return { getMetricsBucket: () => undefined };
-    if (name === '@/lib/trending') return { readChart: async () => state.chart ?? null };
     // Like Next.js: an entry is found by its key parts (so a function that is
     // created per call still shares it), a resolved value is kept and an error
     // thrown is not.
@@ -98,7 +92,7 @@ function setup() {
     vm.runInNewContext(code, { exports, require, AbortSignal, Promise, console: { error: (...args) => errors.push(args), warn() {} } });
     return exports;
   };
-  return { ...load(landingCode), ...load(trendingCode), home: load(homeCode), state, calls, errors, cacheOptions };
+  return { ...load(landingCode), home: load(homeCode), state, calls, reads, errors, cacheOptions };
 }
 const plain = (value) => JSON.parse(JSON.stringify(value));
 const queryCount = (app) => app.calls.length;
@@ -110,9 +104,9 @@ test('each ranking is reused for as long as its page declares', async () => {
     assert.deepEqual(plain(app.cacheOptions.at(-1)), { revalidate: 3600, tags: ['public-recommendations'] }, sort);
   }
   await app.getCachedLandingPage('trending', 1);
-  assert.deepEqual(plain(app.cacheOptions.at(-1)), { revalidate: 1800, tags: ['public-recommendations'] });
+  assert.deepEqual(plain(app.cacheOptions.at(-1)), { revalidate: 7200, tags: ['public-recommendations'] });
   await app.getCachedRecentAdditions();
-  assert.deepEqual(plain(app.cacheOptions.at(-1)), { revalidate: 1800, tags: ['public-recommendations'] });
+  assert.deepEqual(plain(app.cacheOptions.at(-1)), { revalidate: 7200, tags: ['public-recommendations'] });
 });
 
 test('a failed ranking query is reported once and not kept; the next visit retries', async () => {
@@ -234,16 +228,20 @@ test('homepage spreads four chart entries across thirty positions and honours la
   assert.equal(new Set(extended.map(game => game.slug)).size, 30);
 });
 
-test('trending filters before paging, ranks across batches and never brings back unpublished games', async () => {
-  const { trendingPage, state } = setup();
-  state.ranking = Array.from({ length: 510 }, (_, i) => ({ ...card(String(i)), published: i !== 4 }));
-  state.chart = { ids: ['4', '509', '3', '3', '6', 'gone'] };
-  const page = await trendingPage('card-fields', 0, 4);
-  assert.equal(page.count, 509);
-  assert.deepEqual(plain(page.data.map(g => g.id)), ['509', '3', '6', '0']);
-  const next = await trendingPage('card-fields', 4, 3);
-  assert.deepEqual(plain(next.data.map(g => g.id)), ['1', '2', '5']);
-  const filtered = await trendingPage('card-fields', 0, 3, q => q.in('id', ['1', '4', '6', '509']));
-  assert.equal(filtered.count, 3);
-  assert.deepEqual(plain(filtered.data.map(g => g.id)), ['509', '6', '1']);
+test('homepage keeps the four original list reads and at most 134 candidate cards', async () => {
+  const app = setup();
+  await app.home.getHomeContent();
+  const feeds = app.reads.filter(read => read.table !== 'home_featured_slots');
+  assert.equal(app.reads.length, 5);
+  assert.equal(feeds.length, 4);
+  assert.ok(feeds.reduce((sum, read) => sum + read.limit, 0) <= 134);
+  assert.equal(feeds.filter(read => read.table === 'trending_games').length, 1);
+  assert.equal(feeds.find(read => read.table === 'trending_games').order[0], 'trend_rank');
+});
+
+test('trending is ordered and paginated in one database read and reused on a cache hit', async () => {
+  const app = setup();
+  await app.getCachedLandingPage('trending', 2);
+  await app.getCachedLandingPage('trending', 2);
+  assert.deepEqual(app.reads, [{ table: 'trending_games', order: ['trend_rank'], range: [36, 71] }]);
 });

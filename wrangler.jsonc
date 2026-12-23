@@ -9,8 +9,6 @@
 		"nodejs_compat",
 		"global_fetch_strictly_public"
 	],
-	// Hourly play counters in the existing monitoring bucket.
-	"triggers": { "crons": ["0 * * * *"] },
 	"observability": {
 		"enabled": true
 	},

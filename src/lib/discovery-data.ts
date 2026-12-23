@@ -16,8 +16,9 @@ export const PUBLIC_GAME_DISCOVERY_FIELDS = PUBLIC_GAME_CARD_FIELDS;
  * `description` and `short_description` — roughly 750 characters per row —
  * out of Postgres for a card that never shows them. Five feeds times twenty
  * games times a regeneration every fifteen minutes was one of the largest
- * single sources of egress on the site. Lifetime counters can be used in
- * ORDER BY without returning them. Trending reads its ranking from R2.
+ * single sources of egress on the site. The feeds still sort by `trend_rank`,
+ * `play_count` and `view_count`, which is an ORDER BY and needs no column in
+ * the select list.
  */
 export const HOME_GAME_CARD_FIELDS = "id, title, slug, thumbnail_url, iframe_url, external_url, original_game_url, official_website_url, added_at, last_updated_at, created_at, release_date, is_trending, categories:game_categories(category_id, categories:categories(id, name, slug))";
 

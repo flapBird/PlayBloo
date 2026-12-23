@@ -94,7 +94,7 @@ gatefront 特例（2026-12-15 上架，《枪火军团 · GATEFRONT》，作者 
 - 顺序：顶部推荐 → 分类快捷入口（仅小于 1024px，桌面使用左侧分类栏）→ New games → Trending now → Featured games → 分类排 → Playable right here → Recently released → Guides。
 - 顶部推荐 30 个，桌面每组一大四小、手机一大两小。后台手选位优先，其余按长期热门 12、近期热门 8、新上架 6、探索 4 混排；自动补位尽量为 New games 保留最新 3 款，并将与 Trending 前 12 的重合分散到各组（通常共 4 款）。见 `src/lib/top-picks.ts`。
 - Trending now 保留真实前 12 名，允许与顶部推荐重复。其余排按 slug 全页去重，包含横滑后才可见的卡片。分排规则见 `src/lib/home-layout.ts` 的 `composeHomeRows`。普通排最多 12 款，分类排需至少 8 款有封面且未出现的游戏，最多 10 款。未展示的排不占用游戏。
-- 首页、趋势页与搜索共用 `src/lib/trending-feed.ts`。每小时从 Supabase 只读累计计数，存入现有 R2 监控桶，禁止因排名更新游戏记录或 sitemap 时间戳。算法与回退见 `docs/cloudflare.md`，修改后跑 `node --test tests/catalog/*.test.mjs`。
+- 首页、趋势页与搜索直接查询 Supabase 的 `trending_games` 视图，按 `trend_rank` 排序。部署前先应用迁移 00016。沿用现有游玩计数 RPC，不增加 Worker 定时任务、R2 趋势读写或额外打点，不得因排名刷新游戏记录或 sitemap 时间戳。算法与验证见 `docs/cloudflare.md`。
 - Featured games 保留编辑顺序，重复项由可站内游玩的游戏按游玩量补位。标题下不放文字，标题旁不放说明，推荐语只作为后台 `/admin/picks` 备注。
 
 # 部署与缓存纪律

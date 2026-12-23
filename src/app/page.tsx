@@ -10,7 +10,7 @@ import { HomeTopBar } from "@/components/home/HomeTopBar";
 import { getHomeContent, getHomePickGames } from "@/lib/home-feeds";
 import { composeHomeRows } from "@/lib/home-layout";
 
-export const revalidate = 3600;
+export const revalidate = 7200;
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },

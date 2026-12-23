@@ -38,6 +38,7 @@ function setup({ games = [], categories = [], failure = null } = {}) {
   let catalog;
   const require = (name) => {
     if (name === 'server-only') return {};
+    if (name === 'react') return { cache: fn => fn };
     if (name === 'next/cache') return { unstable_cache(fn, _key, options) {
       cacheOptions.push(options);
       let result;

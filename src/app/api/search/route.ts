@@ -1,10 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
-import { publishedGames, trendingPage } from "@/lib/trending-feed";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { normalizePublicGameCards } from "@/lib/discovery-data";
 import { normalizeSearchQuery } from "@/lib/search-query";
 
 export const dynamic = "force-dynamic";
+
+type SearchCategoryMembership = {
+  categories: { id: string; name: string; slug: string } | { id: string; name: string; slug: string }[] | null;
+};
+
+type SearchGameRow = {
+  categories: SearchCategoryMembership[] | null;
+  [key: string]: unknown;
+};
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
@@ -45,21 +52,24 @@ export async function GET(request: NextRequest) {
 
   if (requiredIds?.size === 0) return NextResponse.json({ data: [], total: 0, page, page_size: limit, total_pages: 0 });
 
-  const fields = "id, title, slug, thumbnail_url, iframe_url, external_url, view_count, play_count, created_at, updated_at, is_trending, categories:game_categories(category_id, categories:categories(id, name, slug))";
-  const filter = (query: ReturnType<typeof publishedGames>) => {
-    if (requiredIds) query = query.in("id", [...requiredIds]);
-    if (playMode === "embedded") query = query.not("iframe_url", "is", null).neq("iframe_url", "");
-    return query;
-  };
-  let query = filter(publishedGames(fields));
-  if (sort === "popular") query = query.order("play_count", { ascending: false }).order("view_count", { ascending: false });
+  let query = supabase
+    .from(sort === "trending" ? "trending_games" : "games")
+    .select("id, title, slug, thumbnail_url, iframe_url, external_url, view_count, play_count, created_at, updated_at, is_trending, categories:game_categories(category_id, categories:categories(id, name, slug))", { count: "exact" })
+    .eq("is_published", true);
+  if (requiredIds) query = query.in("id", [...requiredIds]);
+  if (playMode === "embedded") query = query.not("iframe_url", "is", null).neq("iframe_url", "");
+
+  if (sort === "trending") query = query.order("trend_rank");
+  else if (sort === "popular") query = query.order("play_count", { ascending: false }).order("view_count", { ascending: false });
   else if (sort === "updated") query = query.order("updated_at", { ascending: false });
   else query = query.order("created_at", { ascending: false });
 
   const from = (page - 1) * limit;
-  const { data, count } = sort === "trending"
-    ? await trendingPage(fields, from, limit, filter)
-    : await query.range(from, from + limit - 1);
-  const games = normalizePublicGameCards(data);
+  const { data, count } = await query.range(from, from + limit - 1);
+  const games = ((data || []) as SearchGameRow[]).map((game) => ({
+    ...game,
+    categories: game.categories
+      ?.flatMap((membership) => Array.isArray(membership.categories) ? membership.categories : membership.categories ? [membership.categories] : []) || [],
+  }));
   return NextResponse.json({ data: games, total: count || 0, page, page_size: limit, total_pages: Math.ceil((count || 0) / limit) });
 }

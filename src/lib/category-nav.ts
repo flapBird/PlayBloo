@@ -1,5 +1,6 @@
 import "server-only";
 
+import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import { fetchPublishedGames } from "@/lib/catalog";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -69,7 +70,8 @@ const getCachedCategoryNav = unstable_cache(async (): Promise<CategoryNavItem[]>
   tags: ["public-category-catalog", "public-recommendations"],
 });
 
-export async function getCategoryNav(): Promise<CategoryNavItem[]> {
+// The layout and mobile home shortcuts share this read during a render.
+export const getCategoryNav = cache(async (): Promise<CategoryNavItem[]> => {
   try {
     return await getCachedCategoryNav();
   } catch (error) {
@@ -79,4 +81,4 @@ export async function getCategoryNav(): Promise<CategoryNavItem[]> {
     console.warn("[category-nav] Navigation temporarily unavailable", error);
     return [];
   }
-}
+});

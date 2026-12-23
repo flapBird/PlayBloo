@@ -3,19 +3,18 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { HOME_GAME_CARD_FIELDS, LEGACY_GAME_CARD_FIELDS, normalizePublicGameCards } from "@/lib/discovery-data";
-import { trendingPage } from "@/lib/trending-feed";
 import { LANDING_PAGE_SIZE } from "@/lib/constants";
 import type { GameCardGame } from "@/components/games/GameCard";
 
 export type LandingSort = "new" | "popular" | "trending" | "released";
 
 function buildQuery(sort: LandingSort, fields: string, from: number) {
-  if (sort === "trending") return trendingPage(fields, from, LANDING_PAGE_SIZE);
   const request = createAdminClient()
-    .from("games")
+    .from(sort === "trending" ? "trending_games" : "games")
     .select(fields, { count: "exact" })
     .eq("is_published", true)
     .range(from, from + LANDING_PAGE_SIZE - 1);
+  if (sort === "trending") return request.order("trend_rank");
   if (sort === "popular") {
     return request.order("play_count", { ascending: false }).order("view_count", { ascending: false });
   }
@@ -37,12 +36,8 @@ export interface LandingFeed {
   failed: boolean;
 }
 
-/**
- * How long each ranking's query is reused: the life its page declares (one
- * hour; half an hour for trending). A shorter life here re-renders the page
- * that much sooner, whatever the page itself says.
- */
-const LANDING_REVALIDATE: Record<LandingSort, number> = { new: 3600, popular: 3600, trending: 1800, released: 3600 };
+// These pages read searchParams. The data cache controls ranking refreshes.
+const LANDING_REVALIDATE: Record<LandingSort, number> = { new: 3600, popular: 3600, trending: 7200, released: 3600 };
 
 const FAILED_FEED: LandingFeed = { games: [], total: 0, failed: true };
 
@@ -54,10 +49,10 @@ export const getCachedLandingPage = (sort: LandingSort, page: number) =>
     if (result.error) {
       result = await buildQuery(sort, LEGACY_GAME_CARD_FIELDS, from);
     }
-    // Thrown, not returned: a failed query must not be kept for the hour.
+    // Thrown, not returned: a failed query must not be cached.
     if (result.error) throw result.error;
     return { games: normalizePublicGameCards(result.data), total: result.count || 0, failed: false };
-  }, ["landing-page-v4", sort, String(page)], { revalidate: LANDING_REVALIDATE[sort], tags: ["public-recommendations"] })()
+  }, ["landing-page-v6", sort, String(page)], { revalidate: LANDING_REVALIDATE[sort], tags: ["public-recommendations"] })()
     .catch((error: unknown): LandingFeed => {
       console.error(`Could not load ${sort} landing page ${page}:`, error);
       return FAILED_FEED;
@@ -72,7 +67,7 @@ export const getCachedRecentAdditions = () =>
       .eq("is_published", true).gte("created_at", since);
     if (error) throw error;
     return { weekCount: count || 0 };
-  }, ["landing-recent-additions-v2"], { revalidate: LANDING_REVALIDATE.trending, tags: ["public-recommendations"] })()
+  }, ["landing-recent-additions-v3"], { revalidate: LANDING_REVALIDATE.trending, tags: ["public-recommendations"] })()
     .catch((error: unknown) => {
       console.error("Could not load recent additions:", error);
       return { weekCount: 0 };
