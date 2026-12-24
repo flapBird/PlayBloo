@@ -110,6 +110,20 @@ export default async function RootLayout({
             `}
           </Script>
         )}
+        {isProduction && (
+          <Script id="pvuv-analytics" strategy="afterInteractive">
+            {`
+              if (window.location.hostname === ${JSON.stringify(productionHostname)}) {
+                var pvuv = document.createElement('script');
+                pvuv.defer = true;
+                pvuv.src = 'https://www.pvuv.ai/f.js';
+                pvuv.setAttribute('data-site', 't6cLkYcq');
+                pvuv.setAttribute('data-api', 'https://in.pvuv.ai');
+                document.head.appendChild(pvuv);
+              }
+            `}
+          </Script>
+        )}
       </body>
     </html>
   );
