@@ -1,0 +1,114 @@
+{
+  "categories": [
+    "casual",
+    "simulation"
+  ],
+  "missingDetailFields": [],
+  "games": [
+    {
+      "title": "Crunchy Surprise Bonbon",
+      "slug": "crunchy-surprise-bonbon",
+      "developer": null,
+      "short_description": "Crack a sugar shell, uncover six hidden fillings and try different glazes in Bonbon Atelier.",
+      "description": "The first crack is only a hint. In Bonbon Atelier, a raspberry shell hides a filling that stays a mystery until you work through the coating. Watch the reveal meter and see which of six fillings you discover.\n\nThe recipe studio changes the outside of the candy as you play. Try a thin cacao coating, then switch to a thick pistachio shell and compare how they break.",
+      "how_to_play": "Choose a glaze and shell thickness. Hold the bonbon and knead across its surface until the reveal meter fills. Check the discovery counter, then choose New surprise bonbon for another mystery.",
+      "controls": "Hold: Press into the shell.\nDrag: Knead across the candy.\nReset shell: Restore the coating.",
+      "tips": "To compare shell thicknesses, keep the glaze the same and use a similar stroke each time. Use New surprise bonbon when you want to hunt for another filling.",
+      "features": "Six fillings to discover\nRaspberry, cacao and pistachio glazes\nThree shell thicknesses with a live preview",
+      "meta_description": "Crack a sugar shell, uncover six hidden fillings and try different glazes in Bonbon Atelier.",
+      "iframe_url": "https://crunchy-surprise-bonbon.wukongkn95.chatgpt.site/",
+      "external_url": null,
+      "source_type": "official",
+      "source_url": "https://crunchy-surprise-bonbon.wukongkn95.chatgpt.site/",
+      "original_game_url": "https://crunchy-surprise-bonbon.wukongkn95.chatgpt.site/",
+      "official_website_url": "https://crunchy-surprise-bonbon.wukongkn95.chatgpt.site/",
+      "sources": [
+        {
+          "url": "https://crunchy-surprise-bonbon.wukongkn95.chatgpt.site/",
+          "type": "official",
+          "verifiedAt": "2026-12-24T08:15:22.410Z"
+        }
+      ],
+      "last_verified_at": "2026-12-24T08:15:22.410Z",
+      "content_verified": true,
+      "platforms": [
+        "browser"
+      ],
+      "monetization": "free",
+      "is_published": true,
+      "id": "e1e01e16-c360-445b-a84a-00185247cb6c",
+      "added_at": "2026-12-24T08:15:27.811261+00:00",
+      "updated_at": "2026-12-24T08:15:28.55+00:00"
+    },
+    {
+      "title": "Crunchy Squish Lab",
+      "slug": "crunchy-squish-lab",
+      "developer": "benjamin xiami",
+      "short_description": "Squeeze five soft toys, crack their thin shells and watch the gel bulge through the gaps in Crunchy Squish Lab.",
+      "description": "A peach, a floppy-eared bunny and a pudding cat are three of the five toys on this table. Press slowly and the brittle surface breaks away. When you let go, the soft center changes shape while the broken shell stays broken.\n\nThis community edition adapts the toys and squeezing mechanics by benjamin xiami with new thumbnail art and music.",
+      "how_to_play": "Pick a toy and hold a spot until the coating cracks. Drag over the opening to knead the exposed center. Switch toys or use the circular arrow to start with an intact shell.",
+      "controls": "Hold: Compress the toy.\nDrag: Knead the soft center.\nCircular arrow: Replace the current toy.",
+      "tips": "Leave part of the shell intact. Drag from the soft patch toward an unbroken edge to feel the change in resistance. Turn off music separately to hear the cracks more clearly.",
+      "features": "Five toys including a chick and a strawberry cream bear\nShell damage that persists as you knead\nSeparate music and sound effect switches",
+      "meta_description": "Squeeze five soft toys, crack their thin shells and watch the gel bulge through the gaps in Crunchy Squish Lab.",
+      "iframe_url": "https://crunchy-squish-lab-port.wukongkn95.chatgpt.site/",
+      "external_url": null,
+      "source_type": "fan-host",
+      "source_url": "https://crunchy-squish-lab-port.wukongkn95.chatgpt.site/",
+      "original_game_url": "https://crunchy-squish-lab-port.wukongkn95.chatgpt.site/",
+      "official_website_url": null,
+      "sources": [
+        {
+          "url": "https://crunchy-squish-lab-port.wukongkn95.chatgpt.site/",
+          "type": "community",
+          "verifiedAt": "2026-12-24T08:15:22.410Z"
+        }
+      ],
+      "last_verified_at": "2026-12-24T08:15:22.410Z",
+      "content_verified": true,
+      "platforms": [
+        "browser"
+      ],
+      "monetization": "free",
+      "is_published": true,
+      "id": "0cfc5985-08fa-44f9-a206-4ada5bb85325",
+      "added_at": "2026-12-24T08:15:27.811261+00:00",
+      "updated_at": "2026-12-24T08:15:28.55+00:00"
+    },
+    {
+      "title": "Crispy Squishy Pro",
+      "slug": "crispy-squishy-pro",
+      "developer": "liuhaobin350-afk",
+      "short_description": "Build a squishy with up to three wax layers, chill it and peel the shell away, or pick a ready-made toy in Crispy Squishy Pro.",
+      "description": "Start with a ready-made peach or sweet potato, or make a toy from the inside out. The workshop lets you pair a soft center with a wax coating and toppings. Watch the toppings scatter with the fragments as the shell breaks.\n\nThis community port of the game by liuhaobin350-afk uses Tianxu Yang’s online-squishy-model and replaces the original sound samples with synthesized effects.",
+      "how_to_play": "Open the DIY workshop, select a shape and choose a solid, marbled or flowing center. Set the wax color and layer count, add toppings, dip the toy and freeze it. Pick a tool to break the coating or peel it away.",
+      "controls": "Select a tool: Poke, pinch, press or peel.\nPress and drag: Work on the selected area.\nReset: Restore the toy.",
+      "tips": "Try a single wax layer first so you can reach the filling quickly. Then make the same shape with three layers and chill it to compare the way the shell fractures.",
+      "features": "One to three wax layers\nAdjustable temperature and tray material\nFour tools for pressing and peeling",
+      "meta_description": "Build a squishy with up to three wax layers, chill it and peel the shell away, or pick a ready-made toy in Crispy Squishy Pro.",
+      "iframe_url": "https://crispy-squishy-pro-port.wukongkn95.chatgpt.site/",
+      "external_url": null,
+      "source_type": "fan-host",
+      "source_url": "https://crispy-squishy-pro-port.wukongkn95.chatgpt.site/",
+      "original_game_url": "https://crispy-squishy-pro-port.wukongkn95.chatgpt.site/",
+      "official_website_url": null,
+      "sources": [
+        {
+          "url": "https://crispy-squishy-pro-port.wukongkn95.chatgpt.site/",
+          "type": "community",
+          "verifiedAt": "2026-12-24T08:15:22.410Z"
+        }
+      ],
+      "last_verified_at": "2026-12-24T08:15:22.410Z",
+      "content_verified": true,
+      "platforms": [
+        "browser"
+      ],
+      "monetization": "free",
+      "is_published": true,
+      "id": "46f88f9f-50d6-4ec6-9df8-e5b264498d4f",
+      "added_at": "2026-12-24T08:15:27.811261+00:00",
+      "updated_at": "2026-12-24T08:15:28.55+00:00"
+    }
+  ]
+}
