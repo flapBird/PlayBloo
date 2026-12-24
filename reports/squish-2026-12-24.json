@@ -38,7 +38,8 @@
       "is_published": true,
       "id": "e1e01e16-c360-445b-a84a-00185247cb6c",
       "added_at": "2026-12-24T08:15:27.811261+00:00",
-      "updated_at": "2026-12-24T08:15:28.55+00:00"
+      "updated_at": "2026-12-24T08:15:28.55+00:00",
+      "thumbnail_url": "https://cdn.playbloo.net/covers/2026-12-24/crunchy-surprise-bonbon.webp"
     },
     {
       "title": "Crunchy Squish Lab",
@@ -73,7 +74,8 @@
       "is_published": true,
       "id": "0cfc5985-08fa-44f9-a206-4ada5bb85325",
       "added_at": "2026-12-24T08:15:27.811261+00:00",
-      "updated_at": "2026-12-24T08:15:28.55+00:00"
+      "updated_at": "2026-12-24T08:15:28.55+00:00",
+      "thumbnail_url": "https://cdn.playbloo.net/covers/2026-12-24/crunchy-squish-lab.webp"
     },
     {
       "title": "Crispy Squishy Pro",
@@ -108,7 +110,8 @@
       "is_published": true,
       "id": "46f88f9f-50d6-4ec6-9df8-e5b264498d4f",
       "added_at": "2026-12-24T08:15:27.811261+00:00",
-      "updated_at": "2026-12-24T08:15:28.55+00:00"
+      "updated_at": "2026-12-24T08:15:28.55+00:00",
+      "thumbnail_url": "https://cdn.playbloo.net/covers/2026-12-24/crispy-squishy-pro.webp"
     }
   ]
 }
