@@ -1,0 +1,91 @@
+{
+  "categories": [
+    "casual",
+    "puzzle",
+    "trivia"
+  ],
+  "missingDetailFields": [],
+  "games": [
+    {
+      "title": "Wonderhop",
+      "slug": "wonderhop",
+      "developer": "SepiaLab",
+      "publisher": "SepiaLab",
+      "short_description": "Type the answer everyone gives, the one nobody gives, or the oldest and newest thing you can name in this daily survey game.",
+      "description": "Wonderhop is a free daily game built around a single kind of question: name something. There are no options to pick from. You read the prompt, type an answer in your own words, and find out how many other players typed the same thing.\n\nEvery day at midnight Montreal time, everyone gets the same four games of seven questions. In Sky you are after the answer most people give. In Abyss you want a real answer that almost nobody gives. Past and Future ask for the oldest or the newest thing you can think of and rank it by year. Each answer is worth up to 100 points, so a game tops out at 700 and a full day at 2,800.\n\nThe result after each answer is the best part. The game rates it from Perfect down to Weak and then explains the score: what share of players gave the same answer, or which year it was dated to, next to a few other answers for comparison. When all seven are in, your total goes on the day's leaderboard beside a graph showing where it sits among everyone else's.\n\nThe four daily games, the leaderboard and sharing your results are free, with no account and no ads. An optional Hop Pass adds an unlimited mode, an archive of the last 30 days and themed packs.",
+      "how_to_play": "Choose one of the four games on the home screen: Sky, Abyss, Past or Future. Each has seven questions on a timer, 30 seconds per question and 40 in the Abyss.\n\nRead the prompt, type an answer in the box and press Enter or Submit. If the judge refuses it, you get a short reason and can type another answer while the timer is still running. In the Abyss, Skip lets you pass on a question.\n\nThe result panel shows your rating, the points and how your answer compared. Select Next question to carry on. After the seventh question, See my score opens your results: the total out of 700, your place on the day's leaderboard, a score graph and a review of every question. One button starts the next game.\n\nEach daily game can be played once. After that its card on the home screen shows your score with Review and Share, and four new games arrive at midnight Montreal time.",
+      "controls": "Type an answer: Use the keyboard\nSubmit: Enter or the Submit button\nSkip a question: Skip button (Abyss only)\nMenus and results: Mouse or touch\nSound on or off: Speaker icon in the top bar\nLanguage: Language menu at the bottom of the home screen",
+      "tips": "In Sky, answer for the crowd rather than for yourself: the plain, general word usually beats a precise brand or variety.\nIf an answer feels too obvious in Sky, it is probably still the one to type. Second-guessing is the usual way to lose points.\nPlayers answer in nine languages, so something famous everywhere tends to beat something famous in one country.\nIn Abyss, list the obvious answers first and discard them, then go one step more specific: a sub-type, a regional variant or a lesser-known member of the category.\nStay inside the category in Abyss and type a real, recognisable name. An invented answer is refused and costs you seconds.\nIn Past and Future, sort a few candidates roughly in time before you type, and check which date the prompt is about, such as a release or a founding.\nFor Future, think about what is new right now: the latest model or this year's release.",
+      "features": "Four daily games of seven questions, the same for everyone\nSky, Abyss, Past and Future, each with a different goal\nFree-text answers, with a judge for anything not on the list\nRatings from Perfect to Weak, up to 700 points per game\nDaily leaderboard, streaks and a friends league\nNine languages, including English, French, Spanish and German\nNo account and no ads, with an optional Hop Pass for unlimited play and a 30-day archive",
+      "editorial_take": "Most quiz games reward what you know. Wonderhop rewards reading the room: the Sky game is won by guessing what strangers typed, and the Abyss game by finding something real that almost none of them did. Past and Future add a third skill, a feel for dates. Four short games take only a few minutes, which is exactly why it is easy to come back the next day.",
+      "meta_title": "Wonderhop - Play the Daily Trivia Game Online",
+      "meta_description": "Play Wonderhop free in your browser: a daily game where you type the most common, rarest, oldest or newest answer and see how other players answered.",
+      "faq": [
+        {
+          "answer": "Wonderhop resets at midnight Montreal time, which is Eastern Time. Everyone gets the same four new games at that moment, wherever they are playing from.",
+          "question": "When does Wonderhop reset?"
+        },
+        {
+          "answer": "Yes. The four daily games, the daily leaderboard and sharing your results are free, with no account and no ads. You can add a nickname for the leaderboard. The optional Hop Pass, at 9.99 USD once or 3 USD a month, adds unlimited play, a 30-day archive and themed packs.",
+          "question": "Is Wonderhop free, and do I need an account?"
+        },
+        {
+          "answer": "Each question has a list of accepted answers, and a judge checks anything typed that is not on it. Invented or wrong answers are refused with a short reason, such as a misspelling or something outside the category. You can type another answer before the timer runs out.",
+          "question": "Why was my answer refused?"
+        },
+        {
+          "answer": "Sky scores the answer the most players gave, so the obvious answer is usually best. Abyss scores answers that almost nobody gave, so you want something real but obscure. Past and Future date each answer: the oldest scores highest in Past and the newest in Future.",
+          "question": "What is the difference between Sky, Abyss, Past and Future?"
+        }
+      ],
+      "release_date": "2026-10-13",
+      "iframe_url": "https://wonderhop.io/",
+      "external_url": null,
+      "source_type": "official",
+      "source_url": "https://wonderhop.io/",
+      "original_game_url": "https://wonderhop.io/",
+      "official_website_url": "https://wonderhop.io/",
+      "sources": [
+        {
+          "url": "https://wonderhop.io/",
+          "type": "official",
+          "verifiedAt": "2026-12-25T18:36:41.386Z"
+        },
+        {
+          "url": "https://wonderhop.io/how-to-play/en",
+          "type": "official",
+          "verifiedAt": "2026-12-25T18:36:41.386Z"
+        },
+        {
+          "url": "https://wonderhop.io/press",
+          "type": "official",
+          "verifiedAt": "2026-12-25T18:36:41.386Z"
+        }
+      ],
+      "last_verified_at": "2026-12-25T18:36:41.386+00:00",
+      "content_verified": true,
+      "platforms": [
+        "browser"
+      ],
+      "monetization": "freemium",
+      "development_status": "released",
+      "graphics": "2D",
+      "engine": "Custom 2D canvas renderer",
+      "multiplayer": "single-player with daily leaderboards and a friends league",
+      "is_published": true,
+      "id": "62e18baf-5d03-447a-990e-0e4943e4fd7e",
+      "added_at": "2026-12-25T18:36:41.386+00:00",
+      "updated_at": "2026-12-25T18:36:45.672148+00:00",
+      "thumbnail_url": "https://cdn.playbloo.net/covers/2026-12-26/wonderhop.webp",
+      "screenshots": [
+        "https://cdn.playbloo.net/screenshots/2026-12-26/wonderhop-1.webp",
+        "https://cdn.playbloo.net/screenshots/2026-12-26/wonderhop-2.webp",
+        "https://cdn.playbloo.net/screenshots/2026-12-26/wonderhop-3.webp",
+        "https://cdn.playbloo.net/screenshots/2026-12-26/wonderhop-4.webp",
+        "https://cdn.playbloo.net/screenshots/2026-12-26/wonderhop-5.webp",
+        "https://cdn.playbloo.net/screenshots/2026-12-26/wonderhop-6.webp",
+        "https://cdn.playbloo.net/screenshots/2026-12-26/wonderhop-7.webp"
+      ]
+    }
+  ]
+}
