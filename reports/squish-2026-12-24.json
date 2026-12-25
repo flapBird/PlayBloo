@@ -39,7 +39,13 @@
       "id": "e1e01e16-c360-445b-a84a-00185247cb6c",
       "added_at": "2026-12-24T08:15:27.811261+00:00",
       "updated_at": "2026-12-24T08:15:28.55+00:00",
-      "thumbnail_url": "https://cdn.playbloo.net/covers/2026-12-24/crunchy-surprise-bonbon.webp"
+      "thumbnail_url": "https://cdn.playbloo.net/covers/2026-12-24-home/crunchy-surprise-bonbon.webp",
+      "screenshots": [
+        "https://cdn.playbloo.net/screenshots/2026-12-24/crunchy-surprise-bonbon-1.webp",
+        "https://cdn.playbloo.net/screenshots/2026-12-24/crunchy-surprise-bonbon-2.webp",
+        "https://cdn.playbloo.net/screenshots/2026-12-24/crunchy-surprise-bonbon-3.webp",
+        "https://cdn.playbloo.net/screenshots/2026-12-24/crunchy-surprise-bonbon-4.webp"
+      ]
     },
     {
       "title": "Crunchy Squish Lab",
@@ -75,7 +81,14 @@
       "id": "0cfc5985-08fa-44f9-a206-4ada5bb85325",
       "added_at": "2026-12-24T08:15:27.811261+00:00",
       "updated_at": "2026-12-24T08:15:28.55+00:00",
-      "thumbnail_url": "https://cdn.playbloo.net/covers/2026-12-24/crunchy-squish-lab.webp"
+      "thumbnail_url": "https://cdn.playbloo.net/covers/2026-12-24-home/crunchy-squish-lab.webp",
+      "screenshots": [
+        "https://cdn.playbloo.net/screenshots/2026-12-24/crunchy-squish-lab-1.webp",
+        "https://cdn.playbloo.net/screenshots/2026-12-24/crunchy-squish-lab-2.webp",
+        "https://cdn.playbloo.net/screenshots/2026-12-24/crunchy-squish-lab-3.webp",
+        "https://cdn.playbloo.net/screenshots/2026-12-24/crunchy-squish-lab-4.webp",
+        "https://cdn.playbloo.net/screenshots/2026-12-24/crunchy-squish-lab-5.webp"
+      ]
     },
     {
       "title": "Crispy Squishy Pro",
@@ -111,7 +124,14 @@
       "id": "46f88f9f-50d6-4ec6-9df8-e5b264498d4f",
       "added_at": "2026-12-24T08:15:27.811261+00:00",
       "updated_at": "2026-12-24T08:15:28.55+00:00",
-      "thumbnail_url": "https://cdn.playbloo.net/covers/2026-12-24/crispy-squishy-pro.webp"
+      "thumbnail_url": "https://cdn.playbloo.net/covers/2026-12-24-home/crispy-squishy-pro.webp",
+      "screenshots": [
+        "https://cdn.playbloo.net/screenshots/2026-12-24/crispy-squishy-pro-1.webp",
+        "https://cdn.playbloo.net/screenshots/2026-12-24/crispy-squishy-pro-2.webp",
+        "https://cdn.playbloo.net/screenshots/2026-12-24/crispy-squishy-pro-3.webp",
+        "https://cdn.playbloo.net/screenshots/2026-12-24/crispy-squishy-pro-4.webp",
+        "https://cdn.playbloo.net/screenshots/2026-12-24/crispy-squishy-pro-5.webp"
+      ]
     }
   ]
 }
