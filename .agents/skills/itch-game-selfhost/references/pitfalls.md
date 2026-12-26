@@ -68,3 +68,10 @@ Ren'Py 的 `renpy.data`（引擎启动必需）因 `.data` 不在 CONTENT_TYPES 
 2. **启动期合成点击竞态**：游戏启动后会回放自己保存的语言设置，对 `langEn`/`langRu` 派发**合成 click**（`isTrusted=false`），把汉化层刚开启的中文状态关掉——本地预置 localStorage 复现不出（游戏不回放点击），CDN 首访必现。注入层拦截语言按钮时必须判 `e.isTrusted`，只把真实用户点击交还给游戏。
 
 
+## 15. 作者的态度可能写在游戏里，页面抓不到（2026-12-26 the-puppet-complex）
+
+itch 页没有 License 栏、正文还欢迎 fan work，但 `label start` 的第一屏无条件显示作者的 "Support the Official Release：Other sites are NOT ours, shared without permission…"。静态扫描 `.rpy`/index.html 看不出来，**本地实测点到 START 之后才暴露**——这时资源已经全部下载完。规则：**第 3/6 步的本地实测必须跑过标题屏、进到正片**；看到这类声明立刻停下向用户汇报，由用户在「R2 自托管 / itch 官方 embed / 仅外链」里拍板，不要默认继续上传。本例用户选了 itch 官方 embed（`https://itch.io/embed-upload/<构建号>?dark=true`，游戏帧的父页面在 itch.io 上，`htmlgame.js` 只判最近一层父窗口所以放行；详见 AGENTS.md 直嵌清单），游戏文件一份都没传。
+
+附：Ren'Py 8.5.3 渐进式下载构建的完整文件清单在构建根目录的 `pwa_catalog.json`，占位清单只覆盖图片——主菜单循环视频（`game/gui/*.webm`）这类按需文件只有拿它对差集才找得到。下载用 `scripts/renpy_progressive_download.py <本地目录> <构建根 URL>`，下完再对一次 `pwa_catalog.json`。
+
+
