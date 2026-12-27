@@ -26,6 +26,19 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - 上线验收必须实测渲染后的长度：可用 `node scripts/verify-guides.mjs <本地地址>`（WikiGacha 起的 guides 页面已内置长度断言）、查看页面 HTML 的 `<title>`/`<meta name="description">`，或用 AITDK 等 SEO 扩展核对。
 - 已上线的老页面不为此批量回改标题或描述（会无谓刷新其更新时间）；发现超限时，随该页面下一次实质性内容更新一并收窄。
 
+# 自托管重型 WebGL 游戏页：点 Play 才加载（GSC 抓取）
+
+- `src/components/games/GameIframe.tsx` 的 `CLICK_TO_LOAD_GAMES` 名单：名单内的游戏页不自动挂载 iframe，先显示封面 + Play 按钮，点了才加载。现有 `skittering-pines`（2026-12-23）、`eyebrow-salon-simulator`（2026-12-28）。改动要 push 部署才生效；`public/llms.txt` 里同步写了一句。
+- 依据（2026-12-28）：eyebrow-salon-simulator 上线一个多小时后，GSC URL 检查显示「Page is not indexed: URL is unknown to Google」并弹「Something went wrong」。页面本身对 Googlebot 正常（桌面/移动 Googlebot UA 都返回 200、同一份 HTML、无 `cf-mitigated`、无 `x-robots-tag`），新 URL 显示 unknown 也是正常状态；可疑的是渲染负载。用 PageSpeed Insights 网页版（Lighthouse 13.9 + Headless Chromium，移动端）对照：
+  - `skittering-pines`（有蒙层，iframe 不加载）：性能 99、TBT 80ms、Speed Index 1.4s
+  - `eyebrow-salon-simulator`（自动加载 three.js 游戏）：性能 60、TBT 15,740ms、Speed Index 18.4s、主线程工作 40.6s
+  - `dont-snip-yet`（自动加载单文件 three.js 游戏）：性能 62、TBT 18,830ms、Speed Index 8.3s、主线程工作 41.5s
+
+  页面外壳很轻，重的是 iframe 里的 WebGL 游戏在软件渲染下的初始化与持续渲染。GSC 那个弹窗是工具侧的通用报错，不能百分百证明与渲染负载有关，但这是唯一的异常信号，且与 skittering-pines 加蒙层的先例吻合。
+- 流程：新上自托管 WebGL/Unity 游戏后，若 GSC「测试实际网址」或「请求编入索引」反复报 Something went wrong，先用 pagespeed.web.dev 跑该页看 TBT 与 Speed Index，TBT 到十几秒就把 slug 加进名单再重新提交。
+- PSI 的两个坑：公共 API 匿名配额经常 429，用网页版；「此网址」的字段数据其实是源级数据，新 URL 也会显示 28 天数据，别当成该页的真实用户指标。
+- `dont-snip-yet` 同样重，截至 2026-12-28 也未被收录，尚未加进名单（待用户决定）。
+
 # 图片管道约定
 
 - 站点所有图片直连原始 URL：`next.config.ts` 已设 `images.unoptimized: true` 全局关闭 Vercel 图片优化（2026-10-11 起）。不要移除该配置，不要给单个 `<Image>` 重新启用优化，也不要引入会请求 `/_next/image` 的自定义 loader。

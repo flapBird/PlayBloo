@@ -19,6 +19,13 @@ interface GameIframeProps {
   children?: ReactNode;
 }
 
+// Heavy WebGL builds stay unloaded until Play is pressed. Auto-loading them keeps a
+// renderer's main thread busy for 15+ seconds (PageSpeed mobile, 2026-12-28: 80 ms of
+// blocking with the overlay on Skittering Pines, 15.7 s without it on Eyebrow Salon
+// Simulator), and Search Console's URL inspection failed on the auto-loading page.
+// The initial value depends on props only, so server markup and hydration agree.
+const CLICK_TO_LOAD_GAMES = new Set(["skittering-pines", "eyebrow-salon-simulator"]);
+
 export function GameIframe({ src, title, gameId, slug, thumbnailUrl, externalUrl, children }: GameIframeProps) {
   const [isFullscreen, setIsFullscreen] = useState(false);
   // "Fill window": the player breaks out of the page column and takes the whole
@@ -26,7 +33,7 @@ export function GameIframe({ src, title, gameId, slug, thumbnailUrl, externalUrl
   // scrolling, so the description stays readable — the player simply scrolls
   // away with it instead of being pinned over the page.
   const [isTheater, setIsTheater] = useState(false);
-  const [started, setStarted] = useState(slug !== "skittering-pines");
+  const [started, setStarted] = useState(!CLICK_TO_LOAD_GAMES.has(slug));
   const [iframeLoading, setIframeLoading] = useState(true);
   const [showWakeHint, setShowWakeHint] = useState(false);
   const [showRecovery, setShowRecovery] = useState(false);
