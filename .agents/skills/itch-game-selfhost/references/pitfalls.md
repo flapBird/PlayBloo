@@ -70,7 +70,7 @@ Ren'Py 的 `renpy.data`（引擎启动必需）因 `.data` 不在 CONTENT_TYPES 
 
 ## 15. 作者的态度可能写在游戏里，页面抓不到（2026-12-26 the-puppet-complex）
 
-itch 页没有 License 栏、正文还欢迎 fan work，但 `label start` 的第一屏无条件显示作者的 "Support the Official Release：Other sites are NOT ours, shared without permission…"。静态扫描 `.rpy`/index.html 看不出来，**本地实测点到 START 之后才暴露**——这时资源已经全部下载完。规则：**第 3/6 步的本地实测必须跑过标题屏、进到正片**；看到这类声明立刻停下向用户汇报，由用户在「R2 自托管 / itch 官方 embed / 仅外链」里拍板，不要默认继续上传。本例用户选了 itch 官方 embed（`https://itch.io/embed-upload/<构建号>?dark=true`，游戏帧的父页面在 itch.io 上，`htmlgame.js` 只判最近一层父窗口所以放行；详见 AGENTS.md 直嵌清单），游戏文件一份都没传。
+itch 页没有 License 栏、正文还欢迎 fan work，但 `label start` 的第一屏无条件显示作者的 "Support the Official Release：Other sites are NOT ours, shared without permission…"。静态扫描 `.rpy`/index.html 看不出来，**本地实测点到 START 之后才暴露**——这时资源已经全部下载完。规则：**第 3/6 步的本地实测必须跑过标题屏、进到正片**；看到这类声明立刻停下向用户汇报，由用户在「R2 自托管 / itch 官方 embed / 仅外链」里拍板，不要默认继续上传。本例 2026-12-26 先按用户选择走了 itch 官方 embed（`https://itch.io/embed-upload/<构建号>?dark=true`，游戏帧的父页面在 itch.io 上，`htmlgame.js` 只判最近一层父窗口所以放行），游戏文件一份没传；**12-29 用户反馈站内用官方 embed 加载太慢，又改回 R2 自托管**（作者声明屏与署名原样保留，the-freak-circus 先例；“去 itch 化”照旧：删 SW 注册块 + htmlgame.js，脚本内无自动外呼）。所以 embed 可以是临时方案，最终以用户指令为准；汇报时把两种方式的代价说清（embed：加载依赖 itch CDN、底部 itch 小横条、itch 的 GA、存档不互通；自托管：作者明确反对站外分享的授权风险）。
 
 附：Ren'Py 8.5.3 渐进式下载构建的完整文件清单在构建根目录的 `pwa_catalog.json`，占位清单只覆盖图片——主菜单循环视频（`game/gui/*.webm`）这类按需文件只有拿它对差集才找得到。下载用 `scripts/renpy_progressive_download.py <本地目录> <构建根 URL>`，下完再对一次 `pwa_catalog.json`。
 
