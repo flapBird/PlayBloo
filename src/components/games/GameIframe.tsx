@@ -16,6 +16,7 @@ interface GameIframeProps {
   slug: string;
   thumbnailUrl?: string | null;
   externalUrl?: string | null;
+  clickToLoad?: boolean | null;
   children?: ReactNode;
 }
 
@@ -23,17 +24,21 @@ interface GameIframeProps {
 // renderer's main thread busy for 15+ seconds (PageSpeed mobile, 2026-12-28: 80 ms of
 // blocking with the overlay on Skittering Pines, 15.7 s without it on Eyebrow Salon
 // Simulator), and Search Console's URL inspection failed on the auto-loading page.
+// Since 2026-12-29 the overlay is driven by games.click_to_load (migration 00017,
+// editable in the admin game editor), so marking a heavy game no longer needs a
+// code change. This set remains a fallback for slugs flagged before the column
+// existed and for the window before the migration is applied.
 // The initial value depends on props only, so server markup and hydration agree.
-const CLICK_TO_LOAD_GAMES = new Set(["skittering-pines", "eyebrow-salon-simulator"]);
+const CLICK_TO_LOAD_GAMES = new Set(["skittering-pines", "eyebrow-salon-simulator", "muterin-jakarta"]);
 
-export function GameIframe({ src, title, gameId, slug, thumbnailUrl, externalUrl, children }: GameIframeProps) {
+export function GameIframe({ src, title, gameId, slug, thumbnailUrl, externalUrl, clickToLoad, children }: GameIframeProps) {
   const [isFullscreen, setIsFullscreen] = useState(false);
   // "Fill window": the player breaks out of the page column and takes the whole
   // content canvas below the header. Unlike native fullscreen the page keeps
   // scrolling, so the description stays readable — the player simply scrolls
   // away with it instead of being pinned over the page.
   const [isTheater, setIsTheater] = useState(false);
-  const [started, setStarted] = useState(!CLICK_TO_LOAD_GAMES.has(slug));
+  const [started, setStarted] = useState(!(clickToLoad ?? CLICK_TO_LOAD_GAMES.has(slug)));
   const [iframeLoading, setIframeLoading] = useState(true);
   const [showWakeHint, setShowWakeHint] = useState(false);
   const [showRecovery, setShowRecovery] = useState(false);

@@ -200,6 +200,7 @@ export default function EditGame() {
         is_featured: data.is_featured,
         is_trending: data.is_trending,
         content_verified: data.content_verified || false,
+        click_to_load: data.click_to_load || false,
         };
         nextReadOnly = {
           id: data.id || params.id,
@@ -427,7 +428,7 @@ export default function EditGame() {
   function applyBulkText() {
     const parsed = parseBulkState();
     if (!parsed) return;
-    setForm(parsed.nextForm);
+    setForm({ ...parsed.nextForm, click_to_load: form.click_to_load });
     setSelectedCategoryIds(parsed.categoryIds);
     setSelectedTagIds(parsed.tagIds);
     setSelectedSeriesIds(parsed.seriesIds);
@@ -680,6 +681,10 @@ export default function EditGame() {
               <label className="flex items-center gap-2 text-sm cursor-pointer">
                 <input type="checkbox" name="content_verified" checked={form.content_verified} onChange={handleChange} className="accent-emerald-600" />
                 Description and gameplay facts verified against sources
+              </label>
+              <label className="flex items-center gap-2 text-sm cursor-pointer">
+                <input type="checkbox" name="click_to_load" checked={form.click_to_load} onChange={handleChange} className="accent-indigo-600" />
+                Show Play overlay (load the game only after clicking Play)
               </label>
             </div>
 

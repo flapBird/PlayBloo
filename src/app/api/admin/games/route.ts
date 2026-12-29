@@ -16,7 +16,7 @@ const GAME_MUTABLE_FIELDS = [
   "official_website_url", "steam_app_id", "itch_project_slug", "release_date", "added_at",
   "last_updated_at", "last_verified_at", "platforms", "monetization", "development_status", "graphics",
   "multiplayer", "engine", "screenshots", "sources", "is_published", "is_featured", "is_trending",
-  "content_verified",
+  "content_verified", "click_to_load",
 ] as const;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -37,6 +37,7 @@ function pickMutableGameFields(body: Record<string, unknown>): Record<string, un
     if (typeof fields[field] === "string") fields[field] = (fields[field] as string).trim() || null;
   }
   if (fields.faq !== undefined) fields.faq = normalizeFaq(fields.faq);
+  if (fields.click_to_load !== undefined) fields.click_to_load = Boolean(fields.click_to_load);
   return fields;
 }
 

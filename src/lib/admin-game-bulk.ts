@@ -12,6 +12,7 @@ export const EMPTY_GAME_FORM = {
   steam_app_id: "", itch_project_slug: "", platforms_text: "", monetization: "", development_status: "",
   graphics: "", multiplayer: "", engine: "", screenshots_text: "",
   is_published: false, is_featured: false, is_trending: false, content_verified: false,
+  click_to_load: false,
 };
 
 export type GameForm = typeof EMPTY_GAME_FORM;
@@ -332,5 +333,8 @@ export function gameBulkDocumentToForm(document: GameBulkDocument): GameForm {
     is_featured: document.is_featured,
     is_trending: document.is_trending,
     content_verified: document.content_verified,
+    // Kept outside the bulk document (like FAQ): applying a pasted document
+    // preserves the current toggle in the edit page.
+    click_to_load: false,
   };
 }

@@ -222,6 +222,7 @@ export default async function GamePage({ params }: Props) {
             slug={game.slug}
             thumbnailUrl={cdnCoverUrl(game.thumbnail_url) || game.thumbnail_url}
             externalUrl={externalGameUrl}
+            clickToLoad={game.click_to_load}
           >
             <h1
               className="min-w-0 max-w-2xl wrap-anywhere text-xl font-black tracking-tight md:text-2xl"

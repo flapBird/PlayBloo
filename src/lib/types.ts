@@ -13,6 +13,7 @@ export interface Game {
   features: string | null;
   editorial_take?: string | null;
   faq?: GameFaqEntry[] | null;
+  click_to_load?: boolean | null;
   meta_title?: string | null;
   meta_description?: string | null;
   developer: string | null;
