@@ -57,7 +57,7 @@ export default function PrivacyPage() {
           <h2 className="text-lg font-bold text-foreground mb-2">5. Contact</h2>
           <p>
             If you have any questions about this Privacy Policy, please contact us at
-            privacy@{SITE_DOMAIN}.
+            support@{SITE_DOMAIN}.
           </p>
         </section>
       </div>

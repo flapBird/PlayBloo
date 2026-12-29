@@ -115,7 +115,7 @@ export default function ToolsPage() {
       <p className="mt-6 text-sm text-muted-foreground">
         Two tools so far — the shelf grows when a season or a launch demands the next one. If a grind needs a tracker
         or a download needs planning, tell us via{" "}
-        <Link href="/contact" prefetch={false} className="font-bold text-primary hover:underline">Contact</Link> or{" "}
+        <Link href="/support" prefetch={false} className="font-bold text-primary hover:underline">Support</Link> or{" "}
         <Link href="/submit-game" prefetch={false} className="font-bold text-primary hover:underline">Submit a Game</Link>.
       </p>
 

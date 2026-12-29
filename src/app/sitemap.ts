@@ -113,7 +113,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // all four indexed). lastmod anchors to the last commit that touched each
     // page in git history, not to the build.
     { url: `${SITE_URL}/about`, lastModified: new Date("2026-07-24T00:00:00.000Z"), changeFrequency: "monthly" as const, priority: 0.5 },
-    { url: `${SITE_URL}/contact`, lastModified: new Date("2026-09-13T00:00:00.000Z"), changeFrequency: "monthly" as const, priority: 0.5 },
+    { url: `${SITE_URL}/support`, lastModified: new Date("2026-12-29T00:00:00.000Z"), changeFrequency: "monthly" as const, priority: 0.5 },
     { url: `${SITE_URL}/privacy`, lastModified: new Date("2026-12-24T00:00:00.000Z"), changeFrequency: "monthly" as const, priority: 0.5 },
     { url: `${SITE_URL}/terms`, lastModified: new Date("2026-07-24T00:00:00.000Z"), changeFrequency: "monthly" as const, priority: 0.5 },
   ];

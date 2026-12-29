@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/$", destination: "/", permanent: true },
       { source: "/&", destination: "/", permanent: true },
+      // Contact page was renamed to Support (2026-12-29).
+      { source: "/contact", destination: "/support", permanent: true },
     ];
   },
   images: {

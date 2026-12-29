@@ -59,7 +59,7 @@ src/
 │   ├── layout.tsx           — Root layout (fonts, analytics, structured data)
 │   ├── about/               — About page
 │   ├── category/            — Category listing + [slug] detail with game grid
-│   ├── contact/             — Contact page
+│   ├── support/             — Support page
 │   ├── game/                — Game detail, level index, level detail
 │   ├── privacy/             — Privacy policy
 │   ├── terms/               — Terms of service
