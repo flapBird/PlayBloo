@@ -80,8 +80,7 @@ PlayBloo's public content is written in English. Game pages provide researched i
 
 ## About and Policies
 
-- [About PlayBloo](https://playbloo.net/about): Mission and overview of the platform.
-- [Support](https://playbloo.net/support): How to contact PlayBloo support.
+- [About PlayBloo](https://playbloo.net/about): Mission, overview of the platform and contact information.
 - [Privacy Policy](https://playbloo.net/privacy): Information about privacy and data handling.
 - [Terms of Service](https://playbloo.net/terms): Rules and conditions for using PlayBloo.
 

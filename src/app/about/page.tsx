@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { SITE_NAME } from "@/lib/constants";
+import Link from "next/link";
+import { SITE_NAME, SITE_DOMAIN } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: `About Us - ${SITE_NAME}`,
@@ -29,6 +30,27 @@ export default function AboutPage() {
           something for you. We add new games regularly to keep the experience fresh and exciting.
         </p>
       </div>
+
+      <section id="contact" className="mt-10 scroll-mt-24">
+        <h2 className="text-xl font-black mb-3">Contact</h2>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          Questions, bug reports, copyright or privacy requests — email us at{" "}
+          <a
+            href={`mailto:support@${SITE_DOMAIN}`}
+            className="font-bold text-primary underline underline-offset-4"
+          >
+            support@{SITE_DOMAIN}
+          </a>
+          .
+        </p>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          Want to submit a game? Use{" "}
+          <Link href="/submit-game" className="font-bold text-primary hover:underline">
+            Submit a Game
+          </Link>
+          .
+        </p>
+      </section>
     </div>
   );
 }

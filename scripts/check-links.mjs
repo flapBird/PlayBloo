@@ -34,7 +34,6 @@ const SELF_HOSTS = new Set([host, `www.${host.replace(/^www\./, "")}`]);
 const SEED_PATHS = [
   "/",
   "/about",
-  "/support",
   "/privacy",
   "/terms",
   "/search",

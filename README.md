@@ -57,9 +57,8 @@ src/
 ├── app/
 │   ├── page.tsx             — Homepage (new games, popular, categories, series)
 │   ├── layout.tsx           — Root layout (fonts, analytics, structured data)
-│   ├── about/               — About page
+│   ├── about/               — About page (includes contact section)
 │   ├── category/            — Category listing + [slug] detail with game grid
-│   ├── support/             — Support page
 │   ├── game/                — Game detail, level index, level detail
 │   ├── privacy/             — Privacy policy
 │   ├── terms/               — Terms of service
